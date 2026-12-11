@@ -274,7 +274,7 @@ def run(state):
             tg["misli_alerted"] = now
     elif misli_ok:
         tg.pop("misli_alerted", None)
-    status["telegram"] = {"configured": bool(bot.token and bot.chat_id), "sent": bot.sent}
+    status["telegram"] = {"configured": bool(bot.token and bot.chat_id), "sent": bot.sent, **bot.diag}
 
     # 7) сохранить
     out = {

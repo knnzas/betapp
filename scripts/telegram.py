@@ -13,6 +13,7 @@ class Bot:
         self.chat_id = str(chat_id) if chat_id else None
         self.app_url = app_url
         self.sent = 0
+        self.diag = {"token": bool(token)}
 
     def call(self, method, payload):
         return http_post_json(API.format(token=self.token, method=method), payload)
@@ -52,17 +53,32 @@ class Bot:
         if not self.token:
             return set()
         updates = []
+        self.diag = {"token": True, "updates_seen": 0, "error": None}
         for _ in range(5):  # до 500 сообщений за запуск
             qs = urlencode({"offset": state.get("offset", 0), "timeout": 0, "allowed_updates": '["message"]'})
             try:
                 data, _ = http_json(API.format(token=self.token, method="getUpdates") + "?" + qs)
+            except HttpError as e:
+                self.diag["error"] = f"HTTP {e.status}"
+                if e.status == 409 and not state.get("webhook_cleared"):  # у бота висит webhook — снимаем
+                    try:
+                        self.call("deleteWebhook", {"drop_pending_updates": False})
+                        state["webhook_cleared"] = True
+                        self.diag["error"] = "webhook снят"
+                        continue
+                    except HttpError:
+                        pass
+                log("telegram getUpdates error", e.status)
+                break
             except Exception as e:
+                self.diag["error"] = type(e).__name__
                 log("telegram getUpdates error", type(e).__name__)
                 break
             batch = data.get("result", [])
             if not batch:
                 break
             updates += batch
+            self.diag["updates_seen"] += len(batch)
             state["offset"] = batch[-1]["update_id"] + 1
         cmds = set()
         strangers = 0
