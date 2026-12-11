@@ -49,6 +49,7 @@ async function loadUser() {
 const saveSettings = () => Store.set("settings", JSON.stringify(S.settings)).catch(() => toast("Настройки не сохранились"));
 async function writeBets() {
   if (S.loadFailed) { toast("Журнал не загрузился — сохранение отключено. Перезапусти приложение."); return false; }
+  if (S.userLoading) { toast("Журнал ещё загружается — попробуй через секунду"); return false; }
   const chunks = [];
   let cur = [];
   for (const b of S.bets) {
@@ -153,8 +154,17 @@ async function getJSON(u, fallback) {
 async function loadData() {
   const [d, c, r, h] = await Promise.all([getJSON("data/matches.json", null), getJSON("data/claude.json", { matches: {} }),
     getJSON("data/results.json", {}), getJSON("data/history.json", { picks: [] })]);
-  S.data = d; S.claude = c || { matches: {} }; S.results = r || {}; S.history = h || { picks: [] };
-  autoSettle();
+  if (d) S.data = d;
+  S.claude = c || { matches: {} }; S.results = r || {}; S.history = h || { picks: [] };
+  try { if (d) localStorage.setItem("va_cache", JSON.stringify({ d, c, r, h })); } catch (e) { /* место кончилось */ }
+  if (!S.userLoading) autoSettle();
+}
+function loadCached() {
+  try {
+    const x = JSON.parse(localStorage.getItem("va_cache") || "null");
+    if (x && x.d) { S.data = x.d; S.claude = x.c || { matches: {} }; S.results = x.r || {}; S.history = x.h || { picks: [] }; return true; }
+  } catch (e) { /* нет кэша */ }
+  return false;
 }
 function autoSettle() {
   let changed = false;
@@ -565,11 +575,17 @@ async function init() {
     try { tg.setHeaderColor("#0E1014"); tg.setBackgroundColor("#0E1014"); } catch (e) { /* старый клиент */ }
     tg.BackButton.onClick(closeSheet);
   }
-  $("#view").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-  await loadUser();
+  // 1) мгновенно: прошлые данные из памяти телефона
+  if (loadCached()) render(); else $("#view").innerHTML = '<div class="skel"></div><div class="skel"></div>';
+  // 2) параллельно: свежие данные и журнал из облака Telegram
+  S.userLoading = true;
+  const user = loadUser().then(() => { S.userLoading = false; });
   await loadData();
   render();
-  setInterval(async () => { await loadData(); render(); }, 5 * 60e3);
-  setInterval(statusLine, 60e3);
+  await user;
+  autoSettle();
+  render();
+  setInterval(async () => { await loadData(); if (!document.hidden) render(); }, 5 * 60e3);
+  setInterval(() => { if (!document.hidden) statusLine(); }, 60e3);
 }
-init();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
