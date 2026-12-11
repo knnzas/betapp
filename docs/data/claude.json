@@ -1,4 +1,136 @@
 {
- "generated_at": null,
- "matches": {}
+ "generated_at": 1797022450847,
+ "model": "Claude",
+ "matches": {
+  "3113061": {
+   "verdict": "skip",
+   "pick": "Победа Manchester City (без ставки)",
+   "summary": "Большинство превью за Сити (модель Dimers — 64% на победу), но у Chelsea вне игры Жоау Педро и Рис Джеймс. Отдельной value-ставки приложение не нашло, линия Pinnacle это уже учитывает — пропускаем.",
+   "points": [
+    "Dimers: шанс победы City 64%",
+    "Chelsea без Жоау Педро, Рис Джеймса, Хато, Ансельмино",
+    "У City под вопросом Ковачич"
+   ],
+   "sources": [
+    {
+     "title": "Man City vs Chelsea — Dimers",
+     "url": "https://dimers.com/epl/news/manchester-city-vs-chelsea-prediction-12-12-2026-ac"
+    },
+    {
+     "title": "Team News: Man City vs Chelsea — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/man-city/injury-news/team-news/man-city-vs-chelsea-injury-suspension-list-predicted-xis_610879.html"
+    }
+   ],
+   "confidence": 1,
+   "p": {
+    "1": 0.58,
+    "X": 0.23,
+    "2": 0.19
+   }
+  },
+  "3112901": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "У Liverpool две подряд поражения, дисквалифицированы Мак Аллистер и Баркола, под вопросом Ван Дейк. Leeds выиграл 4 из 5. Прогнозы расходятся (1-1, 2-2), ясного преимущества нет.",
+   "points": [
+    "Мак Аллистер и Баркола — дисквалификация",
+    "Ван Дейк не тренировался на неделе, большое сомнение",
+    "Leeds: 4 победы в последних 5 матчах, разница в таблице 2 очка"
+   ],
+   "sources": [
+    {
+     "title": "Liverpool vs Leeds — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/liverpool-vs-leeds-injury-suspension-list-predicted-xis_610961.html"
+    },
+    {
+     "title": "Liverpool vs Leeds — This Is Anfield",
+     "url": "https://www.thisisanfield.com/2026/12/liverpool-vs-leeds-preview-team-news-lineups-tv-stream/"
+    }
+   ],
+   "confidence": 1,
+   "p": {
+    "1": 0.45,
+    "X": 0.27,
+    "2": 0.28
+   }
+  },
+  "3112862": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Dortmund играет с большими потерями: нет вратаря Кобеля, Эмре Джана, Константелиаса, под вопросом Антон и Сабитцер. Augsburg почти без потерь. Value не видно.",
+   "points": [
+    "Кобель выбыл до января (операция на колене)",
+    "Эмре Джан и Константелиас — разрыв крестообразных",
+    "Антон и Сабитцер болеют, Свенссон — бедро"
+   ],
+   "sources": [
+    {
+     "title": "Dortmund vs Augsburg — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-augsburg-prediction-team-news-lineups_610935.html"
+    },
+    {
+     "title": "Dortmund vs Augsburg preview — Yahoo Sports",
+     "url": "https://sports.yahoo.com/soccer/articles/borussia-dortmund-vs-fc-augsburg-160000792.html"
+    }
+   ],
+   "confidence": 1,
+   "p": {
+    "1": 0.5,
+    "X": 0.25,
+    "2": 0.25
+   }
+  },
+  "3113065": {
+   "verdict": "skip",
+   "pick": "Победа Barcelona (кэф, скорее всего, низкий)",
+   "summary": "Barcelona — явный фаворит (Dimers 80.8%), Malaga сменил тренера на временного. Но у Barcelona нет Ямаля, Педри, Де Йонга, Кристенсена. Фаворит очевиден, ценности для ставки в этом нет.",
+   "points": [
+    "Dimers: победа Barcelona 80.8%",
+    "Out у Barcelona: Ямаль, Педри, Де Йонг, Кристенсен",
+    "Malaga: временный тренер Браво; Нино забил 7 из 13 голов команды"
+   ],
+   "sources": [
+    {
+     "title": "Malaga vs Barcelona — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/barcelona/injury-news/team-news/malaga-vs-barcelona-injury-suspension-list-predicted-xis_610948.html"
+    },
+    {
+     "title": "Malaga vs Barcelona — Dimers",
+     "url": "https://www.dimers.com/la-liga/news/malaga-vs-barcelona-prediction-12-12-2026-ac"
+    }
+   ],
+   "confidence": 1,
+   "p": {
+    "1": 0.08,
+    "X": 0.12,
+    "2": 0.8
+   }
+  },
+  "3113015": {
+   "verdict": "skip",
+   "pick": "Победа PSG (без ставки)",
+   "summary": "PSG лидирует на 8 очков и выиграл 5 лиговых матчей подряд, но Paris FC выигрывал последние очные встречи. Новости о составах противоречивы. Пропускаем.",
+   "points": [
+    "PSG: 5 побед подряд, отрыв 8 очков",
+    "Paris FC не забивал в двух последних матчах",
+    "Источники спорят об отсутствии Майулу, Кварацхелии и Дуэ"
+   ],
+   "sources": [
+    {
+     "title": "PSG vs Paris FC — Rotowire",
+     "url": "https://www.rotowire.com/soccer/article/psg-vs-paris-fc-prediction-lineups-team-news-150611"
+    },
+    {
+     "title": "PSG vs Paris FC — Goal",
+     "url": "https://www.goal.com/en-ca/betting/tips/psg-vs-paris-fc-predictions-12-12-2026/A%3Abltbda0f61912dfad41"
+    }
+   ],
+   "confidence": 1,
+   "p": {
+    "1": 0.66,
+    "X": 0.21,
+    "2": 0.13
+   }
+  }
+ }
 }
