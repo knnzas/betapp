@@ -1,0 +1,68 @@
+"""Проверка и очистка разбора Claude перед публикацией.
+Claude-аналитик пушит только в ветку claude-analysis; отсюда в приложение попадает ровно один файл,
+и только поля из белого списка: ссылки https, ограниченная длина текста, числа в допустимых пределах.
+Запуск: python scripts/validate_claude.py <вход.json> <выход.json>"""
+import json
+import sys
+from urllib.parse import urlparse
+
+MAX_MATCHES = 20
+
+
+def text(v, limit):
+    return str(v).replace("\x00", "")[:limit] if isinstance(v, (str, int, float)) else ""
+
+
+def https(u):
+    try:
+        p = urlparse(str(u))
+    except ValueError:
+        return None
+    return p.geturl()[:400] if p.scheme == "https" and p.netloc else None
+
+
+def clean(raw):
+    out = {"generated_at": None, "model": "Claude", "matches": {}}
+    if isinstance(raw.get("generated_at"), (int, float)):
+        out["generated_at"] = int(raw["generated_at"])
+    out["model"] = text(raw.get("model", "Claude"), 40) or "Claude"
+    for mid, m in list((raw.get("matches") or {}).items())[:MAX_MATCHES]:
+        if not str(mid).isdigit() or not isinstance(m, dict):
+            continue
+        verdict = m.get("verdict")
+        if verdict not in ("bet", "skip", "against"):
+            continue
+        item = {"verdict": verdict, "pick": text(m.get("pick", ""), 80), "summary": text(m.get("summary", ""), 600),
+                "points": [text(x, 300) for x in (m.get("points") or [])[:6] if text(x, 300)],
+                "sources": []}
+        try:
+            c = int(m.get("confidence", 0))
+            if 1 <= c <= 3:
+                item["confidence"] = c
+        except (TypeError, ValueError):
+            pass
+        p = m.get("p")
+        if isinstance(p, dict) and all(isinstance(p.get(k), (int, float)) and 0 <= p[k] <= 1 for k in ("1", "X", "2")):
+            s = p["1"] + p["X"] + p["2"]
+            if 0.9 <= s <= 1.1:
+                item["p"] = {k: round(p[k] / s, 3) for k in ("1", "X", "2")}
+        for src in (m.get("sources") or [])[:6]:
+            if isinstance(src, dict):
+                u = https(src.get("url"))
+                if u:
+                    item["sources"].append({"title": text(src.get("title") or u, 160), "url": u})
+        out["matches"][str(mid)] = item
+    return out
+
+
+if __name__ == "__main__":
+    try:
+        raw = json.load(open(sys.argv[1], encoding="utf-8"))
+        assert isinstance(raw, dict)
+    except Exception as e:
+        print("claude.json не прошёл проверку:", type(e).__name__)
+        sys.exit(0)  # оставляем прежний разбор
+    res = clean(raw)
+    with open(sys.argv[2], "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    print("разбор Claude: матчей", len(res["matches"]))

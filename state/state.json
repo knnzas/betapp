@@ -1,0 +1,225 @@
+{
+ "oddsapi": {
+  "month": "2026-12",
+  "remaining": 489,
+  "used_today": 10,
+  "day": "2026-12-11",
+  "far_today": 10,
+  "remaining_reset": 500
+ },
+ "apif": {
+  "day": "2026-12-11",
+  "used": 28,
+  "pred_today": 25,
+  "server_remaining": 78
+ },
+ "fixture_map": {
+  "3119409": {
+   "fid": 1584496,
+   "kickoff": 1797091200000,
+   "home": "Eyüpspor",
+   "away": "Qalatasaray"
+  },
+  "3119125": {
+   "fid": 1584493,
+   "kickoff": 1797080400000,
+   "home": "Alanyaspor",
+   "away": "Samsunspor"
+  },
+  "3119080": {
+   "fid": 1584495,
+   "kickoff": 1797071400000,
+   "home": "Ərzurumspor",
+   "away": "Kasımpaşa"
+  },
+  "3120658": {
+   "fid": 1563328,
+   "kickoff": 1797087600000,
+   "home": "Portsmut",
+   "away": "Birminqem Siti"
+  },
+  "3120660": {
+   "fid": 1563333,
+   "kickoff": 1797087600000,
+   "home": "Vest Hem",
+   "away": "Bristol Siti"
+  },
+  "3120657": {
+   "fid": 1563325,
+   "kickoff": 1797087600000,
+   "home": "Kardiff Siti",
+   "away": "Sauthempton"
+  },
+  "3120455": {
+   "fid": 1563329,
+   "kickoff": 1797078600000,
+   "home": "Preston Nort End",
+   "away": "Midlsbro"
+  },
+  "3120659": {
+   "fid": 1563331,
+   "kickoff": 1797087600000,
+   "home": "Şeffild Yunayted",
+   "away": "Börnli"
+  },
+  "3120456": {
+   "fid": 1563332,
+   "kickoff": 1797078600000,
+   "home": "Stok Siti",
+   "away": "Vest Bromviç Albion"
+  },
+  "3112693": {
+   "fid": 1570488,
+   "kickoff": 1797080400000,
+   "home": "Levante",
+   "away": "Alaves"
+  },
+  "3112952": {
+   "fid": 1570492,
+   "kickoff": 1797088500000,
+   "home": "Vilyarreal",
+   "away": "Rayo Valekano"
+  },
+  "3113167": {
+   "fid": 1570484,
+   "kickoff": 1797105600000,
+   "home": "Real Betis",
+   "away": "Rasinq Santander"
+  },
+  "3113065": {
+   "fid": 1570489,
+   "kickoff": 1797096600000,
+   "home": "Malaqa",
+   "away": "Barselona"
+  },
+  "3113052": {
+   "fid": 1550233,
+   "kickoff": 1797094800000,
+   "home": "Leççe",
+   "away": "Sassuolo"
+  },
+  "3113160": {
+   "fid": 1550229,
+   "kickoff": 1797104700000,
+   "home": "Komo",
+   "away": "Bolonya"
+  },
+  "3112819": {
+   "fid": 1550228,
+   "kickoff": 1797084000000,
+   "home": "Kalyari",
+   "away": "Venesiya"
+  },
+  "3112859": {
+   "fid": 1575254,
+   "kickoff": 1797085800000,
+   "home": "Köln",
+   "away": "RB Leypziq"
+  },
+  "3112860": {
+   "fid": 1575251,
+   "kickoff": 1797085800000,
+   "home": "Ştutqart",
+   "away": "Yunion Berlin"
+  },
+  "3112861": {
+   "fid": 1575256,
+   "kickoff": 1797085800000,
+   "home": "Paderborn",
+   "away": "Elversberq"
+  },
+  "3112862": {
+   "fid": 1575250,
+   "kickoff": 1797085800000,
+   "home": "B. Dortmund",
+   "away": "Auqsburq"
+  },
+  "3113062": {
+   "fid": 1575249,
+   "kickoff": 1797096600000,
+   "home": "B.Münhenqladbax",
+   "away": "Ayntraxt Frankfurt"
+  },
+  "3112901": {
+   "fid": 1557514,
+   "kickoff": 1797087600000,
+   "home": "Liverpul",
+   "away": "Lids Yunayted"
+  },
+  "3112902": {
+   "fid": 1557511,
+   "kickoff": 1797087600000,
+   "home": "Fulhem",
+   "away": "Brentford"
+  },
+  "3113061": {
+   "fid": 1557515,
+   "kickoff": 1797096600000,
+   "home": "Mançester Siti",
+   "away": "Çelsi"
+  },
+  "3112900": {
+   "fid": 1557513,
+   "kickoff": 1797087600000,
+   "home": "İpsviç Taun",
+   "away": "Nyukasl Yunayted"
+  },
+  "3120670": {
+   "fid": 1575566,
+   "kickoff": 1797089400000,
+   "home": "Eştoril-Praya",
+   "away": "Santa-Klara"
+  },
+  "3120717": {
+   "fid": 1575569,
+   "kickoff": 1797098400000,
+   "home": "Maritimu",
+   "away": "Riu Ave"
+  },
+  "3120813": {
+   "fid": 1575568,
+   "kickoff": 1797107400000,
+   "home": "Jil Visente",
+   "away": "Sportinq"
+  },
+  "3120801": {
+   "fid": 1552260,
+   "kickoff": 1797105600000,
+   "home": "PEK Zvolle",
+   "away": "Ekselsior"
+  },
+  "3120669": {
+   "fid": 1552258,
+   "kickoff": 1797089400000,
+   "home": "Utrext",
+   "away": "Fortuna Sittard"
+  },
+  "3120716": {
+   "fid": 1552255,
+   "kickoff": 1797097500000,
+   "home": "Herenven",
+   "away": "Qou Ehed İqlz"
+  },
+  "3113159": {
+   "fid": 1552849,
+   "kickoff": 1797104700000,
+   "home": "Havr",
+   "away": "Le-Man"
+  },
+  "3113156": {
+   "fid": 1552846,
+   "kickoff": 1797104700000,
+   "home": "Anje",
+   "away": "Strasbur"
+  },
+  "3113158": {
+   "fid": 1552851,
+   "kickoff": 1797104700000,
+   "home": "Nitsa",
+   "away": "Lans"
+  }
+ },
+ "tg": {
+  "notified": {}
+ }
+}

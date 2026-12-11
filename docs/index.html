@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0E1014">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Value — ставки на misli.az</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="top-title" id="topTitle">Сегодня</div>
+    <div class="top-sub" id="topSub"><span class="dot"></span><span id="updated">загрузка…</span></div>
+  </div>
+  <button class="bank-pill" id="bankPill" type="button">Банк —</button>
+</header>
+
+<main id="view" class="view"></main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="today" class="on" type="button"><svg viewBox="0 0 24 24"><path d="M4 13h4l3-8 3 14 3-6h3"/></svg><span>Сегодня</span></button>
+  <button data-tab="matches" type="button"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Матчи</span></button>
+  <button data-tab="bets" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3.5-2-3.5 2-3.5-2L5 20z"/><path d="M9 9h6M9 13h4"/></svg><span>Мои ставки</span></button>
+  <button data-tab="more" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Настройки</span></button>
+</nav>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bar"><button class="back" id="sheetBack" type="button">← Назад</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

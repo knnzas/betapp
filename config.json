@@ -1,0 +1,29 @@
+{
+  "timezone_offset_hours": 4,
+  "days_ahead": 7,
+  "min_ev": 0.02,
+  "notify_min_ev": 0.04,
+  "min_prob": 0.2,
+  "max_odds": 6.0,
+  "odds_move_alert": 0.07,
+  "digest_hour_local": 10,
+  "apifootball_daily_budget": 90,
+  "apifootball_predictions_per_day": 25,
+  "odds_api_regions": "eu",
+  "odds_api_markets": "h2h,totals",
+  "leagues": [
+    {"key": "epl", "name": "Англия · Премьер-лига", "misli_ids": [536], "odds_api": "soccer_epl", "apif": 39},
+    {"key": "laliga", "name": "Испания · Ла Лига", "misli_ids": [550], "odds_api": "soccer_spain_la_liga", "apif": 140},
+    {"key": "seriea", "name": "Италия · Серия А", "misli_ids": [637], "odds_api": "soccer_italy_serie_a", "apif": 135},
+    {"key": "bundesliga", "name": "Германия · Бундеслига", "misli_ids": [551], "odds_api": "soccer_germany_bundesliga", "apif": 78},
+    {"key": "ligue1", "name": "Франция · Лига 1", "misli_ids": [614], "odds_api": "soccer_france_ligue_one", "apif": 61},
+    {"key": "ucl", "name": "Лига чемпионов", "misli_names": ["cempionlar liqasi"], "odds_api": "soccer_uefa_champs_league", "apif": 2},
+    {"key": "uel", "name": "Лига Европы", "misli_names": ["avropa liqasi"], "odds_api": "soccer_uefa_europa_league", "apif": 3},
+    {"key": "uecl", "name": "Лига конференций", "misli_ids": [45913], "misli_names": ["konfrans liqasi"], "odds_api": "soccer_uefa_europa_conference_league", "apif": 848},
+    {"key": "turkey", "name": "Турция · Суперлига", "misli_ids": [557], "odds_api": "soccer_turkey_super_league", "apif": 203},
+    {"key": "azerbaijan", "name": "Азербайджан · Премьер-лига", "misli_ids": [8067], "odds_api": null, "apif": 419},
+    {"key": "championship", "name": "Англия · Чемпионшип", "misli_ids": [585], "odds_api": "soccer_efl_champ", "apif": 40},
+    {"key": "eredivisie", "name": "Нидерланды · Эредивизи", "misli_ids": [660], "odds_api": "soccer_netherlands_eredivisie", "apif": 88},
+    {"key": "portugal", "name": "Португалия · Примейра", "misli_ids": [512], "odds_api": "soccer_portugal_primeira_liga", "apif": 94}
+  ]
+}

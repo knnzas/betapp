@@ -1,0 +1,143 @@
+"""Самопроверка без настоящих ключей: подменяет ответы The Odds API, API-Football и Telegram
+искусственными и прогоняет весь run.py на живых коэффициентах misli.az.
+Запуск: python scripts/selftest.py          — всё во временной папке, настоящие данные не трогает
+        python scripts/selftest.py --demo   — записать демо-данные в docs/data (для просмотра интерфейса)"""
+import json
+import random
+import shutil
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import common  # noqa: E402
+
+random.seed(7)
+ENG = {"Mançester Siti": "Manchester City", "Çelsi": "Chelsea", "Liverpul": "Liverpool", "Lids Yunayted": "Leeds United",
+       "Brayton": "Brighton and Hove Albion", "Bornmut": "AFC Bournemouth", "Tottenhem": "Tottenham Hotspur",
+       "Kristal Pelas": "Crystal Palace", "Mançester Yunayted": "Manchester United", "Nyukasl Yunayted": "Newcastle United",
+       "Nottinqem Forest": "Nottingham Forest", "Sanderlend": "Sunderland", "Fulhem": "Fulham", "Xetafe": "Getafe",
+       "Sevilya": "Sevilla", "Barselona": "Barcelona", "Valensiya": "Valencia", "Selta": "Celta Vigo"}
+sent = []
+misli_cache = {}
+
+
+def fake_http_json(url, headers=None, timeout=30, retries=2):
+    if "misli.az" in url:
+        if url not in misli_cache:
+            misli_cache[url] = real_http_json(url, headers, timeout)
+        return misli_cache[url]
+    if "the-odds-api" in url:
+        sport = url.split("/sports/")[1].split("/")[0]
+        lg = next(l for l in CFG["leagues"] if l.get("odds_api") == sport)
+        evs = []
+        for m in MATCHES:
+            if m["league"] != lg["key"]:
+                continue
+            one = next((k for k in m["markets"] if k["key"] == "1x2"), None)
+            if not one:
+                continue
+            probs = [1 / o["odds"] for o in one["outcomes"]]
+            s = sum(probs)
+            probs = [p / s * random.uniform(0.9, 1.12) for p in probs]
+            s = sum(probs)
+            probs = [p / s for p in probs]
+            home, away = ENG.get(m["home"], m["home"]), ENG.get(m["away"], m["away"])
+            books = []
+            for bk, margin in [("pinnacle", 1.025), ("bet365", 1.06), ("unibet", 1.065), ("williamhill", 1.07), ("betsson", 1.06)]:
+                pr = [round(1 / (p * margin), 2) for p in probs]
+                books.append({"key": bk, "markets": [
+                    {"key": "h2h", "outcomes": [{"name": home, "price": pr[0]}, {"name": "Draw", "price": pr[1]},
+                                                {"name": away, "price": pr[2]}]},
+                    {"key": "totals", "outcomes": [{"name": "Over", "price": round(random.uniform(1.75, 2.05), 2), "point": 2.5},
+                                                   {"name": "Under", "price": round(random.uniform(1.8, 2.05), 2), "point": 2.5}]}]})
+            evs.append({"home_team": home, "away_team": away,
+                        "commence_time": datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).isoformat(),
+                        "bookmakers": books})
+        return evs, {"x-requests-remaining": "480", "x-requests-used": "20", "x-requests-last": "2"}
+    if "api-sports" in url:
+        hdr = {"x-ratelimit-requests-remaining": "80"}
+        if "/fixtures?date=" in url:
+            d = url.split("date=")[1][:10]
+            out = []
+            for m in MATCHES:
+                if common.utc_date(m["kickoff"]) != d:
+                    continue
+                lg = next(l for l in CFG["leagues"] if l["key"] == m["league"])
+                out.append({"fixture": {"id": m["id"] + 900000, "date": datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).isoformat(),
+                                        "status": {"short": "NS"}},
+                            "league": {"id": lg["apif"]},
+                            "teams": {"home": {"name": ENG.get(m["home"], m["home"])}, "away": {"name": ENG.get(m["away"], m["away"])}},
+                            "goals": {"home": None, "away": None}})
+            return {"errors": [], "response": out}, hdr
+        if "/predictions" in url:
+            h = random.randint(25, 60)
+            d = random.randint(15, 30)
+            return {"errors": [], "response": [{"predictions": {"percent": {"home": f"{h}%", "draw": f"{d}%", "away": f"{100 - h - d}%"},
+                                                                "advice": "Double chance : draw or home", "winner": {"name": "x"}},
+                                                "teams": {"home": {"league": {"form": "WWDLW"}, "last_5": {"att": "60%", "def": "40%"}},
+                                                          "away": {"league": {"form": "LDWLL"}, "last_5": {"att": "45%", "def": "55%"}}},
+                                                "comparison": {"form": {"home": "60%", "away": "40%"}}, "h2h": []}]}, hdr
+        if "/lineups" in url:
+            xi = [{"player": {"name": f"Игрок {i}", "number": i, "pos": "G" if i == 1 else "D" if i < 6 else "M" if i < 10 else "F"}} for i in range(1, 12)]
+            return {"errors": [], "response": [{"team": {"name": "Home"}, "formation": "4-3-3", "coach": {"name": "Тренер А"}, "startXI": xi},
+                                               {"team": {"name": "Away"}, "formation": "4-2-3-1", "coach": {"name": "Тренер Б"}, "startXI": xi}]}, hdr
+        if "/injuries" in url:
+            return {"errors": [], "response": [{"player": {"name": "Иван Пример", "type": "Missing Fixture", "reason": "Knee Injury"},
+                                                "team": {"name": "Home"}}]}, hdr
+    if "getUpdates" in url:
+        return {"ok": True, "result": []}, {}
+    raise AssertionError("неожиданный запрос " + url)
+
+
+def fake_post(url, payload, timeout=30):
+    sent.append(payload)
+    return {"ok": True}
+
+
+if __name__ == "__main__":
+    import os
+    sys.stdout.reconfigure(encoding="utf-8")
+    real_http_json = common.http_json
+    CFG = json.loads((common.ROOT / "config.json").read_text(encoding="utf-8"))
+    import misli
+    misli.http_json = fake_http_json
+    MATCHES = misli.fetch(CFG["leagues"], CFG["days_ahead"])
+    # временное состояние, чтобы не испортить настоящее
+    tmp = Path(tempfile.mkdtemp())
+    common.STATE_DIR = tmp
+    import apifootball, oddsapi, telegram, run
+    for mod in (apifootball, oddsapi, telegram):
+        mod.http_json = fake_http_json
+    telegram.http_post_json = fake_post
+    run.STATE_DIR = tmp
+    if "--demo" not in sys.argv:
+        common.DATA_DIR = run.DATA_DIR = tmp / "data"
+    apifootball.time.sleep = lambda s: None
+    os.environ.update({"ODDS_API_KEY": "test", "API_FOOTBALL_KEY": "test", "TELEGRAM_BOT_TOKEN": "test",
+                       "TELEGRAM_CHAT_ID": "1", "APP_URL": "https://example.github.io/betapp/"})
+    run.main()
+    data = json.loads((common.DATA_DIR / "matches.json").read_text(encoding="utf-8"))
+    picks = [m for m in data["matches"] if m.get("pick")]
+    with_fair = sum(1 for m in data["matches"] if m.get("has_fair"))
+    with_apif = sum(1 for m in data["matches"] if m.get("apif"))
+    print(f"\nматчей {len(data['matches'])}, с линией Pinnacle {with_fair}, с API-Football {with_apif}, ставок {len(picks)}")
+    assert with_fair > 30, "сопоставление с The Odds API не сработало"
+    assert with_apif > 30, "сопоставление с API-Football не сработало"
+    assert picks, "нет ни одной ставки"
+    p = picks[0]
+    print(p["home"], "-", p["away"], p["pick"]["label"], p["pick"]["odds"], f"EV {p['pick']['ev']:.3f}")
+    for r in p["pick"]["reasons"]:
+        print("  •", r)
+    print("\nTelegram сообщений:", len(sent))
+    for s in sent[:3]:
+        print("---\n" + s.get("text", str(s))[:400])
+    from model import settle
+    assert settle("1x2", "1", None, 2, 1) == "won" and settle("ou", "O", 2.5, 1, 1) == "lost"
+    assert settle("dc", "X2", None, 0, 0) == "won" and settle("btts", "Y", None, 1, 0) == "lost"
+    assert settle("ou", "U", 2.0, 1, 1) == "void"
+    shutil.rmtree(tmp, ignore_errors=True)
+    print("\nСАМОПРОВЕРКА ПРОЙДЕНА")
