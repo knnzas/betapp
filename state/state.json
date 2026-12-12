@@ -9,9 +9,9 @@
  },
  "apif": {
   "day": "2026-12-12",
-  "used": 52,
+  "used": 53,
   "pred_today": 25,
-  "server_remaining": 48
+  "server_remaining": 99
  },
  "fixture_map": {
   "3119409": {
