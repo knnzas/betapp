@@ -109,7 +109,15 @@ if __name__ == "__main__":
     # временное состояние, чтобы не испортить настоящее
     tmp = Path(tempfile.mkdtemp())
     common.STATE_DIR = tmp
-    import apifootball, oddsapi, telegram, run
+    import apifootball, oddsapi, sources, telegram, run
+    real_text, FEED = sources.http_text, []
+
+    def fake_text(url, timeout=25):  # ClubElo со страницей из наших же матчей
+        cell = "<tr><td data-live-status-game-id=\"1\"><span data-utc-time='{}'></span></td>{}{}"
+        r = '<td><span class="min641">{}</span></td><td><span class="min1081">{}</span></td><td><span class="min1081">{}</span></td></tr>'
+        return "".join(cell.format(datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), '<td></td><tr style="height: 20px;">'[:9] + r.format(ENG.get(m["home"], m["home"]), "45.0", "25.0"),
+                                   '<tr style="height: 20px;">' + r.format(ENG.get(m["away"], m["away"]), "30.0", "1.0")) for m in MATCHES)
+    sources.http_text = fake_text
     for mod in (apifootball, oddsapi, telegram):
         mod.http_json = fake_http_json
     telegram.http_post_json = fake_post
@@ -152,6 +160,35 @@ if __name__ == "__main__":
         run.main()
         (day2,) = json.loads((common.DATA_DIR / "stats.json").read_text(encoding="utf-8"))["days"].values()
         assert day2["runs"] == 2 and len(set(day2["compared"])) == len(day2["compared"])
+    import accuracy
+    row = ('<tr style="height: 20px;"><td><span class="min641">{}</span><span class="min1081"></span></td><td>15</td>'
+           '<td><span class="min1081">{}</span></td><td><span class="min1081">{}</span></td><td><span class="min1081">99.0</span></td></tr>')
+    cell = "<tr><td data-live-status-game-id=\"1\"><span data-utc-time='2026-12-12T10:30Z'></span></td>"
+    page = cell + row.format("A &amp; B", "50.0", "30.0").replace('<tr style="height: 20px;">', "") + row.format("Kasimpasa", "20.0", "5.0")
+    (elo,) = sources.parse_clubelo(page + page.replace("20.0", "70.0"))  # вторая игра с суммой 150% отброшена
+    assert elo["p"] == {"1": 0.5, "X": 0.3, "2": 0.2} and elo["home"] == "A & B"
+    assert any(m.get("src_p") for m in data["matches"]), "ClubElo не подключился к матчам"
+    def boom(url, timeout=25):
+        raise OSError("нет сети")
+    sources.http_text = boom
+    assert sources.update([dict(picks[0])], {}, data["generated_at"]) == ["ClubElo (рейтинг): OSError"]
+    o3 = lambda a, b, c: {"1": a, "X": b, "2": c}
+    rows = {"5": {"home": "A", "away": "B", "kickoff": 1, "odds": o3(1.5, 4.0, 6.0), "p": {"pinnacle": o3(0.6, 0.25, 0.15), "claude": o3(0.2, 0.3, 0.5)}, "e": {"a.com": "1", "b.com": "2"}},
+            "6": {"home": "C", "away": "D", "kickoff": 2, "odds": o3(2.0, 3.0, 4.0), "p": {"pinnacle": o3(0.5, 0.3, 0.2)}}}
+    res = {"5": {"gh": 2, "ga": 0, "status": "FT"}, "6": {"gh": None, "ga": None, "status": "CANC"}}
+    accuracy.settle(rows, res, 10)
+    accuracy.settle(rows, res, 10)
+    acc = accuracy.summary(rows, accuracy.NAMES, 10)
+    assert set(rows) == {"5"} and acc["sources"]["pinnacle"]["hit"] == 1 and acc["sources"]["claude"]["hit"] == 0
+    assert acc["sources"]["pinnacle"]["brier"] == 0.245 and acc["sources"]["claude"]["vs"] > 0  # 0.4²+0.25²+0.15²
+    assert acc["experts"] == {"a.com": {"n": 1, "won": 1, "profit": 0.5}, "b.com": {"n": 1, "won": 0, "profit": -1}}
+    assert acc["tactics"]["fav"]["profit"] == 0.5 and acc["tactics"]["claude"]["profit"] == -1
+    fc = {}
+    m0 = next(m for m in data["matches"] if m.get("has_fair"))
+    accuracy.record(fc, [m0], {}, m0["kickoff"] - 1)
+    before = json.dumps(fc)
+    accuracy.record(fc, [m0], {"matches": {str(m0["id"]): {"p": o3(1, 0, 0)}}}, m0["kickoff"])  # матч начался — не трогаем
+    assert json.dumps(fc) == before and "pinnacle" in fc[str(m0["id"])]["p"]
     import analyst
     from validate_claude import clean
     noon = data["generated_at"] // 86400000 * 86400000 + 12 * 3600 * 1000  # 16:00 по Баку
@@ -170,6 +207,11 @@ if __name__ == "__main__":
     bad = {"generated_at": float("nan"), "matches": {a: {"verdict": "skip", "points": {"x": 1}, "sources": 5, "confidence": float("inf"),
                                                          "p": {"1": float("nan"), "X": 0.3, "2": 0.3}}}}
     assert clean(bad)["matches"][a]["points"] == [] and clean({"matches": [1]})["matches"] == {}
+    ex = clean({"matches": {a: {"verdict": "skip", "experts": [{"name": "X", "pick": "1", "url": "https://www.bbc.com/a"}, {"pick": "2", "url": "https://bbc.com/b"},
+                                                              {"pick": "9", "url": "https://c.com"}, {"pick": "1", "url": "javascript:1"}, 7]}}})
+    assert [(e["site"], e["pick"]) for e in ex["matches"][a]["experts"]] == [("bbc.com", "1")]
+    txt = run.digest(data["matches"], {"matches": {}}, rows, data["generated_at"], 4)
+    assert all(len(x) < 600 for x in txt)
     from model import devig
     p, margin = devig([1.55, 4.88, 5.41])  # фаворит дороже, чем при простом делении (0.623), сумма = 1
     assert 0.63 < p[0] < 0.64 and abs(sum(p) - 1) < 1e-9 and 0.03 < margin < 0.04

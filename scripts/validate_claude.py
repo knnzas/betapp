@@ -59,6 +59,14 @@ def clean(raw):
             s = p["1"] + p["X"] + p["2"]
             if 0.9 <= s <= 1.1:
                 item["p"] = {k: round(p[k] / s, 3) for k in ("1", "X", "2")}
+        experts = {}
+        for x in items(m.get("experts"))[:10]:  # мнение = сайт из ссылки + исход; один сайт — один голос
+            u = https(x.get("url")) if isinstance(x, dict) else None
+            if u and x.get("pick") in ("1", "X", "2"):
+                site = (urlparse(u).hostname or "").removeprefix("www.")[:40]
+                experts.setdefault(site, {"site": site, "name": text(x.get("name", ""), 60), "pick": x["pick"], "url": u})
+        if experts:
+            item["experts"] = list(experts.values())
         for src in items(m.get("sources"))[:6]:
             if isinstance(src, dict):
                 u = https(src.get("url"))

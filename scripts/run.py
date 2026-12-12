@@ -6,10 +6,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import accuracy  # noqa: E402
 import apifootball as af  # noqa: E402
 import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
+import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
                     now_ms, save_json)
@@ -35,7 +37,41 @@ def fmt_pick_line(m, tz):
     t = local_dt(m["kickoff"], tz).strftime("%d.%m %H:%M")
     stars = "★" * p["confidence"] + "☆" * (3 - p["confidence"])
     return (f"<b>{esc(m['home'])} — {esc(m['away'])}</b>\n{t} · {esc(m['league_name'])}\n"
-            f"➜ {esc(p['label'])}, коэф. <b>{p['odds']:.2f}</b> · перевес +{p['ev'] * 100:.1f}% · уверенность {stars}")
+            f"➜ {esc(p['label'])}, коэф. <b>{p['odds']:.2f}</b>, справедливо {1 / p['p']:.2f} {stars}")
+
+
+BIG = ("ucl", "epl", "laliga", "seriea", "bundesliga", "ligue1", "uel", "turkey", "azerbaijan")
+
+
+def digest(matches, claude, forecasts, now, tz):
+    """Три матча дня и вчерашние итоги: сводка полезна и без ставок."""
+    def info(m):
+        mk = next((x for x in m["markets"] if x["key"] == "1x2"), None)
+        p = {o["key"]: o.get("fair_p") or o.get("misli_p") for o in mk["outcomes"]} if mk else {}
+        return p if len(p) == 3 and all(p.values()) else None
+
+    notes = claude.get("matches") or {}
+    day = [m for m in matches if m["league"] in BIG and now < m["kickoff"] < now + 18 * H and info(m)]
+    day.sort(key=lambda m: (str(m["id"]) not in notes, BIG.index(m["league"]), m["kickoff"]))
+    out = []
+    if day:
+        out.append("⚽ <b>Матчи дня</b>")
+    for m in day[:3]:
+        p = info(m)
+        s = (notes.get(str(m["id"])) or {}).get("summary", "")
+        s = s if len(s) <= 180 else s[:180].rsplit(" ", 1)[0] + "…"
+        out.append(f"<b>{esc(m['home'])} — {esc(m['away'])}</b>, {local_dt(m['kickoff'], tz).strftime('%H:%M')}\n"
+                   f"Шансы: {p['1'] * 100:.0f}% / {p['X'] * 100:.0f}% / {p['2'] * 100:.0f}%" + (f"\n{esc(s)}" if s else ""))
+    old = [r for r in forecasts.values() if "r" in r and now - r["kickoff"] < 30 * H and "pinnacle" in r["p"]]
+    if old:
+        top = lambda r: max(r["p"]["pinnacle"], key=r["p"]["pinnacle"].get)
+        text = f"📊 Вчера фавориты выиграли {sum(top(r) == r['r'] for r in old)} из {len(old)}."
+        miss = max((r for r in old if top(r) != r["r"]), key=lambda r: max(r["p"]["pinnacle"].values()), default=None)
+        if miss:
+            text += (f" Главная неожиданность: {esc(miss['home'])} — {esc(miss['away'])}, "
+                     f"фаворит с шансом {max(miss['p']['pinnacle'].values()) * 100:.0f}% не выиграл.")
+        out.append(text)
+    return out
 
 
 SECRET_ENVS = ("ODDS_API_KEY", "API_FOOTBALL_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
@@ -136,6 +172,9 @@ def run(state):
         if src:
             m["home"], m["away"] = src["home"], src["away"]
 
+    src_cache = load_json(STATE_DIR / "sources.json", {})
+    errors += sources.update(matches, src_cache, now)
+
     def apif_data(m):
         e = fmap.get(str(m["id"]))
         if not e:
@@ -222,6 +261,13 @@ def run(state):
     if misli_ok:
         day_stats.update(stats, matches, now, tz, cfg, model.human_label)
 
+    # кто угадывает лучше: прогнозы запоминаем до матча, после сверяем
+    forecasts = load_json(STATE_DIR / "forecasts.json", {})
+    claude = load_json(DATA_DIR / "claude.json", {})
+    if misli_ok:
+        accuracy.record(forecasts, matches, claude, now)
+    accuracy.settle(forecasts, results, now)
+
     # 6) Telegram
     bot = Bot(os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"), app_url())
     tg = state.setdefault("tg", {})
@@ -232,8 +278,8 @@ def run(state):
     new_picks = [m for m in fresh if m["pick"]["ev"] >= cfg["notify_min_ev"] and m["kickoff"] - now < 36 * H
                  and not notified.get(f"pick:{m['id']}:{m['pick']['key']}")]
     if new_picks:
-        txt = ("🎯 <b>Новые value-ставки</b>\n\n" + "\n\n".join(fmt_pick_line(m, tz) for m in new_picks[:6]) +
-               "\n\nСколько ставить — в приложении (зависит от твоего банка).")
+        txt = ("🎯 <b>Нашёл цену выше обычной</b>\n\n" + "\n\n".join(fmt_pick_line(m, tz) for m in new_picks[:6]) +
+               "\n\nСтавка может проиграть. Сумма по твоим настройкам есть в приложении.")
         if bot.send(txt):
             for m in new_picks[:6]:
                 notified[f"pick:{m['id']}:{m['pick']['key']}"] = now
@@ -266,9 +312,10 @@ def run(state):
         lines = [f"☀️ <b>Подборка на {loc.strftime('%d.%m')}</b>"]
         if soon:
             lines += [fmt_pick_line(m, tz) for m in soon[:5]]
-            lines.append("Сколько ставить — в приложении (зависит от твоего банка).")
+            lines.append("Ставка может проиграть. Сумма по твоим настройкам есть в приложении.")
         else:
-            lines.append("Сегодня value-ставок не нашлось. Это нормально — лучше пропустить день, чем ставить без перевеса.")
+            lines.append("Выгодных цен пока нет. Если появятся, напишу.")
+        lines += digest(matches, claude, forecasts, now, tz)
         if y:
             pr = sum(h.get("profit", 0) for h in y)
             lines.append(f"Вчера по рекомендациям зашло {sum(h['result'] == 'won' for h in y)} из {len(y)}. "
@@ -291,12 +338,16 @@ def run(state):
         "generated_at": now, "tz": tz, "status": status, "errors": [redact(e) for e in errors[:20]],
         "leagues": [{"key": lg["key"], "name": lg["name"], "sharp": bool(lg.get("odds_api"))} for lg in cfg["leagues"]],
         "settings": {k: cfg[k] for k in ("min_ev", "min_prob", "max_odds")},
+        "source_names": {**accuracy.NAMES, **sources.NAMES},
         "matches": matches,
     }
     save_json(DATA_DIR / "matches.json", out)
     save_json(DATA_DIR / "results.json", results)
     save_json(DATA_DIR / "history.json", history)
     save_json(DATA_DIR / "stats.json", stats)
+    save_json(DATA_DIR / "accuracy.json", accuracy.summary(forecasts, {**accuracy.NAMES, **sources.NAMES}, now))
+    save_json(STATE_DIR / "forecasts.json", forecasts)
+    save_json(STATE_DIR / "sources.json", src_cache)
     if not (DATA_DIR / "claude.json").exists():
         save_json(DATA_DIR / "claude.json", {"generated_at": None, "matches": {}}, pretty=True)
     save_json(STATE_DIR / "sharp_cache.json", sharp_cache)
