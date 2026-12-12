@@ -109,7 +109,16 @@ _PAIRS = [("igh", "ai"), ("sch", "s"), ("ch", "c"), ("sh", "s"), ("th", "t"), ("
           ("ey", "ei"), ("z", "s"), ("c", "k")]
 
 
+# misli пишет эти клубы так, что по буквам их не узнать
+ALIASES = {
+    "psj": "Paris Saint Germain", "olimpik lion": "Lyon", "olimpik marsel": "Marseille", "trua": "Troyes",
+    "suonsi siti": "Swansea City", "vulverhempton": "Wolverhampton Wanderers", "milluoll": "Millwall",
+    "bavariya": "Bayern Munich",
+}
+
+
 def norm_team(name):
+    name = ALIASES.get(name.lower().strip(), name)
     s = name.lower().translate(_AZ)
     s = unicodedata.normalize("NFKD", s)
     s = "".join(ch for ch in s if not unicodedata.combining(ch))

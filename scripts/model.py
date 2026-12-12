@@ -1,16 +1,25 @@
 """Честные вероятности, перевес (value), размер ставки и объяснения."""
 import statistics
 
-from common import now_ms
-
 SHARP_BOOKS = [("pinnacle", "Pinnacle"), ("betfair_ex_eu", "Betfair Exchange")]
 H = 3600 * 1000
 
 
 def devig(prices):
+    """Степенной метод: наценка сидит в основном в аутсайдерах, простое деление на сумму занижает фаворитов."""
     inv = [1 / p for p in prices]
     s = sum(inv)
-    return [x / s for x in inv], s - 1  # вероятности и маржа
+    if s <= 1 or max(inv) >= 1:
+        return [x / s for x in inv], s - 1
+    lo, hi = 1.0, 10.0
+    for _ in range(50):
+        k = (lo + hi) / 2
+        if sum(x ** k for x in inv) > 1:
+            lo = k
+        else:
+            hi = k
+    p = [x ** hi for x in inv]
+    return [x / sum(p) for x in p], s - 1  # вероятности и маржа
 
 
 def _market_median(books, getter, keys):
@@ -113,7 +122,7 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
             o["src"] = src
             if (not too_old and cfg["min_ev"] <= ev <= 0.30 and fp >= cfg["min_prob"] and o["odds"] <= cfg["max_odds"]):
                 kelly = ev / (o["odds"] - 1)
-                score = kelly * (1.0 if q == 2 else 0.6)
+                score = (ev >= cfg["notify_min_ev"], kelly * (1.0 if q == 2 else 0.6))
                 if not best or score > best[0]:
                     best = (score, mk, o, q, kelly)
 
@@ -166,7 +175,7 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
         reasons.append(f"На misli этот матч нельзя поставить одиночной: минимум {match['mbs']} события в купоне (MBS).")
 
     match["pick"] = {
-        "market": mk["key"], "market_name": f"{o['label']} · {mk['name']}", "line": mk.get("line"), "outcome": o["key"],
+        "key": f"{mk['key']}:{o['key']}:{mk.get('line')}", "market": mk["key"], "market_name": f"{o['label']} · {mk['name']}", "line": mk.get("line"), "outcome": o["key"],
         "label": human_label(match, mk["key"], o["key"], mk.get("line")),
         "odds": o["odds"], "p": o["fair_p"], "ev": o["ev"], "kelly": round(kelly, 4),
         "confidence": max(1, min(3, conf)), "source": o["src"], "reasons": reasons,

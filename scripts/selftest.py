@@ -166,7 +166,28 @@ if __name__ == "__main__":
     assert [str(m["id"]) for m in analyst.todo(d, one, noon)] == [b]  # разобранное не повторяем
     two = analyst.merge({"matches": {b: {"verdict": "bet"}}}, one, d, noon + 1)
     assert set(two["matches"]) == {a, b} and two["matches"][a]["at"] == noon and analyst.todo(d, two, noon) == []
-    assert clean(two)["matches"][a]["at"] == noon and "for_pick" not in clean(two)["matches"][a]
+    assert clean(two)["matches"][a]["at"] == noon and clean(two)["matches"][a]["for_pick"] == pm[0]["pick"]["key"]
+    bad = {"generated_at": float("nan"), "matches": {a: {"verdict": "skip", "points": {"x": 1}, "sources": 5, "confidence": float("inf"),
+                                                         "p": {"1": float("nan"), "X": 0.3, "2": 0.3}}}}
+    assert clean(bad)["matches"][a]["points"] == [] and clean({"matches": [1]})["matches"] == {}
+    from model import devig
+    p, margin = devig([1.55, 4.88, 5.41])  # фаворит дороже, чем при простом делении (0.623), сумма = 1
+    assert 0.63 < p[0] < 0.64 and abs(sum(p) - 1) < 1e-9 and 0.03 < margin < 0.04
+    t0 = data["generated_at"]
+    pair = common.match_events([(t0, "PSJ", "Paris"), (t0, "Olimpik Lion", "Olimpik Marsel"), (t0, "Hoffenhaym", "Bavariya")],
+                               [(t0, "Lyon", "Marseille"), (t0, "1899 Hoffenheim", "Bayern München"), (t0, "Paris Saint Germain", "Paris FC")],
+                               lambda x: x, lambda x: x)
+    assert pair == {0: 2, 1: 0, 2: 1}, pair
+    # бюджет The Odds API: выходные получают больше, потраченное не вычитается дважды
+    real_dt = oddsapi.datetime
+    class Sat(real_dt):
+        @classmethod
+        def now(cls, tz=None):
+            return real_dt(2026, 12, 12, 12, tzinfo=tz)
+    oddsapi.datetime = Sat
+    st = {"month": "2026-12", "day": "2026-12-12", "remaining": 467, "used_today": 22}
+    assert oddsapi._daily_allowance(st) == (23, 467), oddsapi._daily_allowance(st)
+    oddsapi.datetime = real_dt
     from model import settle
     assert settle("1x2", "1", None, 2, 1) == "won" and settle("ou", "O", 2.5, 1, 1) == "lost"
     assert settle("dc", "X2", None, 0, 0) == "won" and settle("btts", "Y", None, 1, 0) == "lost"

@@ -3,6 +3,7 @@ Claude-аналитик пушит только в ветку claude-analysis; �
 и только поля из белого списка: ссылки https, ограниченная длина текста, числа в допустимых пределах.
 Запуск: python scripts/validate_claude.py <вход.json> <выход.json>"""
 import json
+import math
 import sys
 from urllib.parse import urlparse
 
@@ -11,6 +12,14 @@ MAX_MATCHES = 20
 
 def text(v, limit):
     return str(v).replace("\x00", "")[:limit] if isinstance(v, (str, int, float)) else ""
+
+
+def num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def items(v):
+    return v if isinstance(v, list) else []
 
 
 def https(u):
@@ -23,32 +32,34 @@ def https(u):
 
 def clean(raw):
     out = {"generated_at": None, "model": "Claude", "matches": {}}
-    if isinstance(raw.get("generated_at"), (int, float)):
+    if num(raw.get("generated_at")):
         out["generated_at"] = int(raw["generated_at"])
     out["model"] = text(raw.get("model", "Claude"), 40) or "Claude"
-    for mid, m in list((raw.get("matches") or {}).items())[:MAX_MATCHES]:
+    for mid, m in list(raw["matches"].items() if isinstance(raw.get("matches"), dict) else [])[:MAX_MATCHES]:
         if not str(mid).isdigit() or not isinstance(m, dict):
             continue
         verdict = m.get("verdict")
         if verdict not in ("bet", "skip", "against"):
             continue
         item = {"verdict": verdict, "pick": text(m.get("pick", ""), 80), "summary": text(m.get("summary", ""), 600),
-                "points": [text(x, 300) for x in (m.get("points") or [])[:6] if text(x, 300)],
+                "points": [text(x, 300) for x in items(m.get("points"))[:6] if text(x, 300)],
                 "sources": []}
-        if isinstance(m.get("at"), (int, float)):
+        if num(m.get("at")):
             item["at"] = int(m["at"])
+        if isinstance(m.get("for_pick"), str):  # к какой ставке относится вердикт
+            item["for_pick"] = text(m["for_pick"], 30)
         try:
             c = int(m.get("confidence", 0))
             if 1 <= c <= 3:
                 item["confidence"] = c
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             pass
         p = m.get("p")
-        if isinstance(p, dict) and all(isinstance(p.get(k), (int, float)) and 0 <= p[k] <= 1 for k in ("1", "X", "2")):
+        if isinstance(p, dict) and all(num(p.get(k)) and 0 <= p[k] <= 1 for k in ("1", "X", "2")):
             s = p["1"] + p["X"] + p["2"]
             if 0.9 <= s <= 1.1:
                 item["p"] = {k: round(p[k] / s, 3) for k in ("1", "X", "2")}
-        for src in (m.get("sources") or [])[:6]:
+        for src in items(m.get("sources"))[:6]:
             if isinstance(src, dict):
                 u = https(src.get("url"))
                 if u:
@@ -61,10 +72,10 @@ if __name__ == "__main__":
     try:
         raw = json.load(open(sys.argv[1], encoding="utf-8"))
         assert isinstance(raw, dict)
+        res = clean(raw)
     except Exception as e:
         print("claude.json не прошёл проверку:", type(e).__name__)
         sys.exit(0)  # оставляем прежний разбор
-    res = clean(raw)
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print("разбор Claude: матчей", len(res["matches"]))

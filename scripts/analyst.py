@@ -15,7 +15,7 @@ MAX_MATCHES = 20  # как в validate_claude.py
 
 def pick_key(m):
     p = m.get("pick")
-    return f"{p['market']}:{p['outcome']}:{p.get('line')}" if p else None
+    return p["key"] if p else None
 
 
 def previous():

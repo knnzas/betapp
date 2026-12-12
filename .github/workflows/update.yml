@@ -28,7 +28,7 @@ jobs:
         run: |
           if git fetch -q --depth=1 origin claude-analysis 2>/dev/null; then
             if git show FETCH_HEAD:docs/data/claude.json > "$RUNNER_TEMP/claude_raw.json" 2>/dev/null; then
-              python scripts/validate_claude.py "$RUNNER_TEMP/claude_raw.json" docs/data/claude.json
+              python scripts/validate_claude.py "$RUNNER_TEMP/claude_raw.json" docs/data/claude.json || echo "разбор пропущен"
             fi
           else
             echo "ветки claude-analysis пока нет"

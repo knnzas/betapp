@@ -1,5 +1,5 @@
 """Главный запуск: собрать данные -> посчитать -> сохранить для приложения -> уведомить в Telegram.
-Запускается GitHub Actions каждые 30 минут. Локально: python scripts/run.py"""
+Запускается GitHub Actions каждые 15 минут. Локально: python scripts/run.py"""
 import os
 import sys
 from pathlib import Path
@@ -52,6 +52,9 @@ def redact(msg):
 
 
 def main():
+    for k in SECRET_ENVS:  # случайный перенос строки в секрете ломает запрос и может попасть в текст ошибки
+        if os.environ.get(k):
+            os.environ[k] = os.environ[k].strip()
     state = load_json(STATE_DIR / "state.json", {})
     try:
         run(state)
@@ -78,7 +81,6 @@ def run(state):
         matches = [m for m in prev.get("matches", []) if m["kickoff"] > now]
         for m in matches:
             m.pop("pick", None)
-            m["stale_odds"] = True
         status["misli"] = {"ok": False, "count": len(matches), "at": (prev.get("status", {}).get("misli") or {}).get("at")}
     log("misli:", len(matches), "матчей")
 
@@ -166,7 +168,7 @@ def run(state):
     if not status["misli"]["ok"]:  # старые коэффициенты — рекомендации не выдаём
         for m in matches:
             m["pick"] = None
-    status["apif"] = {"used_today": budget.st["used"], "limit": budget.limit, "blocked": budget.blocked,
+    status["apif"] = {"used_today": budget.st["used"], "limit": budget.limit, "blocked": budget.blocked and redact(budget.blocked),
                       "server_remaining": budget.st.get("server_remaining")}
 
     # 4) результаты
@@ -174,8 +176,9 @@ def run(state):
     for mid, e in fmap.items():
         f = fix_by_id.get(e["fid"])
         if f and (f["status"] in FINISHED or f["status"] in CANCELLED):
-            results[mid] = {"gh": f["gh"], "ga": f["ga"], "status": f["status"], "home": e["home"], "away": e["away"]}
-    results = {k: v for k, v in results.items() if k in fmap}
+            results[mid] = {"gh": f["gh"], "ga": f["ga"], "status": f["status"], "home": e["home"], "away": e["away"],
+                            "kickoff": e["kickoff"]}
+    results = {k: v for k, v in results.items() if v.get("kickoff", now) > now - 60 * 24 * H}
 
     # 5) история рекомендаций: одна запись на матч (последняя рекомендация до начала)
     misli_ok = status["misli"]["ok"]
@@ -227,13 +230,13 @@ def run(state):
     notified = tg.setdefault("notified", {})
     fresh = [m for m in matches if m.get("pick") and misli_ok and m["kickoff"] > now]
     new_picks = [m for m in fresh if m["pick"]["ev"] >= cfg["notify_min_ev"] and m["kickoff"] - now < 36 * H
-                 and not notified.get(f"pick:{m['id']}")]
+                 and not notified.get(f"pick:{m['id']}:{m['pick']['key']}")]
     if new_picks:
         txt = ("🎯 <b>Новые value-ставки</b>\n\n" + "\n\n".join(fmt_pick_line(m, tz) for m in new_picks[:6]) +
                "\n\nСколько ставить — в приложении (зависит от твоего банка).")
         if bot.send(txt):
             for m in new_picks[:6]:
-                notified[f"pick:{m['id']}"] = now
+                notified[f"pick:{m['id']}:{m['pick']['key']}"] = now
     # составы вышли
     for m in fresh:
         if m.get("apif") and m["apif"].get("lineups") and not notified.get(f"lu:{m['id']}"):

@@ -11,7 +11,7 @@
   "apifootball_daily_budget": 90,
   "apifootball_predictions_per_day": 25,
   "odds_api_regions": "eu",
-  "odds_api_markets": "h2h,totals",
+  "odds_api_markets": "h2h",
   "leagues": [
     {"key": "epl", "name": "Англия · Премьер-лига", "misli_ids": [536], "odds_api": "soccer_epl", "apif": 39},
     {"key": "laliga", "name": "Испания · Ла Лига", "misli_ids": [550], "odds_api": "soccer_spain_la_liga", "apif": 140},
