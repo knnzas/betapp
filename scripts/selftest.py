@@ -139,6 +139,9 @@ if __name__ == "__main__":
     (day,) = days.values()
     assert day["runs"] == 1 and len(day["picks"]) == len(picks) and len(day["compared"]) >= len(picks)
     assert day["best"]["ev"] >= max(m["pick"]["ev"] for m in picks)
+    import stats as day_stats
+    old = {**picks[0], "sharp_age_min": 200}  # линия старше 3 ч в статистику не идёт
+    assert day_stats.best_outcome(picks[0], CFG) and not day_stats.best_outcome(old, CFG)
     if "--demo" not in sys.argv:  # второй запуск за день не должен считать те же матчи дважды
         run.main()
         (day2,) = json.loads((common.DATA_DIR / "stats.json").read_text(encoding="utf-8"))["days"].values()

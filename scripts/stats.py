@@ -4,7 +4,7 @@ from common import local_dt
 
 H = 3600 * 1000
 KEEP_DAYS = 60
-MAX_AGE_MIN = 12 * 60  # как too_old в model.analyze
+MAX_AGE_MIN = 3 * 60  # только свежая линия: со старой «лучший перевес» — это просто сдвиг рынка, а не value
 
 
 def best_outcome(m, cfg):
