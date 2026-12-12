@@ -140,7 +140,13 @@ if __name__ == "__main__":
     assert day["runs"] == 1 and len(day["picks"]) == len(picks) and len(day["compared"]) >= len(picks)
     assert day["best"]["ev"] >= max(m["pick"]["ev"] for m in picks)
     import stats as day_stats
-    old = {**picks[0], "sharp_age_min": 200}  # линия старше 3 ч в статистику не идёт
+    import copy, model
+    old = copy.deepcopy(picks[0])  # тот же матч, но линия старше 3 ч: ни ставки, ни статистики
+    sev = {"home": old["home"], "away": old["away"], "books": {"pinnacle": {"h2h": {"1": 2.0, "X": 3.5, "2": 4.0}}}}
+    old["markets"] = [{"key": "1x2", "name": "Исход", "line": None, "outcomes": [
+        {"key": k, "label": k, "odds": o, "prev": None} for k, o in (("1", 2.3), ("X", 3.3), ("2", 3.6))]}]
+    assert model.analyze(copy.deepcopy(old), sev, 2.9 * 3600e3, None, None, None, CFG)["pick"]["outcome"] == "1"
+    assert model.analyze(old, sev, 3.1 * 3600e3, None, None, None, CFG)["pick"] is None
     assert day_stats.best_outcome(picks[0], CFG) and not day_stats.best_outcome(old, CFG)
     if "--demo" not in sys.argv:  # второй запуск за день не должен считать те же матчи дважды
         run.main()

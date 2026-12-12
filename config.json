@@ -5,6 +5,7 @@
   "notify_min_ev": 0.04,
   "min_prob": 0.2,
   "max_odds": 6.0,
+  "max_line_age_hours": 3,
   "odds_move_alert": 0.07,
   "digest_hour_local": 10,
   "apifootball_daily_budget": 90,

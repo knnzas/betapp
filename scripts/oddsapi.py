@@ -7,6 +7,8 @@ from common import HttpError, http_json, iso_to_ms, log, now_ms
 
 BASE = "https://api.the-odds-api.com/v4/sports"
 SHARP_KEEP_MS = 36 * 3600 * 1000
+DAY = 24 * 3600 * 1000
+CLOSE = 2 * 3600 * 1000
 
 
 def _simplify(ev):
@@ -45,7 +47,6 @@ def _daily_allowance(st):
     if st.get("day") != today.strftime("%Y-%m-%d"):
         st["day"] = today.strftime("%Y-%m-%d")
         st["used_today"] = 0
-        st["far_today"] = 0
     days_left = calendar.monthrange(today.year, today.month)[1] - today.day + 1
     remaining = st.get("remaining", 500)
     return max(0, remaining // days_left - st["used_today"]), remaining
@@ -63,30 +64,34 @@ def update(api_key, leagues, misli_matches, state, cache, regions="eu", markets=
     for m in misli_matches:
         soonest[m["league"]] = min(soonest.get(m["league"], 1 << 62), m["kickoff"])
 
-    # «далёкие» обновления (раз в 12 ч, до матча < 24 ч) тратят не больше половины дневной нормы,
-    # остальное бережём на свежую линию перед стартом (до матча < 4 ч, раз в ~1.5 ч)
-    daily = allowance + st.get("used_today", 0)
-    far_left = max(0, daily // 2 - st.get("far_today", 0))
-    queue = []
+    # Ставки даём только по свежей линии, поэтому главное — обновить каждую играющую сегодня лигу перед матчем.
+    # 0: первое обновление за 2 ч до матча; 1: повторное (раз в ~1.5 ч); 2: раннее (раз в 12 ч, до матча < 24 ч).
+    # Повторные и ранние берут только то, что останется сверх запаса на первые обновления других лиг.
+    day_end = (now // DAY + 1) * DAY
+    queue, waiting = [], set()
     for lg in leagues:
-        key = lg.get("odds_api")
-        if not key or lg["key"] not in soonest:
+        if not lg.get("odds_api") or lg["key"] not in soonest:
             continue
-        until = soonest[lg["key"]] - now
-        age = now - cache.get(lg["key"], {}).get("fetched_at", 0)
-        if until < 4 * 3600 * 1000 and age > 95 * 60 * 1000:
-            queue.append((0, until, lg))
-        elif until < 24 * 3600 * 1000 and age > 12 * 3600 * 1000:
-            queue.append((1, until, lg))
+        start = soonest[lg["key"]]
+        until = start - now
+        fetched = cache.get(lg["key"], {}).get("fetched_at", 0)
+        age = now - fetched
+        first = fetched < start - CLOSE
+        if first and start - CLOSE < day_end:
+            waiting.add(lg["key"])
+        if until < CLOSE and age > 95 * 60 * 1000:
+            queue.append((0 if first else 1, until, lg))
+        elif until < DAY and age > 12 * 3600 * 1000:
+            queue.append((2, until, lg))
     queue.sort(key=lambda x: (x[0], x[1]))
     status = {"remaining": remaining, "allowance_today": allowance, "fetched": [], "errors": []}
     if not api_key:
         status["errors"].append("нет ключа ODDS_API_KEY")
         return status
-    for far, _, lg in queue:
+    for rank, _, lg in queue:
         if allowance < cost:
             break
-        if far and far_left < cost:
+        if rank and allowance - cost * len(waiting - {lg["key"]}) < cost:
             continue
         qs = urlencode({"apiKey": api_key, "regions": regions, "markets": markets,
                         "oddsFormat": "decimal", "dateFormat": "iso"})
@@ -103,9 +108,8 @@ def update(api_key, leagues, misli_matches, state, cache, regions="eu", markets=
         spent = int(headers.get("x-requests-last", cost) or cost)
         allowance -= spent
         st["used_today"] = st.get("used_today", 0) + spent
-        if far:
-            far_left -= spent
-            st["far_today"] = st.get("far_today", 0) + spent
+        if rank == 0:
+            waiting.discard(lg["key"])
         if headers.get("x-requests-remaining"):
             st["remaining"] = int(float(headers["x-requests-remaining"]))
             used = int(float(headers.get("x-requests-used", 0)))

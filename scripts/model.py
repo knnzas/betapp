@@ -77,8 +77,8 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
     """Добавляет в match: fair-вероятности по исходам, pick, причины."""
     fair = fair_probs(sharp_ev)
     f1x2, src1x2, q1x2 = _best_fair(fair.get("1x2"))
-    stale = sharp_age_ms is not None and sharp_age_ms > 6 * H
-    too_old = sharp_age_ms is not None and sharp_age_ms > 12 * H
+    # по старой линии «перевес» часто ложный (рынок уже сдвинулся) — ставок по ней не даём
+    too_old = sharp_age_ms is not None and sharp_age_ms > cfg["max_line_age_hours"] * H
     best = None
 
     for mk in match["markets"]:
@@ -113,12 +113,13 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
             o["src"] = src
             if (not too_old and cfg["min_ev"] <= ev <= 0.30 and fp >= cfg["min_prob"] and o["odds"] <= cfg["max_odds"]):
                 kelly = ev / (o["odds"] - 1)
-                score = kelly * (1.0 if q == 2 else 0.6) * (0.6 if stale else 1.0)
+                score = kelly * (1.0 if q == 2 else 0.6)
                 if not best or score > best[0]:
                     best = (score, mk, o, q, kelly)
 
     match["sharp_age_min"] = round(sharp_age_ms / 60000) if sharp_age_ms is not None else None
     match["has_fair"] = f1x2 is not None
+    match["line_old"] = too_old
     if not best:
         match["pick"] = None
         return match
@@ -159,9 +160,8 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
         reasons.append("Составы уже объявлены — проверь, все ли ключевые игроки на поле.")
     else:
         reasons.append("Составов пока нет. Лучше дождаться их (выходят примерно за час до матча).")
-    if stale:
-        conf -= 1
-        reasons.append(f"Линия Pinnacle обновлялась {match['sharp_age_min'] // 60} ч назад — коэффициенты могли сдвинуться.")
+    if match["sharp_age_min"] and match["sharp_age_min"] >= 60:
+        reasons.append(f"Честную линию проверяли {match['sharp_age_min'] // 60} ч {match['sharp_age_min'] % 60} мин назад.")
     if match.get("mbs", 1) > 1:
         reasons.append(f"На misli этот матч нельзя поставить одиночной: минимум {match['mbs']} события в купоне (MBS).")
 

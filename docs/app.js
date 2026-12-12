@@ -290,7 +290,7 @@ function emptyData() {
 function matchRow(m) {
   const mk = m.markets.find((x) => x.key === "1x2");
   const cells = mk ? mk.outcomes.map((o) => {
-    const v = o.ev != null && o.ev * 100 >= S.settings.minEv && o.ev <= 0.3;
+    const v = !m.line_old && o.ev != null && o.ev * 100 >= S.settings.minEv && o.ev <= 0.3;
     return `<div class="o${v ? " v" : ""}">${o.odds.toFixed(2)}<small>${o.key === "X" ? "X" : o.key === "1" ? "П1" : "П2"}${v ? " +" + Math.round(o.ev * 100) + "%" : ""}</small></div>`;
   }).join("") : "";
   return `<button class="row" data-open="${esc(m.id)}" type="button"><div class="t">${hm(m.kickoff)}</div>
@@ -351,7 +351,7 @@ function sourcesTable(m) {
 function marketsCard(m) {
   return `<details class="card fold"><summary><h3>Все рынки misli.az — подробный расчёт</h3></summary>${m.markets.map((mk) => `<div class="mk"><div class="mk-h"><span>${esc(mk.name)}</span><span>наценка ${pc(mk.margin || 0, 1)}</span></div>
     <div class="mk-o">${mk.outcomes.map((o) => {
-      const cls = o.ev == null ? "" : o.ev * 100 >= S.settings.minEv && o.ev <= 0.3 ? " v" : o.ev < 0 ? " ng" : "";
+      const cls = o.ev == null || m.line_old ? "" : o.ev * 100 >= S.settings.minEv && o.ev <= 0.3 ? " v" : o.ev < 0 ? " ng" : "";
       return `<div class="mo${cls}"><div class="l">${esc(o.label)}</div><div class="od">${o.odds.toFixed(2)}</div>
         <div class="ev">${o.ev == null ? "нет линии" : "честный " + o.fair_odds.toFixed(2) + " · " + (o.ev >= 0 ? "+" : "") + (o.ev * 100).toFixed(1) + "%"}</div></div>`;
     }).join("")}</div></div>`).join("")}</details>`;
@@ -384,7 +384,7 @@ function detail(m) {
         <div style="text-align:right"><small>если зайдёт</small><b class="pos">+${money(st * (p.odds - 1))}</b></div></div>
       <div class="btns"><button class="btn pri" data-place="${esc(m.id)}" type="button">Я поставил</button><button class="btn" data-misli type="button">Открыть misli.az</button></div></div>`;
   } else {
-    h += `<div class="banner info">${m.has_fair ? "Сейчас misli не даёт коэффициент выше честного — value нет. Лучше пропустить или дождаться движения линии." : "По этой лиге нет линии Pinnacle, поэтому перевес не считаем. Ниже — коэффициенты и мнение моделей."}</div>`;
+    h += `<div class="banner info">${m.has_fair && m.line_old ? `Честную линию проверяли ${Math.floor(m.sharp_age_min / 60)} ч назад — по ней ставку не советую, перевес может быть ложным. Свежая линия обычно приходит за 2 часа до матча.` : m.has_fair ? "Сейчас misli не даёт коэффициент выше честного — value нет. Лучше пропустить или дождаться движения линии." : "По этой лиге нет линии Pinnacle, поэтому перевес не считаем. Ниже — коэффициенты и мнение моделей."}</div>`;
   }
   h += claudeCard(m) + sourcesTable(m) + marketsCard(m);
   if (pr) {

@@ -199,11 +199,12 @@ def run(state):
         for mk in m["markets"]:
             for o in mk["outcomes"]:
                 cur[(m["id"], mk["key"], o["key"], mk.get("line"))] = o
+    old_line = {m["id"] for m in matches if m.get("line_old")}
     for h in hist.values():
         o = cur.get((h["match_id"], h["market"], h["outcome"], h.get("line")))
         if o and h["kickoff"] > now and misli_ok:
             h["odds_close"] = o["odds"]
-            h["ev_close"] = o.get("ev")
+            h["ev_close"] = None if h["match_id"] in old_line else o.get("ev")
         r = results.get(str(h["match_id"]))
         if r and not h.get("result"):
             res = "void" if r["status"] in CANCELLED else model.settle(h["market"], h["outcome"], h.get("line"), r["gh"], r["ga"])

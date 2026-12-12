@@ -4,13 +4,11 @@ from common import local_dt
 
 H = 3600 * 1000
 KEEP_DAYS = 60
-MAX_AGE_MIN = 3 * 60  # только свежая линия: со старой «лучший перевес» — это просто сдвиг рынка, а не value
 
 
 def best_outcome(m, cfg):
     """Лучший исход матча по тем же правилам, что и рекомендация, но без порога перевеса."""
-    age = m.get("sharp_age_min")
-    if age is None or age > MAX_AGE_MIN:
+    if m.get("sharp_age_min") is None or m.get("line_old"):
         return None
     ok = [(o["ev"], mk, o) for mk in m["markets"] for o in mk["outcomes"]
           if o.get("ev") is not None and o["ev"] <= 0.30 and o["fair_p"] >= cfg["min_prob"] and o["odds"] <= cfg["max_odds"]]
