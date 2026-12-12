@@ -111,7 +111,7 @@ input, select { font: inherit; font-size: 16px; color: var(--tx); }
 .day.on { background: var(--tx); color: var(--bg); border-color: var(--tx); }
 .day.on small, .day.on i { color: #50565F; }
 .day .vdot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--val); margin-left: 3px; vertical-align: middle; }
-.lgs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -14px 4px; padding: 0 14px; }
+.lgs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -14px 10px; padding: 0 14px; }
 .lg { flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--s1); border: 1px solid var(--line); color: var(--mu); }
 .lg.on { color: var(--tx); border-color: var(--tx); }
 

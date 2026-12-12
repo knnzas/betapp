@@ -31,6 +31,7 @@ async function loadUser() {
   try {
     const base = await Store.get(["settings", "bets_n", "guess"]);
     try { S.settings = { ...DEFAULTS, ...JSON.parse(base.settings || "{}") }; } catch (e) { /* по умолчанию */ }
+    S.settings.maxPct = Math.min(3, S.settings.maxPct); S.settings.kellyFrac = Math.min(0.25, S.settings.kellyFrac); // смелые варианты убраны
     try { S.guess = JSON.parse(base.guess || "{}") || {}; } catch (e) { S.guess = {}; }
     const n = parseInt(base.bets_n || "0", 10) || 0;
     oldChunks = n;
