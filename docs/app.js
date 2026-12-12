@@ -358,14 +358,14 @@ function marketsCard(m) {
 }
 function claudeCard(m) {
   const c = claudeOf(m);
-  if (!c) return `<div class="card claude"><h3>Мнение Claude</h3><p class="muted" style="margin:0">Разбора пока нет. Claude анализирует ближайшие матчи с value 1–2 раза в день: новости, травмы, мотивацию, прогнозы экспертов.</p></div>`;
+  if (!c) return `<div class="card claude"><h3>Мнение Claude</h3><p class="muted" style="margin:0">Разбора пока нет. Утром Claude разбирает до 5 громких матчей, а с 14:00 до 23:00 раз в час — новые ставки.</p></div>`;
   const v = { bet: "Ставить", against: "Против", skip: "Пропустить" }[c.verdict] || c.verdict;
   return `<div class="card claude"><h3>Мнение Claude${c.model ? " · " + esc(c.model) : ""}</h3>
     <div class="verdict"><div class="big">${esc(v)}${c.pick ? ": " + esc(c.pick) : ""}</div>${c.confidence ? stars(Math.max(1, Math.min(3, c.confidence))) : ""}</div>
     ${c.summary ? `<p class="prose" style="margin:10px 0 0">${esc(c.summary)}</p>` : ""}
     ${c.points && c.points.length ? `<ul class="reasons">${c.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${c.sources && c.sources.length ? `<ul class="src-links">${c.sources.map((s) => { const u = safeUrl(s.url); return u ? `<li>↗ <a href="${esc(u)}" data-link="${esc(u)}" rel="noopener noreferrer">${esc(s.title || u)}</a></li>` : `<li class="muted">${esc(s.title || "")}</li>`; }).join("")}</ul>` : ""}
-    ${S.claude.generated_at ? `<p class="muted" style="margin:8px 0 0">Разбор от ${dmy(S.claude.generated_at)} ${hm(S.claude.generated_at)}</p>` : ""}</div>`;
+    ${c.at || S.claude.generated_at ? `<p class="muted" style="margin:8px 0 0">Разбор от ${dmy(c.at || S.claude.generated_at)} ${hm(c.at || S.claude.generated_at)}</p>` : ""}</div>`;
 }
 function detail(m) {
   const p = m.pick;

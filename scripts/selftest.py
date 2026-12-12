@@ -152,6 +152,21 @@ if __name__ == "__main__":
         run.main()
         (day2,) = json.loads((common.DATA_DIR / "stats.json").read_text(encoding="utf-8"))["days"].values()
         assert day2["runs"] == 2 and len(set(day2["compared"])) == len(day2["compared"])
+    import analyst
+    from validate_claude import clean
+    noon = data["generated_at"] // 86400000 * 86400000 + 12 * 3600 * 1000  # 16:00 по Баку
+    pm = [dict(m, kickoff=noon + (i + 1) * 3600 * 1000) for i, m in enumerate(picks[:2])]
+    quiet = dict(pm[0], id=1, league="epl", pick=None)
+    d = {"tz": 4, "generated_at": noon, "matches": pm + [quiet]}
+    assert [m["id"] for m in analyst.todo(d, {}, noon)] == [m["id"] for m in pm]  # днём только ставки
+    assert len(analyst.todo({**d, "generated_at": noon - 5 * 3600 * 1000}, {}, noon - 5 * 3600 * 1000)) == 3  # утром и громкие
+    assert analyst.todo(d, {}, noon + 7 * 3600 * 1000) == []  # старые данные
+    a, b = str(pm[0]["id"]), str(pm[1]["id"])
+    one = analyst.merge({"matches": {a: {"verdict": "skip"}}}, {}, d, noon)
+    assert [str(m["id"]) for m in analyst.todo(d, one, noon)] == [b]  # разобранное не повторяем
+    two = analyst.merge({"matches": {b: {"verdict": "bet"}}}, one, d, noon + 1)
+    assert set(two["matches"]) == {a, b} and two["matches"][a]["at"] == noon and analyst.todo(d, two, noon) == []
+    assert clean(two)["matches"][a]["at"] == noon and "for_pick" not in clean(two)["matches"][a]
     from model import settle
     assert settle("1x2", "1", None, 2, 1) == "won" and settle("ou", "O", 2.5, 1, 1) == "lost"
     assert settle("dc", "X2", None, 0, 0) == "won" and settle("btts", "Y", None, 1, 0) == "lost"

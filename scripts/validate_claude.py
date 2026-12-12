@@ -35,6 +35,8 @@ def clean(raw):
         item = {"verdict": verdict, "pick": text(m.get("pick", ""), 80), "summary": text(m.get("summary", ""), 600),
                 "points": [text(x, 300) for x in (m.get("points") or [])[:6] if text(x, 300)],
                 "sources": []}
+        if isinstance(m.get("at"), (int, float)):
+            item["at"] = int(m["at"])
         try:
             c = int(m.get("confidence", 0))
             if 1 <= c <= 3:
