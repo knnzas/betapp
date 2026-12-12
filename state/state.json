@@ -454,7 +454,9 @@
   }
  },
  "tg": {
-  "notified": {},
+  "notified": {
+   "cp:2026-12-12": 1797093920311
+  },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
   "digest_day": "2026-12-12"
