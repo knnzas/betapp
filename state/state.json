@@ -1,17 +1,17 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 489,
+  "remaining": 479,
   "used_today": 10,
-  "day": "2026-12-11",
-  "far_today": 10,
+  "day": "2026-12-12",
+  "far_today": 8,
   "remaining_reset": 500
  },
  "apif": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "used": 28,
   "pred_today": 25,
-  "server_remaining": 78
+  "server_remaining": 90
  },
  "fixture_map": {
   "3119409": {
@@ -217,11 +217,210 @@
    "kickoff": 1797104700000,
    "home": "Nitsa",
    "away": "Lans"
+  },
+  "3120512": {
+   "fid": 1584499,
+   "kickoff": 1797166800000,
+   "home": "Göztəpə",
+   "away": "Konyaspor"
+  },
+  "3120675": {
+   "fid": 1584497,
+   "kickoff": 1797177600000,
+   "home": "Fənərbaxça",
+   "away": "Trabzonspor"
+  },
+  "3120371": {
+   "fid": 1584500,
+   "kickoff": 1797157800000,
+   "home": "Kocaelispor",
+   "away": "Gənclərbirliyi"
+  },
+  "3120511": {
+   "fid": 1584501,
+   "kickoff": 1797166800000,
+   "home": "Çaykur Rizəspor",
+   "away": "İstanbul Başakşəhər"
+  },
+  "3121236": {
+   "fid": 1563327,
+   "kickoff": 1797170400000,
+   "home": "Linkoln Siti",
+   "away": "Norviç Siti"
+  },
+  "3114919": {
+   "fid": 1570490,
+   "kickoff": 1797192000000,
+   "home": "Real Madrid",
+   "away": "Osasuna"
+  },
+  "3114468": {
+   "fid": 1570483,
+   "kickoff": 1797166800000,
+   "home": "Atletiko Madrid",
+   "away": "Valensiya"
+  },
+  "3114595": {
+   "fid": 1570485,
+   "kickoff": 1797174900000,
+   "home": "Deportivo A Korunya",
+   "away": "Atletik Bilbao"
+  },
+  "3114784": {
+   "fid": 1570491,
+   "kickoff": 1797183000000,
+   "home": "Real Sosyedad",
+   "away": "Xetafe"
+  },
+  "3114918": {
+   "fid": 1550234,
+   "kickoff": 1797191100000,
+   "home": "Napoli",
+   "away": "Milan"
+  },
+  "3114733": {
+   "fid": 1550235,
+   "kickoff": 1797181200000,
+   "home": "Parma",
+   "away": "Fiorentina"
+  },
+  "3114526": {
+   "fid": 1550230,
+   "kickoff": 1797170400000,
+   "home": "İnter",
+   "away": "Torino"
+  },
+  "3114289": {
+   "fid": 1550232,
+   "kickoff": 1797161400000,
+   "home": "Latsio",
+   "away": "Roma"
+  },
+  "3114827": {
+   "fid": 1575255,
+   "kickoff": 1797186600000,
+   "home": "Verder Bremen",
+   "away": "Bayer Leverkuzen"
+  },
+  "3114558": {
+   "fid": 1575252,
+   "kickoff": 1797172200000,
+   "home": "Mayns 05",
+   "away": "Frayburq"
+  },
+  "3114522": {
+   "fid": 1557508,
+   "kickoff": 1797170400000,
+   "home": "Brayton",
+   "away": "Everton"
+  },
+  "3114521": {
+   "fid": 1557507,
+   "kickoff": 1797170400000,
+   "home": "Arsenal",
+   "away": "Bornmut"
+  },
+  "3114623": {
+   "fid": 1557509,
+   "kickoff": 1797179400000,
+   "home": "Koventri Siti",
+   "away": "Aston Villa"
+  },
+  "3114852": {
+   "fid": 1557510,
+   "kickoff": 1797188400000,
+   "home": "Kristal Pelas",
+   "away": "Mançester Yunayted"
+  },
+  "3114523": {
+   "fid": 1557516,
+   "kickoff": 1797170400000,
+   "home": "Sanderlend",
+   "away": "Nottinqem Forest"
+  },
+  "3121261": {
+   "fid": 1575570,
+   "kickoff": 1797175800000,
+   "home": "Moreyrense",
+   "away": "Famalikan"
+  },
+  "3121304": {
+   "fid": 1575567,
+   "kickoff": 1797193800000,
+   "home": "Portu",
+   "away": "Eştrela"
+  },
+  "3121249": {
+   "fid": 1575565,
+   "kickoff": 1797175800000,
+   "home": "Kaza Piya",
+   "away": "Nasyonal"
+  },
+  "3121246": {
+   "fid": 1575571,
+   "kickoff": 1797184800000,
+   "home": "Vitoriya Gimaraynş",
+   "away": "Alverca Futebol"
+  },
+  "3121274": {
+   "fid": 1552254,
+   "kickoff": 1797168600000,
+   "home": "Qroningen",
+   "away": "Feyenoord"
+  },
+  "3121286": {
+   "fid": 1552253,
+   "kickoff": 1797176700000,
+   "home": "AZ Alkmar",
+   "away": "NEK Neymeqen"
+  },
+  "3121255": {
+   "fid": 1552259,
+   "kickoff": 1797168600000,
+   "home": "Villem Tilburq II",
+   "away": "ADO Den Haaq"
+  },
+  "3121280": {
+   "fid": 1552256,
+   "kickoff": 1797160500000,
+   "home": "PSV",
+   "away": "SC Telstar"
+  },
+  "3121254": {
+   "fid": 1552252,
+   "kickoff": 1797188400000,
+   "home": "Ayaks",
+   "away": "Kambur"
+  },
+  "3114624": {
+   "fid": 1552853,
+   "kickoff": 1797178500000,
+   "home": "Renn",
+   "away": "Monako"
+  },
+  "3114524": {
+   "fid": 1552850,
+   "kickoff": 1797170400000,
+   "home": "Loryan",
+   "away": "Lill"
+  },
+  "3121319": {
+   "fid": 1601953,
+   "kickoff": 1797163200000,
+   "home": "Qarabağ",
+   "away": "Zirə"
+  },
+  "3121317": {
+   "fid": 1601954,
+   "kickoff": 1797172200000,
+   "home": "Sabah",
+   "away": "Şəfa"
   }
  },
  "tg": {
   "notified": {},
   "offset": 602469444,
-  "menu_url": "https://knnzas.github.io/betapp/"
+  "menu_url": "https://knnzas.github.io/betapp/",
+  "digest_day": "2026-12-12"
  }
 }
