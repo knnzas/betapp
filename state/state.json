@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 467,
-  "used_today": 22,
+  "remaining": 464,
+  "used_today": 25,
   "day": "2026-12-12",
   "far_today": 10,
   "remaining_reset": 500
@@ -415,6 +415,42 @@
    "kickoff": 1797172200000,
    "home": "Sabah",
    "away": "Şəfa"
+  },
+  "3114625": {
+   "fid": 1575248,
+   "kickoff": 1797179400000,
+   "home": "Hoffenhaym",
+   "away": "Bavariya"
+  },
+  "3120654": {
+   "fid": 1563326,
+   "kickoff": 1797087600000,
+   "home": "Çarlton Atletik",
+   "away": "Suonsi Siti"
+  },
+  "3120655": {
+   "fid": 1563334,
+   "kickoff": 1797087600000,
+   "home": "Vulverhempton",
+   "away": "Milluoll"
+  },
+  "3114917": {
+   "fid": 1552854,
+   "kickoff": 1797191100000,
+   "home": "Olimpik Lion",
+   "away": "Olimpik Marsel"
+  },
+  "3113015": {
+   "fid": 1552852,
+   "kickoff": 1797092100000,
+   "home": "PSJ",
+   "away": "Paris"
+  },
+  "3113157": {
+   "fid": 1552848,
+   "kickoff": 1797104700000,
+   "home": "Brest",
+   "away": "Trua"
   }
  },
  "tg": {
