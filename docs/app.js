@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const H = 3600e3;
 const CUR = "₼";
 const DEFAULTS = { bank: 100, kellyFrac: 0.25, maxPct: 3, minEv: 2, dayLossLimit: 0, stopAfter: 3 };
-const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, stats: { days: {} }, accuracy: {}, guess: {}, tab: "matches", day: null, league: "all",
+const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, stats: { days: {} }, accuracy: {}, coupons: { list: [] }, cp: "calm", guess: {}, tab: "matches", day: null, league: "all",
   settings: { ...DEFAULTS }, bets: [], openId: null, placing: null };
 
 /* ---------- хранилище: облако Telegram (личное) или память браузера ---------- */
@@ -166,7 +166,7 @@ async function getJSON(u, fallback) {
   try { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; return await r.json(); }
   catch (e) { return fallback; }
 }
-const FILES = { data: "matches", claude: "claude", results: "results", history: "history", stats: "stats", accuracy: "accuracy" };
+const FILES = { data: "matches", claude: "claude", results: "results", history: "history", stats: "stats", accuracy: "accuracy", coupons: "coupons" };
 async function loadData() {
   const ks = Object.keys(FILES);
   const got = await Promise.all(ks.map((k) => getJSON(`data/${FILES[k]}.json`, null)));
@@ -187,6 +187,11 @@ function autoSettle() {
   let changed = false;
   const byId = Object.fromEntries((S.data ? S.data.matches : []).map((m) => [String(m.id), m]));
   for (const b of S.bets) {
+    const c = b.status === "open" && b.cid && S.coupons.list.find((x) => x.id === b.cid);
+    if (c && ["won", "lost", "void"].includes(c.result)) {
+      if (c.result === "won" && c.final && c.final < c.odds) b.odds = Math.round(b.odds * c.final / c.odds * 100) / 100; // отменённый матч считается с коэффициентом 1
+      b.status = c.result; b.settledAt = Date.now(); b.auto = true; changed = true;
+    }
     if (b.status !== "open" || !b.mid) continue;
     const m = byId[String(b.mid)];
     if (m && m.kickoff > Date.now()) {
@@ -292,6 +297,43 @@ function emptyData() {
   return `<div class="empty"><b>Данных пока нет</b>Матчи загружаются. Зайди минут через 15.</div>`;
 }
 
+/* ---------- купон вечера ---------- */
+const CP_NAME = { calm: "Спокойный", risky: "Рискованный" };
+const cpLive = (g) => ["wait", "on", "off"].includes(g.state);
+const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+const cpStake = () => (S.loadFailed || S.userLoading || stopState() ? 0 : bankNow() >= 50 ? 2 : bankNow() >= 10 ? 1 : 0);
+function legRow(g) {
+  const started = g.kickoff <= Date.now();
+  const [ic, word] = { won: ["✅", "зашёл"], lost: ["❌", "не зашёл"], void: ["↩", "отменён"], none: ["?", "нет счёта"], on: ["🟢", "пока заходит"], off: ["🟡", "пока не заходит"] }[g.state] || ["⏳", started ? "начался, жду счёт" : "не начался"];
+  return `<div class="leg"><span class="leg-i" aria-hidden="true">${ic}</span><span class="leg-t">${esc(g.home)} — ${esc(g.away)}
+    <small>Победа ${esc(g.outcome === "1" ? g.home : g.away)} · ${g.odds.toFixed(2)} · шанс\u00a0${pc(g.p)}</small></span>
+    <span class="leg-s"><b class="num">${g.score && cpLive(g) ? esc(g.score) + (g.min ? ` <i>${esc(g.min)}′</i>` : "") : g.score ? esc(g.score) : hm(g.kickoff)}</b><small>${word}</small></span></div>`;
+}
+function couponBlock() {
+  const all = (S.coupons && S.coupons.list) || [], now = Date.now(), today = dayKey(now);
+  const last = all.length ? all[all.length - 1].day : null;
+  const fresh = last && (last === today || all.some((c) => c.day === last && now - Math.max(...c.legs.map((g) => g.kickoff)) < 14 * H));
+  const list = fresh ? all.filter((c) => c.day === last) : [];
+  const hour = loc(now).getUTCHours();
+  const wait = last === today ? "" : hour < 16 ? "Сегодняшний соберу после 16:00." : hour < 23 ? "Сегодняшний соберу, как только придут свежие цены на вечерние матчи." : "Сегодня подходящих матчей не хватило.";
+  const head = `<div class="h"><b>Купон вечера</b><span>для интереса</span></div>`;
+  if (!list.length) return head + `<div class="ans"><span>${wait} Будет два варианта: спокойный на 3 матча и рискованный на 4–5.</span></div>`;
+  const c = list.find((x) => x.kind === S.cp) || list[0], bet = S.bets.find((b) => b.cid === c.id), st = cpStake();
+  const n = Math.max(1, Math.round(1 / c.p)), t = ((S.coupons.totals || {})[c.kind]) || { n: 0 }, hit = c.legs.filter((g) => g.state === "won").length;
+  const fin = { won: `Купон зашёл, коэффициент ${(c.final || c.odds).toFixed(2)}`, lost: `Купон не зашёл: угадано ${hit} из ${c.legs.length}${c.legs.some(cpLive) ? ", остальные ещё играют" : ""}`, void: "Все матчи отменены, это возврат", none: "Счёт так и не пришёл" }[c.result];
+  let h = head + `<div class="card cpn">`;
+  if (list.length > 1) h += `<div class="seg wide">${list.map((x) => `<button class="${x === c ? "on" : ""}" data-cp="${x.kind}" type="button">${CP_NAME[x.kind]}</button>`).join("")}</div>`;
+  h += c.legs.map(legRow).join("");
+  if (c.result) h += `<div class="cp-sum"><b class="${c.result === "won" ? "pos" : ""}">${fin}</b></div>`;
+  else h += `<div class="cp-sum"><b>Все вместе: <span class="num">${c.odds.toFixed(2)}</span></b><span>Заходит примерно 1 раз из ${n}</span></div>
+    <p class="muted">${st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * c.odds)}. ` : ""}В среднем с каждых 100 ${CUR} на таких купонах теряешь около ${Math.round((1 - c.p * c.odds) * 100)}\u00a0${CUR}.</p>`;
+  if (bet) h += `<p class="muted">В журнале: ${money(bet.stake)} по ${bet.odds.toFixed(2)}.</p>`;
+  else if (!c.result) h += (st ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +
+    `<div class="btns"><button class="btn" data-cpbet="${esc(c.id)}" type="button">Я поставил</button><button class="btn" data-misli type="button">Открыть misli.az</button></div>`;
+  h += `<p class="muted cp-all">${t.n ? `За всё время: ${t.n} ${plural(t.n, "купон", "купона", "купонов")}, зашло ${t.won}. Если ставить по 1 ${CUR}, итог <b class="${t.profit >= 0 ? "pos" : "negc"}">${t.profit > 0 ? "+" : ""}${money(t.profit)}</b>.` : "Счёт за всё время появится после первого сыгранного купона."}${wait ? " " + wait : ""}</p>`;
+  return h + `</div>`;
+}
+
 /* ---------- вкладка «Матчи» ---------- */
 function matchRow(m) {
   const c = chances(m);
@@ -319,7 +361,7 @@ function viewMatches() {
   const lgKeys = [...new Set(dayList.map((m) => m.league))];
   if (S.league !== "all" && S.league !== "claude" && !lgKeys.includes(S.league)) S.league = "all";
   const shown = dayList.filter((m) => S.league === "all" || (S.league === "claude" ? claudeOf(m) : m.league === S.league));
-  let h = banners() + answer() + `<div class="days">${days.map((d) => {
+  let h = banners() + answer() + couponBlock() + `<div class="days">${days.map((d) => {
     const x = loc(d.ms);
     return `<button class="day${d.k === S.day ? " on" : ""}" data-day="${d.k}" type="button"><small>${WD[x.getUTCDay()]}</small><b>${x.getUTCDate()}</b><i>${d.n}${d.v ? '<span class="vdot"></span>' : ""}</i></button>`;
   }).join("")}</div>`;
@@ -572,6 +614,7 @@ function viewMore() {
     <p><b>Выгодная цена.</b> Это когда misli платит больше честного. Например, честно 2.00, а misli даёт 2.20. Такое бывает редко.</p>
     <p><b>Наценка misli.</b> Обычно misli платит меньше честного. «Дорого» значит, что в среднем теряешь больше.</p>
     <p><b>Сумма.</b> Чем больше выгода и шанс, тем больше сумма, но не больше ${st.maxPct}% банка.</p>
+    <p><b>Купон вечера.</b> Беру фавориты, где misli забирает меньше всего. Чем больше матчей в купоне, тем больше общая наценка, поэтому в среднем он в минусе. Счёт обновляется примерно раз в 15 минут.</p>
     <p><b>MBS 2.</b> Матч можно поставить только в экспрессе, минимум два события.</p>
     <p><b>Честно.</b> Гарантий прибыли нет. Ставь только то, что готов потерять.</p></div></details>`;
   if (d) {
@@ -654,6 +697,17 @@ document.addEventListener("click", async (e) => {
     if (O) placeModal(m, { market: mk, line: M.line ?? null, outcome: o, label: betLabel(m, M, O), odds: O.odds, fairP: lineOk(m) ? O.fair_p : null });
     return;
   }
+  if (ds.cp) { S.cp = ds.cp; render(); return; }
+  if (ds.cpbet) {
+    const c = S.coupons.list.find((x) => x.id === ds.cpbet);
+    if (!c) return;
+    S.placing = { c };
+    modal(`<h2>Записать купон</h2><p class="muted" style="margin:-6px 0 12px">${CP_NAME[c.kind]}, матчей: ${c.legs.length}. Возьми коэффициент из своего купона на misli. Больше 1–2 ${CUR} лучше не ставить.</p>
+      <div class="two"><div class="field"><label>Коэффициент на misli</label><input class="num" id="fOdds" type="number" step="0.01" inputmode="decimal" value="${c.odds}"></div>
+      <div class="field"><label>Сумма, ${CUR}</label><input class="num" id="fStake" type="number" step="0.1" inputmode="decimal" value="${cpStake() || ""}"></div></div>
+      <div class="btns"><button class="btn" data-close type="button">Отмена</button><button class="btn pri" data-save="coupon" type="button">Сохранить</button></div>`);
+    return;
+  }
   if (ds.promo !== undefined) { const u = "https://www.misli.az/kampaniyalar"; tg ? tg.openLink(u) : window.open(u, "_blank"); return; }
   if (ds.close !== undefined) { closeModal(); return; }
   if (ds.add !== undefined) { manualModal(); return; }
@@ -666,6 +720,10 @@ document.addEventListener("click", async (e) => {
     if (ds.save === "manual") {
       const label = $("#fLabel").value.trim() || "Своя ставка";
       S.bets.push({ id, label, odds, stake, status: "open", placedAt: Date.now() });
+    } else if (ds.save === "coupon") {
+      const c = S.placing.c;
+      if (S.bets.some((x) => x.cid === c.id)) { closeModal(); return; }
+      S.bets.push({ id, cid: c.id, label: `Купон ${dmy(c.at)}: ${CP_NAME[c.kind].toLowerCase()}, матчей ${c.legs.length}`, odds, stake, status: "open", placedAt: Date.now() });
     } else {
       const { m, b } = S.placing;
       S.bets.push({ id, mid: m.id, home: m.home, away: m.away, league: m.league_name, kickoff: m.kickoff, market: b.market, line: b.line,

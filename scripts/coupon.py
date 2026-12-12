@@ -1,0 +1,153 @@
+"""«Купон вечера»: два набора матчей на вечер, спокойный и рискованный. Это для интереса, не для заработка.
+Собранный купон больше не меняется, поэтому счёт за всё время честный."""
+from common import local_dt, utc_date
+from model import settle
+
+H = 3600 * 1000
+MIN = 60 * 1000
+KINDS = {  # сколько матчей и какие шансы подходят
+    "calm": {"name": "Спокойный", "sizes": (3,), "p": (0.50, 0.75)},
+    "risky": {"name": "Рискованный", "sizes": (5, 4), "p": (0.42, 0.62)},
+}
+START_HOUR, LATE_HOUR = 16, 19   # с 16:00 собираем, если выбор большой; с 19:00 из того, что есть
+ENOUGH = 8
+DONE = {"FT", "AET", "PEN"}
+OFF = {"PST", "CANC", "ABD", "AWD", "WO"}
+
+
+def live_dates(store, now):
+    """Даты (UTC), по которым нужен свежий счёт: матч купона идёт прямо сейчас."""
+    return {utc_date(g["kickoff"]) for c in store.get("list", []) for g in c["legs"]
+            if g["state"] in ("wait", "on", "off") and g["kickoff"] <= now < g["kickoff"] + 3.5 * H}
+
+
+def _pool(matches, fids, now, tz):
+    """Вечерние матчи со свежей честной ценой, счёт которых мы сможем проверить."""
+    loc = local_dt(now, tz)
+    midnight = now - (loc.hour * 60 + loc.minute) * MIN - now % MIN
+    lo, hi = max(now + 30 * MIN, midnight + 18 * H), midnight + 25 * H
+    out = []
+    for m in matches:
+        mk = next((x for x in m["markets"] if x["key"] == "1x2"), None)
+        if mk and lo <= m["kickoff"] <= hi and m.get("has_fair") and not m.get("line_old") and str(m["id"]) in fids:
+            out += [(m, o) for o in mk["outcomes"] if o["key"] != "X" and o.get("ev") is not None]
+    return out
+
+
+def _choose(pool, kind, skip):
+    lo, hi = KINDS[kind]["p"]
+    ok = sorted(((m, o) for m, o in pool if lo <= o["fair_p"] <= hi), key=lambda x: -x[1]["ev"])
+    seen, uniq = set(), []
+    for m, o in ok:  # один исход на матч
+        if m["id"] not in seen:
+            seen.add(m["id"])
+            uniq.append((m, o))
+    uniq.sort(key=lambda x: x[0]["id"] in skip)  # сначала матчи, которых нет в другом купоне
+    for n in KINDS[kind]["sizes"]:
+        fit = [(m, o) for m, o in uniq if m.get("mbs", 1) <= n]
+        if len(fit) >= n:
+            return sorted(fit[:n], key=lambda x: x[0]["kickoff"])
+    return None
+
+
+def build(store, matches, fids, now, tz):
+    """Раз в день собирает купоны. Возвращает новые."""
+    lst = store.setdefault("list", [])
+    loc = local_dt(now, tz)
+    day = loc.strftime("%Y-%m-%d")
+    if loc.hour < START_HOUR or any(c["day"] == day for c in lst):
+        return []
+    pool = _pool(matches, fids, now, tz)
+    if loc.hour < LATE_HOUR and len({m["id"] for m, _ in pool}) < ENOUGH:
+        return []
+    new, skip = [], set()
+    for kind in KINDS:
+        legs = _choose(pool, kind, skip)
+        if not legs:
+            continue
+        odds = p = 1.0
+        for m, o in legs:
+            skip.add(m["id"])
+            odds *= o["odds"]
+            p *= o["fair_p"]
+        new.append({"id": f"{day}:{kind}", "day": day, "kind": kind, "at": now, "odds": round(odds, 2), "p": round(p, 4),
+                    "result": None, "legs": [
+                        {"mid": m["id"], "home": m["home"], "away": m["away"], "kickoff": m["kickoff"], "outcome": o["key"],
+                         "odds": o["odds"], "p": o["fair_p"], "state": "wait", "score": None, "min": None} for m, o in legs]})
+    lst += new
+    return new
+
+
+def track(store, fix_of, results, now):
+    """Обновляет счёт и итоги. fix_of(id матча) -> матч API-Football или None."""
+    for c in store.get("list", []):
+        for g in c["legs"]:
+            if g["state"] not in ("wait", "on", "off"):
+                continue
+            f = results.get(str(g["mid"])) or fix_of(str(g["mid"]))
+            st = f and f["status"]
+            if st in OFF:
+                g.update(state="void", min=None)
+            elif f and f["gh"] is not None and f["ga"] is not None and g["kickoff"] <= now:
+                won = settle("1x2", g["outcome"], None, f["gh"], f["ga"]) == "won"
+                g["score"] = f"{f['gh']}:{f['ga']}"
+                if st in DONE:
+                    g.update(state="won" if won else "lost", min=None)
+                else:
+                    g.update(state="on" if won else "off", min=f.get("el"))
+            if g["state"] in ("wait", "on", "off") and now > g["kickoff"] + 3 * 24 * H:
+                g.update(state="none", min=None)  # результат так и не пришёл
+        if c["result"]:
+            continue
+        states = [g["state"] for g in c["legs"]]
+        if "lost" in states:
+            c.update(result="lost", profit=-1.0)
+        elif all(s in ("won", "void") for s in states):
+            k = 1.0
+            for g in c["legs"]:
+                k *= g["odds"] if g["state"] == "won" else 1
+            c["final"] = round(k, 2)  # отменённый матч считается с коэффициентом 1
+            c.update(result="won" if "won" in states else "void", profit=round(k - 1, 2))
+        elif "none" in states and not {"wait", "on", "off"} & set(states):
+            c.update(result="none", profit=0)
+
+
+def totals(store):
+    out = {}
+    for kind in KINDS:
+        done = [c for c in store.get("list", []) if c["kind"] == kind and c["result"] in ("won", "lost")]
+        out[kind] = {"n": len(done), "won": sum(c["result"] == "won" for c in done), "profit": round(sum(c["profit"] for c in done), 2)}
+    return out
+
+
+def one_in(p):
+    return max(1, round(1 / p))
+
+
+def text_new(new, tz, esc):
+    out = ["🎫 <b>Купон вечера готов</b>"]
+    for c in new:
+        legs = "\n".join(f"{local_dt(g['kickoff'], tz).strftime('%H:%M')} {esc(g['home'])} — {esc(g['away'])}: "
+                         f"{'П1' if g['outcome'] == '1' else 'П2'}, {g['odds']:.2f}" for g in c["legs"])
+        out.append(f"<b>{KINDS[c['kind']]['name']}, коэф. {c['odds']:.2f}</b>\n{legs}\nЗаходит примерно 1 раз из {one_in(c['p'])}.")
+    out.append("Это для интереса: в среднем такие купоны в минусе. Больше 1–2 ₼ не ставь.")
+    return "\n\n".join(out)
+
+
+def text_done(day_list):
+    words = {"won": "зашёл ✅", "lost": "не зашёл ❌", "void": "возврат", "none": "результат неизвестен"}
+    lines = []
+    for c in day_list:
+        hit = sum(g["state"] == "won" for g in c["legs"])
+        lines.append(f"{KINDS[c['kind']]['name']}: {words[c['result']]}, угадано {hit} из {len(c['legs'])}"
+                     + (f", коэф. {c['final']:.2f}" if c["result"] == "won" else ""))
+    return "🎫 <b>Итог купонов вечера</b>\n\n" + "\n".join(lines)
+
+
+def finished_days(store):
+    """Дни, где сыграны все матчи всех купонов."""
+    days = {}
+    for c in store.get("list", []):
+        days.setdefault(c["day"], []).append(c)
+    return {d: cs for d, cs in days.items() if all(c["result"] for c in cs)
+            and not any(g["state"] in ("wait", "on", "off") for c in cs for g in c["legs"])}

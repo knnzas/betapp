@@ -56,11 +56,11 @@ class Client:
 
 def _fixture(item):
     f, t, g = item["fixture"], item["teams"], item["goals"]
-    if f["status"]["short"] in ("AET", "PEN"):  # ставки считаются по основному времени
+    if f["status"]["short"] in ("AET", "PEN", "ET", "BT", "P"):  # ставки считаются по основному времени
         g = (item.get("score") or {}).get("fulltime") or g
     return {"id": f["id"], "kickoff": iso_to_ms(f["date"]), "status": f["status"]["short"],
             "league": item["league"]["id"], "home": t["home"]["name"], "away": t["away"]["name"],
-            "gh": g.get("home"), "ga": g.get("away")}
+            "gh": g.get("home"), "ga": g.get("away"), "el": f["status"].get("elapsed")}
 
 
 def _prediction(resp):
@@ -115,8 +115,8 @@ def _injuries(resp):
              "type": i["player"].get("type"), "reason": i["player"].get("reason")} for i in resp]
 
 
-def refresh_fixtures(client, cache, league_ids):
-    """Список матчей по датам (1 запрос на дату, все лиги сразу)."""
+def refresh_fixtures(client, cache, league_ids, live=()):
+    """Список матчей по датам (1 запрос на дату, все лиги сразу). live: даты, где идёт матч купона, их обновляем чаще."""
     fx = cache.setdefault("fixtures", {})
     now = now_ms()
     today = datetime.now(timezone.utc).date()
@@ -131,6 +131,8 @@ def refresh_fixtures(client, cache, league_ids):
             need = not c or c["fetched_at"] < start_today + H
         else:
             need = not c or now - c["fetched_at"] > max_age
+        if c and ds in live and now - c["fetched_at"] > 13 * 60000 and client.b.ok(8):
+            need = True
         if not need:
             continue
         try:

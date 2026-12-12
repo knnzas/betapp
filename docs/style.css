@@ -292,3 +292,19 @@ table.src { width: 100%; border-collapse: collapse; font-size: 13px; }
 .pick { contain-intrinsic-size: auto 170px; }
 .sheet { overscroll-behavior: contain; }
 .view, .sheet { -webkit-overflow-scrolling: touch; }
+
+/* --- купон вечера --- */
+.seg.wide button { flex: 1; }
+.cpn .seg { margin-bottom: 4px; }
+.leg { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+.seg + .leg, .cpn > .leg:first-child { border-top: 0; }
+.leg small { display: block; color: var(--mu); font-size: 12px; font-weight: 600; }
+.leg-i { text-align: center; }
+.leg-s { text-align: right; white-space: nowrap; }
+.leg-s i { font-style: normal; color: var(--mu); font-size: 12px; }
+.cp-sum { border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.cp-sum b { font-size: 16px; font-weight: 800; }
+.cp-sum span { font-size: 13px; color: var(--mu); }
+.cp-sum b .num { color: var(--tx); font-size: 18px; }
+.cpn p { margin: 8px 0 0; }
+.cp-all { border-top: 1px solid var(--line); padding-top: 10px; }

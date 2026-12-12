@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import accuracy  # noqa: E402
 import apifootball as af  # noqa: E402
+import coupon  # noqa: E402
 import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
@@ -105,6 +106,7 @@ def run(state):
     af_cache = load_json(STATE_DIR / "apif_cache.json", {})
     prev = load_json(DATA_DIR / "matches.json", {})
     history = load_json(DATA_DIR / "history.json", {"picks": []})
+    coupons = load_json(DATA_DIR / "coupons.json", {"list": []})
     errors, status = [], {}
     now = now_ms()
 
@@ -144,7 +146,7 @@ def run(state):
     budget = af.Budget(state, cfg.get("apifootball_daily_budget", 90))
     client = af.Client(os.environ.get("API_FOOTBALL_KEY"), budget)
     league_ids = {lg["apif"] for lg in cfg["leagues"] if lg.get("apif")}
-    errors += [f"API-Football: {e}" for e in af.refresh_fixtures(client, af_cache, league_ids)]
+    errors += [f"API-Football: {e}" for e in af.refresh_fixtures(client, af_cache, league_ids, coupon.live_dates(coupons, now))]
     fixtures = af.all_fixtures(af_cache)
     fmap = state.setdefault("fixture_map", {})
     apif_of = {lg["key"]: lg.get("apif") for lg in cfg["leagues"]}
@@ -268,6 +270,11 @@ def run(state):
         accuracy.record(forecasts, matches, claude, now)
     accuracy.settle(forecasts, results, now)
 
+    # купон вечера: сначала счёт уже собранных, потом новый (раз в день)
+    coupon.track(coupons, lambda mid: fix_by_id.get((fmap.get(mid) or {}).get("fid")), results, now)
+    if misli_ok:
+        coupon.build(coupons, matches, {k for k, e in fmap.items() if e["fid"] in fix_by_id}, now, tz)
+
     # 6) Telegram
     bot = Bot(os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"), app_url())
     tg = state.setdefault("tg", {})
@@ -301,8 +308,17 @@ def run(state):
             if bot.send(f"{arrow} коэффициент\n<b>{esc(h['home'])} — {esc(h['away'])}</b>\n{esc(h['label'])}: "
                         f"{h['odds_first']:.2f} → <b>{h['odds_close']:.2f}</b>. {tail}"):
                 notified[f"mv:{h['key']}:{h['outcome']}"] = now
-    # утренняя подборка (и по команде /today)
     loc = local_dt(now, tz)
+    today_coupons = [c for c in coupons["list"] if c["day"] == loc.strftime("%Y-%m-%d") and c["legs"][0]["kickoff"] > now]
+    if today_coupons and not notified.get(f"cp:{today_coupons[0]['day']}"):
+        if bot.send(coupon.text_new(today_coupons, tz, esc)):
+            notified[f"cp:{today_coupons[0]['day']}"] = now
+    if loc.hour >= 9 or loc.hour < 1:  # ночью не будим, итог придёт утром
+        for d, cs in coupon.finished_days(coupons).items():
+            if now - max(g["kickoff"] for c in cs for g in c["legs"]) < 4 * 24 * H and not notified.get(f"cpr:{d}"):
+                if bot.send(coupon.text_done(cs)):
+                    notified[f"cpr:{d}"] = now
+    # утренняя подборка (и по команде /today)
     day = loc.strftime("%Y-%m-%d")
     auto = loc.hour >= cfg.get("digest_hour_local", 10) and tg.get("digest_day") != day
     if "today" in cmds or auto:
@@ -345,6 +361,7 @@ def run(state):
     save_json(DATA_DIR / "results.json", results)
     save_json(DATA_DIR / "history.json", history)
     save_json(DATA_DIR / "stats.json", stats)
+    save_json(DATA_DIR / "coupons.json", {"at": now, "totals": coupon.totals(coupons), "list": coupons["list"]})
     save_json(DATA_DIR / "accuracy.json", accuracy.summary(forecasts, {**accuracy.NAMES, **sources.NAMES}, now))
     save_json(STATE_DIR / "forecasts.json", forecasts)
     save_json(STATE_DIR / "sources.json", src_cache)
