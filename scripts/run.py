@@ -10,6 +10,7 @@ import apifootball as af  # noqa: E402
 import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
+import stats as day_stats  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
                     now_ms, save_json)
 from telegram import Bot, esc  # noqa: E402
@@ -212,6 +213,11 @@ def run(state):
                 h["profit"] = round(h["odds_first"] - 1, 3) if res == "won" else (0 if res == "void" else -1)
     history["picks"] = sorted(hist.values(), key=lambda h: h["kickoff"], reverse=True)[:600]
 
+    # статистика по дням: лучший перевес и число ставок
+    stats = load_json(DATA_DIR / "stats.json", {"days": {}})
+    if misli_ok:
+        day_stats.update(stats, matches, now, tz, cfg, model.human_label)
+
     # 6) Telegram
     bot = Bot(os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"), app_url())
     tg = state.setdefault("tg", {})
@@ -286,6 +292,7 @@ def run(state):
     save_json(DATA_DIR / "matches.json", out)
     save_json(DATA_DIR / "results.json", results)
     save_json(DATA_DIR / "history.json", history)
+    save_json(DATA_DIR / "stats.json", stats)
     if not (DATA_DIR / "claude.json").exists():
         save_json(DATA_DIR / "claude.json", {"generated_at": None, "matches": {}}, pretty=True)
     save_json(STATE_DIR / "sharp_cache.json", sharp_cache)

@@ -135,6 +135,14 @@ if __name__ == "__main__":
     print("\nTelegram сообщений:", len(sent))
     for s in sent[:3]:
         print("---\n" + s.get("text", str(s))[:400])
+    days = json.loads((common.DATA_DIR / "stats.json").read_text(encoding="utf-8"))["days"]
+    (day,) = days.values()
+    assert day["runs"] == 1 and len(day["picks"]) == len(picks) and len(day["compared"]) >= len(picks)
+    assert day["best"]["ev"] >= max(m["pick"]["ev"] for m in picks)
+    if "--demo" not in sys.argv:  # второй запуск за день не должен считать те же матчи дважды
+        run.main()
+        (day2,) = json.loads((common.DATA_DIR / "stats.json").read_text(encoding="utf-8"))["days"].values()
+        assert day2["runs"] == 2 and len(set(day2["compared"])) == len(day2["compared"])
     from model import settle
     assert settle("1x2", "1", None, 2, 1) == "won" and settle("ou", "O", 2.5, 1, 1) == "lost"
     assert settle("dc", "X2", None, 0, 0) == "won" and settle("btts", "Y", None, 1, 0) == "lost"

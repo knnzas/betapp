@@ -107,6 +107,15 @@ input, select { font: inherit; font-size: 16px; color: var(--tx); }
 .stat b { font-family: var(--num); font-size: 18px; }
 .pos { color: var(--val); } .negc { color: var(--neg); }
 
+/* статистика по дням */
+.wk { margin: 8px 0; padding: 4px 14px; }
+.wk-r { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.wk-r:last-child { border: 0; }
+.wk-r > b { font-size: 13px; color: var(--mu); }
+.wk-r > span { min-width: 0; overflow-wrap: anywhere; }
+.wk-r small { display: block; color: var(--mu); font-size: 12px; }
+.wk-r i { font-style: normal; font-family: var(--num); font-weight: 700; }
+
 /* календарь */
 .days { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 4px; }
 .days::-webkit-scrollbar, .lgs::-webkit-scrollbar { display: none; }

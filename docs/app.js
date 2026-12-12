@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const H = 3600e3;
 const CUR = "₼";
 const DEFAULTS = { bank: 100, kellyFrac: 0.25, maxPct: 3, minEv: 2, dayLossLimit: 0, stopAfter: 3, notifyNote: true };
-const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, tab: "today", day: null, league: "all",
+const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, stats: { days: {} }, tab: "today", day: null, league: "all",
   settings: { ...DEFAULTS }, bets: [], openMatch: null };
 
 /* ---------- хранилище: облако Telegram (личное) или память браузера ---------- */
@@ -152,17 +152,17 @@ async function getJSON(u, fallback) {
   catch (e) { return fallback; }
 }
 async function loadData() {
-  const [d, c, r, h] = await Promise.all([getJSON("data/matches.json", null), getJSON("data/claude.json", { matches: {} }),
-    getJSON("data/results.json", {}), getJSON("data/history.json", { picks: [] })]);
+  const [d, c, r, h, st] = await Promise.all([getJSON("data/matches.json", null), getJSON("data/claude.json", { matches: {} }),
+    getJSON("data/results.json", {}), getJSON("data/history.json", { picks: [] }), getJSON("data/stats.json", { days: {} })]);
   if (d) S.data = d;
-  S.claude = c || { matches: {} }; S.results = r || {}; S.history = h || { picks: [] };
-  try { if (d) localStorage.setItem("va_cache", JSON.stringify({ d, c, r, h })); } catch (e) { /* место кончилось */ }
+  S.claude = c || { matches: {} }; S.results = r || {}; S.history = h || { picks: [] }; S.stats = st || { days: {} };
+  try { if (d) localStorage.setItem("va_cache", JSON.stringify({ d, c, r, h, st })); } catch (e) { /* место кончилось */ }
   if (!S.userLoading) autoSettle();
 }
 function loadCached() {
   try {
     const x = JSON.parse(localStorage.getItem("va_cache") || "null");
-    if (x && x.d) { S.data = x.d; S.claude = x.c || { matches: {} }; S.results = x.r || {}; S.history = x.h || { picks: [] }; return true; }
+    if (x && x.d) { S.data = x.d; S.claude = x.c || { matches: {} }; S.results = x.r || {}; S.history = x.h || { picks: [] }; S.stats = x.st || { days: {} }; return true; }
   } catch (e) { /* нет кэша */ }
   return false;
 }
@@ -250,8 +250,25 @@ function viewToday() {
   const now = Date.now(), today = dayKey(now);
   const top = S.data.matches.filter((m) => dayKey(m.kickoff) === today && m.kickoff > now && ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "uel", "azerbaijan"].includes(m.league)).slice(0, 8);
   if (top.length) h += `<div class="h"><b>Главные матчи дня</b><span>${top.length}</span></div>` + top.map(matchRow).join("");
-  h += trackRecord();
+  h += weekStats() + trackRecord();
   return h;
+}
+function weekStats() {
+  const days = S.stats.days || {}, now = Date.now(), rows = [];
+  for (let i = 0; i < 7; i++) { const t = now - i * 24 * H; rows.push([t, days[dayKey(t)]]); }
+  const have = rows.filter(([, d]) => d && d.compared.length);
+  const head = '<div class="h"><b>Как часто бывают ставки</b><span>последние 7 дней</span></div>';
+  if (!have.length) return head + '<div class="banner info">Начинаю считать. Первые цифры появятся после ближайшего обновления.</div>';
+  const n = new Set(have.flatMap(([, d]) => d.picks)).size;
+  const best = Math.max(...have.map(([, d]) => d.best.ev));
+  const sg = (x) => (x > 0 ? "+" : "") + pc(x, 1), cl = (x) => (x > 0 ? "pos" : "negc");
+  return head + `<div class="stats"><div class="stat"><small>Ставок</small><b>${n}</b></div>
+    <div class="stat"><small>Лучший</small><b class="${cl(best)}">${sg(best)}</b></div>
+    <div class="stat"><small>Дней</small><b>${have.length} из 7</b></div></div>
+    <div class="card wk">${rows.filter(([t, d]) => d || dayKey(t) > Object.keys(days).sort()[0]).map(([t, d]) => !d || !d.compared.length
+      ? `<div class="wk-r"><b>${dmy(t)}</b><span class="muted">сравнений не было</span><i></i></div>`
+      : `<div class="wk-r"><b>${dmy(t)}</b><span>${esc(d.best.home)} — ${esc(d.best.away)}<small>${esc(d.best.label)} · ${d.best.odds.toFixed(2)} · матчей: ${d.compared.length} · ставок: ${d.picks.length}</small></span><i class="${cl(d.best.ev)}">${sg(d.best.ev)}</i></div>`).join("")}</div>
+    <p class="muted">Справа — лучший перевес за день. Минус значит, что даже лучший коэффициент misli был хуже честного. Ставкой считаю перевес от ${pc(S.data.settings.min_ev)}.${have.length < 7 ? " Выводы делай, когда наберётся 7 дней." : ""}</p>`;
 }
 function trackRecord() {
   const s = S.history.picks.filter((x) => x.result && x.result !== "void");
