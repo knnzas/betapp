@@ -1,17 +1,17 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 471,
-  "used_today": 18,
+  "remaining": 469,
+  "used_today": 20,
   "day": "2026-12-12",
   "far_today": 10,
   "remaining_reset": 500
  },
  "apif": {
   "day": "2026-12-12",
-  "used": 28,
+  "used": 30,
   "pred_today": 25,
-  "server_remaining": 90
+  "server_remaining": 70
  },
  "fixture_map": {
   "3119409": {
