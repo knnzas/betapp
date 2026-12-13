@@ -229,7 +229,7 @@ function autoSettle() {
 }
 
 /* ---------- общие куски ---------- */
-const ICONS = { won: "M5 12.5l4.5 4.5L19 7.5", lost: "M7 7l10 10M17 7L7 17", void: "M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2", on: "M5 16l5-5 3.500 3.500L19 9M14.500 9H19v4.500", off: "M5 9l5 5 3.500-3.500L19 16M14.500 16H19v-4.500",
+const ICONS = { star: "M12 4l2.400 5.100 5.600.7-4.100 3.900 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.800l5.600-.7z", won: "M5 12.5l4.5 4.5L19 7.5", lost: "M7 7l10 10M17 7L7 17", void: "M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2", on: "M5 16l5-5 3.500 3.500L19 9M14.500 9H19v4.500", off: "M5 9l5 5 3.500-3.500L19 16M14.500 16H19v-4.500",
   wait: "M12 7.500V12l3 2M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16", none: "M6 12h12", back: "M14.500 6L8.500 12l6 6" };
 const ico = (k) => `<svg class="ico i-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k] || ICONS.none}"/></svg>`;
 /* длинное название ставки: главное отдельно, условие возврата отдельно */
@@ -292,16 +292,18 @@ function tipChip(m, t) {
   if (!c || !c.best) return "";
   return c.best === t.k ? `<span class="chip b">Claude тоже за это</span>` : c.best === "none" ? `<span class="chip n">Claude советует пропустить</span>` : "";
 }
+/* цвет шанса: от 60% яркий, 50–59% спокойный, ниже 50% янтарный; считаем по тому числу, что на экране */
+const lvl = (p) => { const n = Math.round(p * 100); return n >= 60 ? "hi" : n >= 50 ? "mid" : "lo"; };
 const betBox = (label, p, odds) => {
   const [main, note] = splitLabel(label), n = Math.round(p * 100);
   return `<div class="bet-label">${esc(main)}${note ? `<small>${esc(note)}</small>` : ""}</div>
-    <div class="nums"><div class="chance"><b class="num">${n}%</b><span>шанс</span><i aria-hidden="true"><u style="width:${n}%"></u></i></div>
+    <div class="nums"><div class="chance ${lvl(p)}"><b class="num">${n}%</b><span>шанс</span><i aria-hidden="true"><u style="width:${n}%"></u></i></div>
       <div class="odd"><b class="num">${odds.toFixed(2)}</b><span>коэф.</span></div></div>`;
 };
-function tipCard([m, t]) {
+function tipCard([m, t], best) {
   const chips = (isGood(m, t) ? `<span class="chip v">цена выше обычной</span>` : "") + tipChip(m, t), note = againstNote(m, t);
-  return `<button class="pick" data-open="${esc(m.id)}" type="button">
-    <div class="meta"><span>${esc(m.league_name)}</span><span class="num">${hm(m.kickoff)}</span></div>
+  return `<button class="pick${best ? " best" : ""}" data-open="${esc(m.id)}" type="button">
+    ${best ? `<div class="best-h">${ico("star")}Лучший совет дня</div>` : ""}<div class="meta"><span>${esc(m.league_name)}</span><span class="num">${hm(m.kickoff)}</span></div>
     <div class="teams">${esc(m.home)} <i>—</i> ${esc(m.away)}</div>
     ${betBox(t.label, t.p, t.odds)}${note ? `<p class="note">${esc(note)}</p>` : ""}${chips ? `<div class="chips">${chips}</div>` : ""}</button>`;
 }
@@ -334,10 +336,12 @@ function banners() {
 }
 function answer() {
   const day = dailyTips(), good = picks().filter((m) => !day.some(([x]) => x === m)).slice(0, 3);
+  /* лучший: выгоднее остальных по цене и форме команд, но с шансом не ниже 50% */
+  const best = day.filter(([, t]) => lvl(t.p) !== "lo").sort((x, y) => (y[1].rank ?? -9) - (x[1].rank ?? -9))[0];
   const allBtn = `<button class="btn full" data-sec="all" type="button">Смотреть все матчи</button>`;
   let h = `<div class="h"><b>Ставки на сегодня</b><span>${day.length ? "лучшее из всех матчей" : ""}</span></div>`;
   if (!day.length && !good.length) return h + `<div class="ans"><span>На ближайшие часы подходящих матчей нет. Открой любой матч в списке: внутри есть советы по нему.</span></div>${allBtn}`;
-  h += good.map(pickCard).join("") + day.map(tipCard).join("");
+  h += good.map(pickCard).join("") + (best ? tipCard(best, true) : "") + day.filter((x) => x !== best).map((x) => tipCard(x)).join("");
   return h + `<p class="hint">Нажми на ставку, чтобы увидеть почему. Любая может проиграть: на дистанции misli забирает примерно 5–12 ${CUR} с каждых 100.</p>${allBtn}`;
 }
 function emptyData() {
@@ -461,7 +465,7 @@ function matchRow(m) {
   return `<button class="row${livePick(m) ? " hot" : ""}" data-open="${esc(m.id)}" type="button">
     <div class="meta"><span class="num">${hm(m.kickoff)}</span><span>${tags.join(" · ")}</span></div>
     ${team("1", m.home)}${team("2", m.away)}${bar3(c)}
-    <div class="sum">${t ? `<span>Совет: <b>${esc(t.label)}</b></span><span class="num sum-n"><b class="pos">${pc(t.p)}</b> ${t.odds.toFixed(2)}</span>` : `<span>${c.say}</span>`}</div></button>`;
+    <div class="sum">${t ? `<span>Совет: <b>${esc(t.label)}</b></span><span class="num sum-n"><b class="c-${lvl(t.p)}">${pc(t.p)}</b> ${t.odds.toFixed(2)}</span>` : `<span>${c.say}</span>`}</div></button>`;
 }
 function viewMatches() {
   if (!S.data) return emptyData();
@@ -747,6 +751,8 @@ function viewMore() {
     <details class="card fold" data-k="how"><summary><h3>Как это работает</h3></summary><div class="prose">
     <p><b>Советы.</b> Беру все ставки misli на матч, которые можно проверить по счёту: победы, форы, тоталы, голы команд, обе забьют, комбо. Считаю, сколько голов ждать от каждой команды, и выбираю ставки, где шанс хороший, а misli забирает меньше.</p>
     <p><b>Откуда шанс.</b> В основном из цен букмекеров, немного из результатов команд в этом сезоне. Обычно букмекеры точнее, поэтому их вес больше.</p>
+    <p><b>Цвет шанса.</b> Яркий: 60% и больше. Спокойный: 50–59%. Янтарный: меньше 50%, такая ставка чаще проигрывает.</p>
+    <p><b>Лучший совет дня.</b> Среди советов с шансом от 50% тот, что выгоднее по цене misli и форме команд. Он тоже может проиграть.</p>
     <p><b>Цена выше обычной.</b> Редкий случай, когда misli платит больше, чем стоит ставка.</p>
     <p><b>Работа над ошибками.</b> После матча сравниваю совет со счётом и понемногу меняю расчёт. Это делает шансы точнее, но не гарантирует плюс.</p>
     <p><b>Сумма.</b> Не больше ${st.maxPct}% банка за раз.</p>
@@ -813,7 +819,7 @@ function placeModal(m, b) {
   if (m.kickoff <= Date.now()) { placeForm(); return; }
   const was = S.draft.find((d) => String(d.mid) === String(m.id)), same = was && was.market === b.market && was.outcome === b.outcome && (was.line ?? null) === (b.line ?? null);
   modal(`${placeHead(S.placing)}
-    <div class="m-nums">${b.fairP ? `<span><b class="num pos">${Math.round(b.fairP * 100)}%</b> шанс</span>` : ""}<span><b class="num">${b.odds.toFixed(2)}</b> коэффициент</span></div>
+    <div class="m-nums">${b.fairP ? `<span><b class="num c-${lvl(b.fairP)}">${Math.round(b.fairP * 100)}%</b> шанс</span>` : ""}<span><b class="num">${b.odds.toFixed(2)}</b> коэффициент</span></div>
     <div class="stack">${same ? `<button class="btn danger" data-drm="${esc(m.id)}" type="button">Убрать из моего купона</button>` : `<button class="btn pri" data-draft type="button">${was ? "Заменить ставку в моём купоне" : "Добавить в мой купон"}</button>`}
     <button class="btn" data-record type="button">Уже поставил, записать в журнал</button>
     <button class="btn ghost" data-close type="button">Закрыть</button></div>`);
