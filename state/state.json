@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 411,
-  "used_today": 33,
+  "remaining": 409,
+  "used_today": 35,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
@@ -779,6 +779,12 @@
    "kickoff": 1797775200000,
    "home": "Brighton and Hove Albion",
    "away": "Ipswich Town"
+  },
+  "3125651": {
+   "league": "bundesliga",
+   "kickoff": 1797777000000,
+   "home": "SC Freiburg",
+   "away": "VfB Stuttgart"
   }
  },
  "scores_asked": {
