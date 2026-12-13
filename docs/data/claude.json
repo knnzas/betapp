@@ -1,58 +1,32 @@
 {
- "generated_at": 1797064923908,
+ "generated_at": 1797138328032,
  "model": "Claude",
  "matches": {
-  "3112901": {
+  "3114521": {
    "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "У Liverpool много потерь (Mac Allister и Barcola дисквалифицированы, Ekitike, Bradley, Gravenberch травмированы, Van Dijk под вопросом). Прогнозы расходятся: ничья 1-1 у Rotowire, лёгкий перевес Liverpool у The Hard Tackle. Явного value нет.",
+   "pick": "Без ставки: подробных превью пока нет",
+   "summary": "Свежих превью по матчу почти нет, подтверждённых составов и травм не нашёл. Squawka ждёт, что класс Arsenal пересилит организованный Bournemouth, но матч видят закрытым и малорезультативным. Оснований что-то менять нет.",
    "points": [
-    "Mac Allister и Barcola — дисквалификация",
-    "Van Dijk (колено) не тренировался, под большим вопросом",
-    "У Leeds выбыли Okafor и Aaronson (по части превью)"
+    "Squawka: ожидаемые схемы обеих команд — 4-2-3-1",
+    "Squawka: игра выглядит плотной, с малым числом голов",
+    "Подтверждённых травм и дисквалификаций не найдено — это только предполагаемые составы"
    ],
    "sources": [
     {
-     "title": "Liverpool vs Leeds: team news — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/liverpool-vs-leeds-injury-suspension-list-predicted-xis_610961.html"
-    },
-    {
-     "title": "Liverpool vs Leeds Prediction — Rotowire",
-     "url": "https://www.rotowire.com/soccer/article/liverpool-vs-leeds-prediction-predicted-lineups-team-news-150940"
-    },
-    {
-     "title": "Liverpool vs Leeds preview — The Hard Tackle",
-     "url": "https://thehardtackle.com/round-up/2026/12/11/liverpool-vs-leeds-united-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "title": "Arsenal vs Bournemouth: превью, 13.12.26 — Squawka",
+     "url": "https://www.squawka.com/us/news/premier-league/match-preview-arsenal-vs-bournemouth-13-12-26-premier-league/"
     }
    ],
-   "at": 1797064923908,
-   "confidence": 1
-  },
-  "3113061": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Большинство превью за Man City (счета 3-1, 3-2), букмекеры ставят City явным фаворитом (около -175…-190), так что цена уже учтена. Новости value не добавляют.",
-   "points": [
-    "Прогнозы Rotowire и The Pride of London — 3-1 в пользу City",
-    "У Chelsea нет Joao Pedro и Hato, вернулся Lacroix",
-    "У City под вопросом Kovacic"
-   ],
-   "sources": [
+   "at": 1797138328032,
+   "confidence": 1,
+   "experts": [
     {
-     "title": "Man City vs Chelsea Prediction — Rotowire",
-     "url": "https://www.rotowire.com/soccer/article/manchester-city-vs-chelsea-prediction-predicted-lineups-team-news-150760"
-    },
-    {
-     "title": "Man City vs Chelsea preview — The Hard Tackle",
-     "url": "https://thehardtackle.com/round-up/2026/12/11/manchester-city-vs-chelsea-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
-    },
-    {
-     "title": "Man City vs Chelsea preview — KhelNow",
-     "url": "https://khelnow.com/football/manchester-city-vs-chelsea-preview-premier-league-202612"
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "1",
+     "url": "https://www.squawka.com/us/news/premier-league/match-preview-arsenal-vs-bournemouth-13-12-26-premier-league/"
     }
-   ],
-   "at": 1797064923908,
-   "confidence": 1
+   ]
   },
   "3114289": {
    "verdict": "skip",
@@ -131,87 +105,6 @@
    ],
    "at": 1797064923908,
    "confidence": 1
-  },
-  "3112862": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Dortmund играет с большими потерями: нет вратаря Кобеля, Эмре Джана, Константелиаса, под вопросом Антон и Сабитцер. Augsburg почти без потерь. Value не видно.",
-   "points": [
-    "Кобель выбыл до января (операция на колене)",
-    "Эмре Джан и Константелиас — разрыв крестообразных",
-    "Антон и Сабитцер болеют, Свенссон — бедро"
-   ],
-   "sources": [
-    {
-     "title": "Dortmund vs Augsburg — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-augsburg-prediction-team-news-lineups_610935.html"
-    },
-    {
-     "title": "Dortmund vs Augsburg preview — Yahoo Sports",
-     "url": "https://sports.yahoo.com/soccer/articles/borussia-dortmund-vs-fc-augsburg-160000792.html"
-    }
-   ],
-   "at": 1797022450847,
-   "confidence": 1,
-   "p": {
-    "1": 0.5,
-    "X": 0.25,
-    "2": 0.25
-   }
-  },
-  "3113065": {
-   "verdict": "skip",
-   "pick": "Победа Barcelona (кэф, скорее всего, низкий)",
-   "summary": "Barcelona — явный фаворит (Dimers 80.8%), Malaga сменил тренера на временного. Но у Barcelona нет Ямаля, Педри, Де Йонга, Кристенсена. Фаворит очевиден, ценности для ставки в этом нет.",
-   "points": [
-    "Dimers: победа Barcelona 80.8%",
-    "Out у Barcelona: Ямаль, Педри, Де Йонг, Кристенсен",
-    "Malaga: временный тренер Браво; Нино забил 7 из 13 голов команды"
-   ],
-   "sources": [
-    {
-     "title": "Malaga vs Barcelona — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/barcelona/injury-news/team-news/malaga-vs-barcelona-injury-suspension-list-predicted-xis_610948.html"
-    },
-    {
-     "title": "Malaga vs Barcelona — Dimers",
-     "url": "https://www.dimers.com/la-liga/news/malaga-vs-barcelona-prediction-12-12-2026-ac"
-    }
-   ],
-   "at": 1797022450847,
-   "confidence": 1,
-   "p": {
-    "1": 0.08,
-    "X": 0.12,
-    "2": 0.8
-   }
-  },
-  "3113015": {
-   "verdict": "skip",
-   "pick": "Победа PSG (без ставки)",
-   "summary": "PSG лидирует на 8 очков и выиграл 5 лиговых матчей подряд, но Paris FC выигрывал последние очные встречи. Новости о составах противоречивы. Пропускаем.",
-   "points": [
-    "PSG: 5 побед подряд, отрыв 8 очков",
-    "Paris FC не забивал в двух последних матчах",
-    "Источники спорят об отсутствии Майулу, Кварацхелии и Дуэ"
-   ],
-   "sources": [
-    {
-     "title": "PSG vs Paris FC — Rotowire",
-     "url": "https://www.rotowire.com/soccer/article/psg-vs-paris-fc-prediction-lineups-team-news-150611"
-    },
-    {
-     "title": "PSG vs Paris FC — Goal",
-     "url": "https://www.goal.com/en-ca/betting/tips/psg-vs-paris-fc-predictions-12-12-2026/A%3Abltbda0f61912dfad41"
-    }
-   ],
-   "at": 1797022450847,
-   "confidence": 1,
-   "p": {
-    "1": 0.66,
-    "X": 0.21,
-    "2": 0.13
-   }
   }
  }
 }
