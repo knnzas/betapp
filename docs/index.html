@@ -3,39 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1014">
+<meta name="theme-color" content="#05070F">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Value — ставки на misli.az</title>
-<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
+<title>ONIBET — ставки на misli.az</title>
+<link rel="preload" href="fonts/press-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/press-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/handjet-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/handjet-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header class="top">
-  <div>
-    <div class="top-title" id="topTitle">Матчи</div>
-    <div class="top-sub" id="topSub"><span class="dot"></span><span id="updated">загрузка…</span></div>
+  <div class="brand"><i data-spr="oni"></i><div>
+    <div class="logo">ONI<i>BET</i></div>
+    <div class="top-sub" id="topSub"><span class="dot"></span><span id="updated">загрузка…</span></div></div>
   </div>
   <button class="bank-pill" id="bankPill" type="button">Банк</button>
 </header>
+<div class="wbar"><span class="p"><span id="path" aria-hidden="true">C:\ONIBET\</span><b id="topTitle">Матчи</b></span><span><span id="clock"></span> Баку</span></div>
 
 <main id="view" class="view"></main>
 
 <nav class="tabs" id="tabs" aria-label="Разделы">
-  <button data-tab="matches" class="on" type="button"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Матчи</span></button>
-  <button data-tab="rating" type="button"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Аналитики</span></button>
-  <button data-tab="bets" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3.5-2-3.5 2-3.5-2L5 20z"/><path d="M9 9h6M9 13h4"/></svg><span>Журнал</span></button>
-  <button data-tab="more" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Настройки</span></button>
+  <button data-tab="matches" class="on" type="button"><i data-spr="ball"></i><span>Матчи</span></button>
+  <button data-tab="rating" type="button"><i data-spr="bars"></i><span>Аналитики</span></button>
+  <button data-tab="bets" type="button"><i data-spr="disk"></i><span>Журнал</span></button>
+  <button data-tab="more" type="button"><i data-spr="gear"></i><span>Настройки</span></button>
 </nav>
 
 <section class="sheet" id="sheet" aria-hidden="true">
-  <div class="sheet-bar"><button class="back" id="sheetBack" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.500 12l6 6"/></svg>Назад</button></div>
+  <div class="sheet-bar"><button class="back" id="sheetBack" type="button"><i data-spr="back"></i>Назад</button></div>
   <div class="sheet-body" id="sheetBody"></div>
 </section>
 
 <button class="cp-bar" id="cpBar" data-goown type="button"></button>
 <div class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=15" defer></script>
+<script src="pixels.js?v=16" defer></script>
+<script src="app.js?v=16" defer></script>
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 </body>
 </html>
