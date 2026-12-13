@@ -20,6 +20,9 @@
    "at": 1797138328032,
    "confidence": 1,
    "against": [],
+   "reject": {},
+   "factors": {},
+   "missing": [],
    "checked": {
     "injuries": false,
     "lineups": false,
@@ -60,6 +63,9 @@
    "at": 1797064923908,
    "confidence": 1,
    "against": [],
+   "reject": {},
+   "factors": {},
+   "missing": [],
    "checked": {
     "injuries": false,
     "lineups": false,
@@ -92,6 +98,9 @@
    "at": 1797064923908,
    "confidence": 1,
    "against": [],
+   "reject": {},
+   "factors": {},
+   "missing": [],
    "checked": {
     "injuries": false,
     "lineups": false,
@@ -124,6 +133,9 @@
    "at": 1797064923908,
    "confidence": 1,
    "against": [],
+   "reject": {},
+   "factors": {},
+   "missing": [],
    "checked": {
     "injuries": false,
     "lineups": false,
