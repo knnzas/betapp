@@ -503,8 +503,10 @@ function viewMatches() {
 
 /* ---------- вкладка «Аналитики» ---------- */
 const srcName = (k) => ((S.data && S.data.source_names) || {})[k] || k;
+const OLD_SRC = new Set(["apif"]);   // API-Football больше не используем и не показываем
+const FEW = 20;                      // меньше стольких матчей сравнивать рано
 function viewRating() {
-  const a = S.accuracy || {}, src = Object.entries(a.sources || {}), mine = [], later = [];
+  const a = S.accuracy || {}, src = Object.entries(a.sources || {}).filter(([k, s]) => !OLD_SRC.has(k) && s.n), mine = [], later = [];
   for (const [mid, o] of Object.entries(S.guess)) { const r = (a.matches || {})[mid]; if (r) mine.push([r, o]); }
   const sum = (x) => `<b class="num ${x >= 0 ? "pos" : "negc"}">${x > 0 ? "+" : ""}${x.toFixed(1)} ${CUR}</b>`;
   let h = "";
@@ -512,17 +514,19 @@ function viewRating() {
   else later.push(["Работа над ошибками", "Разбор каждого сыгранного матча: что советовал, что вышло и почему."]);
   if (src.length) {
     src.sort((x, y) => (x[1].vs ?? 9) - (y[1].vs ?? 9));
+    const big = src.filter(([, s]) => s.n >= FEW), few = src.filter(([, s]) => s.n < FEW);
     h += `<div class="h"><b>Кто угадывает лучше</b></div><div class="card"><table class="src"><tr><th>Источник</th><th>Угадал</th><th>Матчей</th><th>Ошибка</th></tr>
-      ${src.map(([k, s]) => `<tr><td>${esc(srcName(k))}</td><td>${pc(s.hit)}</td><td>${s.n}</td><td>${s.brier.toFixed(2)}</td></tr>`).join("")}</table>
+      ${big.map(([k, s]) => `<tr><td>${esc(srcName(k))}</td><td>${pc(s.hit)}</td><td>${s.n}</td><td>${s.brier.toFixed(2)}</td></tr>`).join("")}
+      ${few.length ? `<tr class="few-h"><td colspan="4">Мало матчей, сравнивать рано</td></tr>${few.map(([k, s]) => `<tr class="few"><td>${esc(srcName(k))}</td><td>${Math.round(s.hit * s.n)} из ${s.n}</td><td>${s.n}</td><td>${s.brier.toFixed(2)}</td></tr>`).join("")}` : ""}</table>
       <p class="muted">Прогнозы записаны до матчей. «Ошибка» показывает, насколько проценты далеки от того, что случилось: чем меньше, тем лучше.${Math.max(...src.map(([, s]) => s.n)) < 100 ? " Пока матчей меньше 100, порядок может быть случайным." : ""}</p></div>`;
   } else later.push(["Кто угадывает лучше", "Точность Pinnacle, misli, Claude и других источников."]);
   if (mine.length) {
-    const names = [...new Set(mine.flatMap(([r]) => Object.keys(r.top)))];
+    const names = [...new Set(mine.flatMap(([r]) => Object.keys(r.top)))].filter((n) => !OLD_SRC.has(n));
     const line = (name, hit, n, me) => `<div class="rk${me ? " me" : ""}"><span>${esc(name)}</span><b class="num">${hit} из ${n}</b></div>`;
     h += `<div class="h"><b>Ты против остальных</b><span>матчей: ${mine.length}</span></div><div class="card">${line("Ты", mine.filter(([r, o]) => r.r === o).length, mine.length, true)}${names.map((n) => { const x = mine.filter(([r]) => r.top[n]); return line(srcName(n), x.filter(([r]) => r.top[n] === r.r).length, x.length); }).join("")}</div>`;
   } else later.push(["Ты против остальных", "Открой любой матч и выбери, кто выиграет. Денег не нужно."]);
   const tac = Object.values(a.tactics || {});
-  if (tac.length) h += `<div class="h"><b>Проверка тактик</b><span>если ставить по 1 ${CUR}</span></div><div class="card">${tac.sort((x, y) => y.profit / y.n - x.profit / x.n).map((t) => `<div class="rk"><span>${esc(t.name)}<small>зашло ${t.won} из ${t.n}</small></span>${sum(t.profit)}</div>`).join("")}
+  if (tac.length) h += `<div class="h"><b>Проверка тактик</b><span>если ставить по 1 ${CUR}</span></div><div class="card">${tac.sort((x, y) => (x.n < FEW) - (y.n < FEW) || y.profit / y.n - x.profit / x.n).map((t) => `<div class="rk"><span>${esc(t.name)}<small>зашло ${t.won} из ${t.n}${t.n < FEW ? ", мало матчей" : ""}</small></span>${sum(t.profit)}</div>`).join("")}
     <p class="muted">Это проверка на прошедших матчах, без настоящих денег. Плюс на паре десятков матчей чаще всего просто удача.</p></div>`;
   else later.push(["Проверка тактик", "Что было бы, если всегда ставить на фаворита или по Claude."]);
   const ex = Object.entries(a.experts || {}).sort((x, y) => y[1].won / y[1].n - x[1].won / x[1].n || y[1].n - x[1].n);
@@ -540,7 +544,7 @@ function reviewBlock() {
   const s = r.main;
   h += `<div class="stats"><div class="stat"><small>Зашло</small><b>${s.won} из ${s.n}</b></div><div class="stat"><small>Ждал</small><b>${Math.round(s.exp)}</b></div>
     <div class="stat"><small>По 1 ${CUR}</small><b class="${s.profit >= 0 ? "pos" : "negc"}">${s.profit > 0 ? "+" : ""}${s.profit.toFixed(1)}</b></div></div>
-    <p class="hint" style="margin-top:8px">Это главные советы по всем матчам.</p>`;
+    <p class="hint" style="margin-top:8px">Это главные советы по всем матчам.${s.n < 100 ? " Пока мало матчей, может быть везение." : ""}</p>`;
   h += `<div class="card"><h3>Что понял</h3>${talk.length ? `<ul class="reasons" style="margin:0">${talk.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted" style="margin:0">Пока рано. Один матч ничего не доказывает, поэтому выводы начну делать после 20 ставок одного вида.</p>`}</div>`;
   const fam = Object.entries(r.fams || {}).filter(([, x]) => x.n);
   if (fam.length) h += `<details class="card fold" data-k="rfam"><summary><h3>По видам ставок</h3></summary>${fam.map(([f, x]) => `<div class="rk"><span>${FAMS[f]}<small>зашло ${x.won} из ${x.n}, ждал ${Math.round(x.exp)}</small></span><b class="num ${x.profit >= 0 ? "pos" : "negc"}">${x.profit > 0 ? "+" : ""}${x.profit.toFixed(1)} ${CUR}</b></div>`).join("")}</details>`;

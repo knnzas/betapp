@@ -197,6 +197,8 @@ table.src { width: 100%; border-collapse: collapse; font-size: 13px; }
 .src th:first-child, .src td:first-child { text-align: left; }
 .src td { padding: 7px 0; border-top: 1px solid var(--line); text-align: right; }
 .src td:first-child { font-weight: 700; color: var(--soft); }
+.src .few-h td { padding: 16px 0 6px; text-align: left; color: var(--mu); font-weight: 600; }
+.src .few td, .src .few td:first-child { color: var(--mu); }
 .src tr.hl td { color: var(--val); }
 .bar { height: 4px; border-radius: 2px; background: var(--s2); margin-top: 3px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--deco); }
