@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 413,
-  "used_today": 31,
+  "remaining": 412,
+  "used_today": 32,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
@@ -749,6 +749,36 @@
    "kickoff": 1797771600000,
    "home": "Rayo Vallecano",
    "away": "Málaga"
+  },
+  "3125637": {
+   "league": "seriea",
+   "kickoff": 1797775200000,
+   "home": "Torino",
+   "away": "Cagliari"
+  },
+  "3125636": {
+   "league": "seriea",
+   "kickoff": 1797775200000,
+   "home": "Venezia",
+   "away": "Monza"
+  },
+  "3125634": {
+   "league": "epl",
+   "kickoff": 1797775200000,
+   "home": "Nottingham Forest",
+   "away": "Everton"
+  },
+  "3125633": {
+   "league": "epl",
+   "kickoff": 1797775200000,
+   "home": "Sunderland",
+   "away": "Crystal Palace"
+  },
+  "3125632": {
+   "league": "epl",
+   "kickoff": 1797775200000,
+   "home": "Brighton and Hove Albion",
+   "away": "Ipswich Town"
   }
  },
  "scores_asked": {
