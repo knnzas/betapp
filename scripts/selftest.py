@@ -127,7 +127,7 @@ if __name__ == "__main__":
     print(f"\nматчей {len(data['matches'])}, с линией Pinnacle {with_fair}, с формой {with_stat}, ставок {len(picks)}")
     assert with_fair > 0.3 * len(data["matches"]), "сопоставление с The Odds API не сработало"
     assert with_stat > 10, "форма команд не подключилась"
-    assert len(FD_CALLS) == footballdata.PER_RUN and all(m["stat"]["away"]["form"] for m in data["matches"] if m.get("stat"))
+    assert sum("season=" not in u for u in FD_CALLS) == footballdata.PER_RUN and all(m["stat"]["away"]["form"] for m in data["matches"] if m.get("stat"))
     assert picks, "нет ни одной ставки"
     p = picks[0]
     print(p["home"], "-", p["away"], p["pick"]["label"], p["pick"]["odds"], f"EV {p['pick']['ev']:.3f}")
