@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 406,
-  "used_today": 38,
+  "remaining": 405,
+  "used_today": 39,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
@@ -791,6 +791,18 @@
    "kickoff": 1797779700000,
    "home": "Celta Vigo",
    "away": "Atlético Madrid"
+  },
+  "3125739": {
+   "league": "bundesliga",
+   "kickoff": 1797784200000,
+   "home": "Union Berlin",
+   "away": "TSG Hoffenheim"
+  },
+  "3125738": {
+   "league": "epl",
+   "kickoff": 1797784200000,
+   "home": "Arsenal",
+   "away": "Manchester United"
   }
  },
  "scores_asked": {
