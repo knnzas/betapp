@@ -1,14 +1,14 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 398,
-  "used_today": 46,
+  "remaining": 396,
+  "used_today": 48,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
   "scores": {
    "day": "2026-12-13",
-   "used": 10
+   "used": 12
   }
  },
  "tg": {
@@ -832,7 +832,7 @@
  "scores_asked": {
   "laliga": 1797150632755,
   "seriea": 1797150632755,
-  "ligue1": 1797150632755,
+  "ligue1": 1797187522756,
   "portugal": 1797150632755,
   "turkey": 1797184834939
  }
