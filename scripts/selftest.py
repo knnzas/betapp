@@ -1,4 +1,4 @@
-"""Самопроверка без настоящих ключей: подменяет ответы The Odds API, API-Football и Telegram
+"""Самопроверка без настоящих ключей: подменяет ответы The Odds API, football-data.org и Telegram
 искусственными и прогоняет весь run.py на живых коэффициентах misli.az.
 Запуск: python scripts/selftest.py          — всё во временной папке, настоящие данные не трогает
         python scripts/selftest.py --demo   — записать демо-данные в docs/data (для просмотра интерфейса)"""
@@ -23,6 +23,7 @@ ENG = {"Mançester Siti": "Manchester City", "Çelsi": "Chelsea", "Liverpul": "L
        "Sevilya": "Sevilla", "Barselona": "Barcelona", "Valensiya": "Valencia", "Selta": "Celta Vigo"}
 sent = []
 misli_cache = {}
+FD_CALLS = []
 
 
 def fake_http_json(url, headers=None, timeout=30, retries=2):
@@ -58,36 +59,20 @@ def fake_http_json(url, headers=None, timeout=30, retries=2):
                         "commence_time": datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).isoformat(),
                         "bookmakers": books})
         return evs, {"x-requests-remaining": "480", "x-requests-used": "20", "x-requests-last": "2"}
-    if "api-sports" in url:
-        hdr = {"x-ratelimit-requests-remaining": "80"}
-        if "/fixtures?date=" in url:
-            d = url.split("date=")[1][:10]
-            out = []
-            for m in MATCHES:
-                if common.utc_date(m["kickoff"]) != d:
-                    continue
-                lg = next(l for l in CFG["leagues"] if l["key"] == m["league"])
-                out.append({"fixture": {"id": m["id"] + 900000, "date": datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).isoformat(),
-                                        "status": {"short": "NS"}},
-                            "league": {"id": lg["apif"]},
-                            "teams": {"home": {"name": ENG.get(m["home"], m["home"])}, "away": {"name": ENG.get(m["away"], m["away"])}},
-                            "goals": {"home": None, "away": None}})
-            return {"errors": [], "response": out}, hdr
-        if "/predictions" in url:
-            h = random.randint(25, 60)
-            d = random.randint(15, 30)
-            return {"errors": [], "response": [{"predictions": {"percent": {"home": f"{h}%", "draw": f"{d}%", "away": f"{100 - h - d}%"},
-                                                                "advice": "Double chance : draw or home", "winner": {"name": "x"}},
-                                                "teams": {"home": {"league": {"form": "WWDLW"}, "last_5": {"att": "60%", "def": "40%"}},
-                                                          "away": {"league": {"form": "LDWLL"}, "last_5": {"att": "45%", "def": "55%"}}},
-                                                "comparison": {"form": {"home": "60%", "away": "40%"}}, "h2h": []}]}, hdr
-        if "/lineups" in url:
-            xi = [{"player": {"name": f"Игрок {i}", "number": i, "pos": "G" if i == 1 else "D" if i < 6 else "M" if i < 10 else "F"}} for i in range(1, 12)]
-            return {"errors": [], "response": [{"team": {"name": "Home"}, "formation": "4-3-3", "coach": {"name": "Тренер А"}, "startXI": xi},
-                                               {"team": {"name": "Away"}, "formation": "4-2-3-1", "coach": {"name": "Тренер Б"}, "startXI": xi}]}, hdr
-        if "/injuries" in url:
-            return {"errors": [], "response": [{"player": {"name": "Иван Пример", "type": "Missing Fixture", "reason": "Knee Injury"},
-                                                "team": {"name": "Home"}}]}, hdr
+    if "football-data.org" in url:
+        assert headers["X-Auth-Token"] == "test"
+        FD_CALLS.append(url)
+        lg = next((l for l in CFG["leagues"] if l.get("fd") and f"/competitions/{l['fd']}/" in url), None)
+        out = []
+        for m in MATCHES:
+            if lg and m["league"] == lg["key"]:
+                h, a = ({"name": ENG.get(m[s], m[s]), "shortName": ENG.get(m[s], m[s])} for s in ("home", "away"))
+                iso = lambda ms: datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                out.append({"utcDate": iso(m["kickoff"]), "status": "TIMED", "homeTeam": h, "awayTeam": a, "score": {"fullTime": {"home": None, "away": None}}})
+                for n, sc in enumerate(((2, 0), (1, 1), (0, 3))):
+                    out.append({"utcDate": iso(m["kickoff"] - (n + 10) * 86400000), "status": "FINISHED", "homeTeam": h, "awayTeam": a,
+                                "score": {"duration": "REGULAR", "fullTime": {"home": sc[0], "away": sc[1]}}})
+        return {"matches": out}, {}
     if "getUpdates" in url:
         return {"ok": True, "result": []}, {}
     raise AssertionError("неожиданный запрос " + url)
@@ -109,7 +94,7 @@ if __name__ == "__main__":
     # временное состояние, чтобы не испортить настоящее
     tmp = Path(tempfile.mkdtemp())
     common.STATE_DIR = tmp
-    import apifootball, oddsapi, sources, telegram, run
+    import footballdata, oddsapi, sources, telegram, run
     real_text, FEED = sources.http_text, []
 
     def fake_text(url, timeout=25):  # ClubElo со страницей из наших же матчей
@@ -118,23 +103,24 @@ if __name__ == "__main__":
         return "".join(cell.format(datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), '<td></td><tr style="height: 20px;">'[:9] + r.format(ENG.get(m["home"], m["home"]), "45.0", "25.0"),
                                    '<tr style="height: 20px;">' + r.format(ENG.get(m["away"], m["away"]), "30.0", "1.0")) for m in MATCHES)
     sources.http_text = fake_text
-    for mod in (apifootball, oddsapi, telegram):
+    for mod in (footballdata, oddsapi, telegram):
         mod.http_json = fake_http_json
     telegram.http_post_json = fake_post
     run.STATE_DIR = tmp
     if "--demo" not in sys.argv:
         common.DATA_DIR = run.DATA_DIR = tmp / "data"
-    apifootball.time.sleep = lambda s: None
-    os.environ.update({"ODDS_API_KEY": "test", "API_FOOTBALL_KEY": "test", "TELEGRAM_BOT_TOKEN": "test",
+    footballdata.time.sleep = lambda s: None
+    os.environ.update({"ODDS_API_KEY": "test", "FOOTBALL_DATA_KEY": "test", "TELEGRAM_BOT_TOKEN": "test",
                        "TELEGRAM_CHAT_ID": "1", "APP_URL": "https://example.github.io/betapp/"})
     run.main()
     data = json.loads((common.DATA_DIR / "matches.json").read_text(encoding="utf-8"))
     picks = [m for m in data["matches"] if m.get("pick")]
     with_fair = sum(1 for m in data["matches"] if m.get("has_fair"))
-    with_apif = sum(1 for m in data["matches"] if m.get("apif"))
-    print(f"\nматчей {len(data['matches'])}, с линией Pinnacle {with_fair}, с API-Football {with_apif}, ставок {len(picks)}")
+    with_stat = sum(1 for m in data["matches"] if m.get("stat"))
+    print(f"\nматчей {len(data['matches'])}, с линией Pinnacle {with_fair}, с формой {with_stat}, ставок {len(picks)}")
     assert with_fair > 30, "сопоставление с The Odds API не сработало"
-    assert with_apif > 30, "сопоставление с API-Football не сработало"
+    assert with_stat > 10, "форма команд не подключилась"
+    assert len(FD_CALLS) == footballdata.PER_RUN and all(m["stat"]["away"]["form"] for m in data["matches"] if m.get("stat"))
     assert picks, "нет ни одной ставки"
     p = picks[0]
     print(p["home"], "-", p["away"], p["pick"]["label"], p["pick"]["odds"], f"EV {p['pick']['ev']:.3f}")
@@ -153,8 +139,8 @@ if __name__ == "__main__":
     sev = {"home": old["home"], "away": old["away"], "books": {"pinnacle": {"h2h": {"1": 2.0, "X": 3.5, "2": 4.0}}}}
     old["markets"] = [{"key": "1x2", "name": "Исход", "line": None, "outcomes": [
         {"key": k, "label": k, "odds": o, "prev": None} for k, o in (("1", 2.3), ("X", 3.3), ("2", 3.6))]}]
-    assert model.analyze(copy.deepcopy(old), sev, 2.9 * 3600e3, None, None, None, CFG)["pick"]["outcome"] == "1"
-    assert model.analyze(old, sev, 3.1 * 3600e3, None, None, None, CFG)["pick"] is None
+    assert model.analyze(copy.deepcopy(old), sev, 2.9 * 3600e3, CFG)["pick"]["outcome"] == "1"
+    assert model.analyze(old, sev, 3.1 * 3600e3, CFG)["pick"] is None
     assert day_stats.best_outcome(picks[0], CFG) and not day_stats.best_outcome(old, CFG)
     if "--demo" not in sys.argv:  # второй запуск за день не должен считать те же матчи дважды
         run.main()
@@ -235,14 +221,31 @@ if __name__ == "__main__":
     for _ in range(9):
         oddsapi.scores("k", "soccer_epl", 0, st)
     assert st["oddsapi"]["scores"]["used"] == oddsapi.SCORES_PER_DAY
-    apifootball.http_json = lambda *a, **k: ({"errors": {"access": "Your account is suspended"}}, {})
-    st = {}
-    assert apifootball.refresh_fixtures(apifootball.Client("k", apifootball.Budget(st, 90)), {}, set()) and st["apif"]["used"] == 1
-    assert apifootball.refresh_fixtures(apifootball.Client("k", apifootball.Budget(st, 90)), {}, set()) and st["apif"]["used"] == 1  # второй раз не стучимся
+    # football-data.org
+    def fd(n, h, a, sc, st="FINISHED", **kw):
+        return {"utcDate": f"2026-12-{n:02d}T16:00:00Z", "status": st, "homeTeam": {"name": h, "shortName": h}, "awayTeam": {"name": a, "shortName": a},
+                "score": {"duration": "REGULAR", "fullTime": {"home": sc[0], "away": sc[1]}, **kw}}
+    et = footballdata._match(fd(1, "A", "B", (7, 6), duration="PENALTY_SHOOTOUT", regularTime={"home": 1, "away": 1}))
+    assert (et["gh"], et["ga"], et["st"]) == (1, 1, "FT")  # ставка считается по 90 минутам
+    tb = footballdata._table([footballdata._match(x) for x in (fd(2, "A", "B", (0, 2)), fd(1, "B", "A", (1, 1)), fd(3, "A", "C", (3, 0)), fd(9, "A", "B", (None, None), "TIMED"))])
+    assert tb["A"]["form"] == "DLW" and tb["A"]["pts"] == 4 and tb["A"]["gf"] == 1.3 and [tb[k]["pos"] for k in "ABC"] == [2, 1, 3]
+    footballdata.http_json = lambda url, headers=None: ({"matches": [fd(12, "Arsenal", "Everton", (2, 1)), fd(12, "Lille", "Nice", (None, None), "POSTPONED"),
+                                                                     fd(12, "Lazio", "Torino", (1, 0), "IN_PLAY")]}, {})
+    ko1 = common.iso_to_ms("2026-12-12T16:00:00Z")
+    wait = {str(i): {"league": l, "kickoff": ko1, "home": h, "away": a} for i, (l, h, a) in enumerate((("epl", "Arsenal", "Everton"), ("ligue1", "Lille", "Nice"),
+                                                                                                       ("seriea", "Lazio", "Torino"), ("turkey", "X", "Y")))}
+    got, errs = footballdata.update("k", CFG["leagues"], [], wait, {}, ko1 + 1)
+    assert got == {"0": {"gh": 2, "ga": 1, "status": "FT"}, "1": {"gh": None, "ga": None, "status": "PST"}} and not errs
+    tries = []
+    def deny(url, headers=None):
+        tries.append(url)
+        raise common.HttpError(403, "нет доступа")
+    footballdata.http_json = deny
+    fc2 = {}
+    for _ in range(2):  # отказ: второй раз сразу не стучимся, но ошибку показываем
+        assert footballdata.update("k", CFG["leagues"], [], wait, fc2, ko1 + 1) == ({}, ["HTTP 403"])
+    assert len(tries) == 1 and footballdata.update(None, CFG["leagues"], [], wait, {}, ko1) == ({}, [])
     assert "1 раз из 6" in coupon.text_new([calm], 4, str) and "2.99" in coupon.text_done([calm, risky])
-    et = apifootball._fixture({"fixture": {"id": 1, "date": "2026-12-12T16:00:00+00:00", "status": {"short": "ET", "elapsed": 100}}, "league": {"id": 2},
-                               "teams": {"home": {"name": "A"}, "away": {"name": "B"}}, "goals": {"home": 2, "away": 1}, "score": {"fulltime": {"home": 1, "away": 1}}})
-    assert (et["gh"], et["ga"], et["el"]) == (1, 1, 100)  # ставка считается по 90 минутам
     import analyst
     from validate_claude import clean
     noon = data["generated_at"] // 86400000 * 86400000 + 12 * 3600 * 1000  # 16:00 по Баку

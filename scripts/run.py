@@ -7,15 +7,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import accuracy  # noqa: E402
-import apifootball as af  # noqa: E402
 import coupon  # noqa: E402
+import footballdata  # noqa: E402
 import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
-                    now_ms, save_json, utc_date)
+                    now_ms, save_json)
 from telegram import Bot, esc  # noqa: E402
 
 FINISHED = {"FT", "AET", "PEN"}
@@ -75,7 +75,7 @@ def digest(matches, claude, forecasts, now, tz):
     return out
 
 
-SECRET_ENVS = ("ODDS_API_KEY", "API_FOOTBALL_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+SECRET_ENVS = ("ODDS_API_KEY", "FOOTBALL_DATA_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
 
 
 def redact(msg):
@@ -103,7 +103,7 @@ def run(state):
     cfg = load_json(ROOT / "config.json", {})
     tz = cfg.get("timezone_offset_hours", 4)
     sharp_cache = load_json(STATE_DIR / "sharp_cache.json", {})
-    af_cache = load_json(STATE_DIR / "apif_cache.json", {})
+    fd_cache = load_json(STATE_DIR / "footballdata.json", {})
     prev = load_json(DATA_DIR / "matches.json", {})
     history = load_json(DATA_DIR / "history.json", {"picks": []})
     coupons = load_json(DATA_DIR / "coupons.json", {"list": []})
@@ -151,96 +151,50 @@ def run(state):
             errors.append(f"misli.az, живой счёт: {e}")
     due = coupon.due(coupons, live, now)
 
-    # 3) API-Football: список матчей -> сопоставление
-    budget = af.Budget(state, cfg.get("apifootball_daily_budget", 90))
-    client = af.Client(os.environ.get("API_FOOTBALL_KEY"), budget)
-    league_ids = {lg["apif"] for lg in cfg["leagues"] if lg.get("apif")}
-    errors += [f"API-Football: {e}" for e in af.refresh_fixtures(client, af_cache, league_ids, {utc_date(g["kickoff"]) for g in due})]
-    fixtures = af.all_fixtures(af_cache)
-    fmap = state.setdefault("fixture_map", {})
-    apif_of = {lg["key"]: lg.get("apif") for lg in cfg["leagues"]}
-    for lkey, ms in by_league.items():
-        fx = [f for f in fixtures if f["league"] == apif_of.get(lkey)]
-        mp = match_events(ms, fx, lambda m: (m["kickoff"], m["home"], m["away"]),
-                          lambda f: (f["kickoff"], f["home"], f["away"]))
-        for i, j in mp.items():
-            m, f = ms[i], fx[j]
-            fmap[str(m["id"])] = {"fid": f["id"], "kickoff": m["kickoff"], "home": m["home"], "away": m["away"]}
-    for k in list(fmap):
-        if fmap[k]["kickoff"] < now - 4 * 24 * H:
-            del fmap[k]
-    fix_by_id = {f["id"]: f for f in fixtures}
-
     # понятные (английские) названия команд вместо азербайджанской транслитерации misli
     for m in matches:
         if "home_az" in m:
             continue
-        e = fmap.get(str(m["id"]))
-        f = fix_by_id.get(e["fid"]) if e else None
         sev = sharp_for.get(m["id"], (None, None))[0]
         m["home_az"], m["away_az"] = m["home"], m["away"]
-        src = f or sev
-        if src:
-            m["home"], m["away"] = src["home"], src["away"]
+        if sev:
+            m["home"], m["away"] = sev["home"], sev["away"]
 
     src_cache = load_json(STATE_DIR / "sources.json", {})
     errors += sources.update(matches, src_cache, now)
 
-    def apif_data(m):
-        e = fmap.get(str(m["id"]))
-        if not e:
-            return None, None, None, None
-        fid = str(e["fid"])
-        pred = (af_cache.get("predictions", {}).get(fid) or {}).get("data")
-        if pred and pred.get("advice"):
-            pred = {**pred, "advice": model.ru_advice(pred["advice"])}
-        lu = (af_cache.get("lineups", {}).get(fid) or {}).get("teams")
-        inj = (af_cache.get("injuries", {}).get(fid) or {}).get("items")
-        return e["fid"], pred, lu, inj
-
-    def analyze_all():
-        for m in matches:
-            sev, age = sharp_for.get(m["id"], (None, None))
-            fid, pred, lu, inj = apif_data(m)
-            model.analyze(m, sev, age, pred, lu, inj, cfg)
-            m["apif"] = {"fid": fid, "pred": pred, "lineups": lu, "injuries": inj} if fid else None
-
-    analyze_all()
-    targets = []
-    for m in matches:
-        e = fmap.get(str(m["id"]))
-        f = fix_by_id.get(e["fid"]) if e else None
-        if f and f["kickoff"] - now < 48 * H:
-            pri = (0 if m.get("pick") else 1, m["kickoff"])
-            targets.append((pri, f, bool(m.get("pick"))))
-    errors += [f"API-Football: {e}" for e in af.enrich(client, af_cache, targets, cfg.get("apifootball_predictions_per_day", 25))]
-    analyze_all()
-    if not status["misli"]["ok"]:  # старые коэффициенты — рекомендации не выдаём
-        for m in matches:
-            m["pick"] = None
-    status["apif"] = {"used_today": budget.st["used"], "limit": budget.limit, "blocked": budget.blocked and redact(budget.blocked),
-                      "server_remaining": budget.st.get("server_remaining")}
-
-    # 4) результаты
+    # 3) football-data.org: итоги сыгранных матчей, форма и таблица
     results = load_json(DATA_DIR / "results.json", {})
-    for mid, e in fmap.items():
-        f = fix_by_id.get(e["fid"])
-        if f and (f["status"] in FINISHED or f["status"] in CANCELLED):
-            results[mid] = {"gh": f["gh"], "ga": f["ga"], "status": f["status"], "home": e["home"], "away": e["away"],
-                            "kickoff": e["kickoff"]}
-    # итоги матчей купона, которых нет у API-Football: спрашиваем The Odds API по лигам
+    for k in ("fixture_map", "apif"):  # осталось от прежнего сервиса
+        state.pop(k, None)
     known = state.setdefault("known", {})
-    key_of = {lg["apif"]: lg["key"] for lg in cfg["leagues"] if lg.get("apif")}
-    for mid, e in fmap.items():
-        if e["fid"] in fix_by_id:
-            known.setdefault(mid, {"league": key_of.get(fix_by_id[e["fid"]]["league"]), "kickoff": e["kickoff"], "home": e["home"], "away": e["away"]})
     for m in matches:
         known[str(m["id"])] = {"league": m["league"], "kickoff": m["kickoff"], "home": m["home"], "away": m["away"]}
     for k in [k for k, v in known.items() if v["kickoff"] < now - 4 * 24 * H]:
         del known[k]
+    fd_key = os.environ.get("FOOTBALL_DATA_KEY")
+    waiting = {k: v for k, v in known.items() if k not in results and now > v["kickoff"] + 110 * 60000}
+    done, errs = footballdata.update(fd_key, cfg["leagues"], matches, waiting, fd_cache, now)
+    errors += [f"football-data.org: {e}" for e in errs]
+    for k, r in done.items():
+        results[k] = {**r, **{f: known[k][f] for f in ("home", "away", "kickoff")}}
+    footballdata.attach(matches, fd_cache)
+    status["footballdata"] = {"key": bool(fd_key), "ok": bool(fd_key) and not errs, "leagues": len(fd_cache.get("comps", {}))}
+
+    for m in matches:
+        sev, age = sharp_for.get(m["id"], (None, None))
+        model.analyze(m, sev, age, cfg)
+    if not status["misli"]["ok"]:  # старые коэффициенты — рекомендации не выдаём
+        for m in matches:
+            m["pick"] = None
+
+    # 4) итоги матчей купона, которых ещё нет: спрашиваем The Odds API по лигам (это тратит лимит)
+    has_fd = {lg["key"] for lg in cfg["leagues"] if lg.get("fd")} if status["footballdata"]["ok"] else set()
     need = {}
     for g in due:
         lk = (known.get(str(g["mid"])) or {}).get("league")
+        if lk in has_fd and now < g["kickoff"] + 150 * 60000:  # бесплатный источник ещё может успеть
+            continue
         if lk and str(g["mid"]) not in results and not coupon.cup_extra(lk, g["kickoff"]):
             need.setdefault(lk, []).append(g["kickoff"])
     asked = state.setdefault("scores_asked", {})
@@ -329,12 +283,6 @@ def run(state):
         if bot.send(txt):
             for m in new_picks[:6]:
                 notified[f"pick:{m['id']}:{m['pick']['key']}"] = now
-    # составы вышли
-    for m in fresh:
-        if m.get("apif") and m["apif"].get("lineups") and not notified.get(f"lu:{m['id']}"):
-            if bot.send("📋 <b>Вышли составы</b>\n\n" + fmt_pick_line(m, tz) +
-                        "\n\nПерепроверь в приложении, что ключевые игроки на поле."):
-                notified[f"lu:{m['id']}"] = now
     # движение коэффициента по рекомендованным ставкам
     for h in history["picks"]:
         if not misli_ok or h["kickoff"] < now or "odds_close" not in h or notified.get(f"mv:{h['key']}:{h['outcome']}"):
@@ -380,11 +328,6 @@ def run(state):
     for k in list(notified):
         if now - notified[k] > 10 * 24 * H:
             del notified[k]
-    if budget.st.get("suspended") and not tg.get("apif_alerted"):
-        if bot.send("⚠️ Сервис API-Football закрыл доступ. Пока не будет составов, травм и формы команд. Цены и купон работают.", button=False):
-            tg["apif_alerted"] = now
-    elif not budget.st.get("suspended"):
-        tg.pop("apif_alerted", None)
     if not misli_ok and not tg.get("misli_alerted"):
         if bot.send("⚠️ Не получилось забрать коэффициенты с misli.az. Новые рекомендации приостановлены до восстановления.",
                     button=False):
@@ -412,7 +355,7 @@ def run(state):
     if not (DATA_DIR / "claude.json").exists():
         save_json(DATA_DIR / "claude.json", {"generated_at": None, "matches": {}}, pretty=True)
     save_json(STATE_DIR / "sharp_cache.json", sharp_cache)
-    save_json(STATE_DIR / "apif_cache.json", af_cache)
+    save_json(STATE_DIR / "footballdata.json", fd_cache)
     picks = sum(1 for m in matches if m.get("pick"))
     log(f"готово: {len(matches)} матчей, {picks} value-ставок, ошибок {len(errors)}")
     for e in errors:

@@ -342,7 +342,7 @@ function matchRow(m) {
   if (!c) return "";
   const f = c.o[c.fav], pr = lineOk(m) && f.ev != null ? price(f.ev) : null;
   const team = (k, n) => `<div class="tl${k === c.fav ? " f" : ""}"><span>${esc(n)}</span><b class="num">${pc(c.p[k])}</b></div>`;
-  const tags = [S.guess[m.id] ? "твой прогноз: " + outName(S.guess[m.id]) : "", claudeOf(m) ? "есть разбор" : "", m.apif && m.apif.lineups ? "составы" : ""].filter(Boolean);
+  const tags = [S.guess[m.id] ? "твой прогноз: " + outName(S.guess[m.id]) : "", claudeOf(m) ? "есть разбор" : ""].filter(Boolean);
   return `<button class="row${livePick(m) ? " hot" : ""}" data-open="${esc(m.id)}" type="button">
     <div class="meta"><span class="num">${hm(m.kickoff)}</span><span>${tags.join(" · ")}</span></div>
     ${team("1", m.home)}${team("2", m.away)}${bar3(c)}
@@ -408,7 +408,7 @@ function viewRating() {
   h += `<div class="h"><b>Проверка тактик</b><span>если ставить по 1 ${CUR}</span></div>`;
   h += tac.length ? `<div class="card">${tac.sort((x, y) => y.profit / y.n - x.profit / x.n).map((t) => `<div class="rk"><span>${esc(t.name)}<small>зашло ${t.won} из ${t.n}</small></span><b class="num ${t.profit >= 0 ? "pos" : "negc"}">${t.profit > 0 ? "+" : ""}${t.profit.toFixed(1)} ${CUR}</b></div>`).join("")}
     <p class="muted">Это проверка на прошедших матчах, без настоящих денег. Плюс на паре десятков матчей чаще всего просто удача.</p></div>`
-    : `<div class="banner info">Здесь будет видно, что было бы, если всегда ставить на фаворита, по Claude, по API-Football или туда, где цена ближе к честной.</div>`;
+    : `<div class="banner info">Здесь будет видно, что было бы, если всегда ставить на фаворита, по Claude или туда, где цена ближе к честной.</div>`;
   return h + trackRecord();
 }
 function trackRecord() {
@@ -441,7 +441,6 @@ function opinions(m, c) {
   const of = (f) => Object.fromEntries(OUTS.map((k) => [k, c.o[k][f]]));
   if (c.fair) add(c.o["1"].src === "Pinnacle" ? "Pinnacle" : "Рынок", c.p);
   if (c.o["1"].src === "Pinnacle") add("Другие букмекеры", of("market_p"));
-  add("API-Football", of("apif_p"));
   for (const [k, p] of Object.entries(m.src_p || {})) add(srcName(k), p);
   if (cl && cl.p) add("Claude", cl.p);
   const ex = (cl && cl.experts) || [];
@@ -461,7 +460,6 @@ function sourcesTable(m) {
   add(o("1").src ? "Честная · " + o("1").src : "Честная линия", (x) => x.fair_p);
   add("Рынок (медиана)", (x) => x.market_p);
   add("misli.az без маржи", (x) => x.misli_p);
-  add("Модель API-Football", (x) => x.apif_p);
   for (const [n, p] of Object.entries(m.src_p || {})) add(srcName(n), (x, k) => p[k]);
   if (c && c.p) add("Claude", (x, k) => c.p[k]);
   const pk = livePick(m) && m.pick.market === "1x2" ? m.pick.outcome : null;
@@ -493,8 +491,6 @@ function claudeCard(m) {
 }
 function detail(m) {
   const p = m.pick;
-  const a = m.apif || {};
-  const pr = a.pred;
   let h = `<div class="d-head"><div class="lg-n">${esc(m.league_name)}</div>
     <div class="d-teams"><b>${esc(m.home)}</b><span class="vs">${hm(m.kickoff)}</span><b>${esc(m.away)}</b></div>
     <div class="cd">${dmy(m.kickoff)} · ${rel(m.kickoff)}${m.mbs > 1 ? " · " + mbsText(m.mbs) : ""}</div>
@@ -526,24 +522,15 @@ function detail(m) {
   }
   if (c) h += opinions(m, c);
   h += claudeCard(m) + sourcesTable(m) + marketsCard(m);
-  if (pr) {
-    h += `<details class="card fold" data-k="form"><summary><h3>Форма и статистика</h3></summary>
+  if (m.stat) {
+    const t = [m.stat.home, m.stat.away], row = (name, f) => `<tr><td>${name}</td>${t.map((x) => `<td>${f(x)}</td>`).join("")}</tr>`;
+    h += `<details class="card fold" data-k="form"><summary><h3>Форма и таблица</h3></summary>
       <table class="src"><tr><th></th><th>${esc(m.home)}</th><th>${esc(m.away)}</th></tr>
-      <tr><td>Форма</td><td>${form(pr.form && pr.form.home)}</td><td>${form(pr.form && pr.form.away)}</td></tr>
-      ${pr.last5 ? `<tr><td>Голы за/пропущ. (5 игр)</td><td>${esc(pr.last5.home.gf ?? "—")} / ${esc(pr.last5.home.ga ?? "—")}</td><td>${esc(pr.last5.away.gf ?? "—")} / ${esc(pr.last5.away.ga ?? "—")}</td></tr>` : ""}
-      ${Object.entries(pr.comparison || {}).slice(0, 5).map(([k, v]) => `<tr><td>${esc({ form: "Сила формы", att: "Атака", def: "Защита", poisson_distribution: "Пуассон", h2h: "Личные встречи", goals: "Голы", total: "Итого" }[k] || k)}</td><td>${esc(v.home)}</td><td>${esc(v.away)}</td></tr>`).join("")}
-      </table>
-      ${pr.h2h && pr.h2h.length ? `<p class="muted" style="margin:8px 0 0">Личные встречи: ${pr.h2h.map((x) => `${esc(x.home)} ${esc(x.gh)}:${esc(x.ga)} ${esc(x.away)}`).join(" · ")}</p>` : ""}</details>`;
+      ${row("Последние 5 игр", (x) => form(x.form))}${row("Забивает в среднем", (x) => x.gf.toFixed(1))}${row("Пропускает в среднем", (x) => x.ga.toFixed(1))}
+      ${row("Место в лиге", (x) => x.pos)}${row("Очки", (x) => `${x.pts} за ${x.pl} игр`)}</table>
+      <p class="muted" style="margin:10px 0 0">Голы посчитаны за последние 5 игр, самая свежая игра справа.</p></details>`;
   }
-  if (a.injuries && a.injuries.length) {
-    h += `<div class="card"><h3>Травмы и дисквалификации</h3><ul class="reasons">${a.injuries.map((i) => `<li><b>${esc(i.player)}</b> · ${esc(i.team)} — ${esc(i.reason || i.type || "")}</li>`).join("")}</ul></div>`;
-  }
-  if (a.lineups) {
-    h += `<div class="card"><h3>Составы ✓</h3><div class="lineups">${a.lineups.map((t) => `<div><h4>${esc(t.team)}</h4><small>${esc(t.formation || "")}${t.coach ? " · " + esc(t.coach) : ""}</small>
-      <ol>${t.xi.map((p) => `<li>${esc(p.n)}</li>`).join("")}</ol></div>`).join("")}</div></div>`;
-  } else if (a.fid) {
-    h += `<div class="banner info">Составы появятся примерно за час до матча.</div>`;
-  }
+  if (m.kickoff > Date.now()) h += `<div class="banner info">Составы выходят примерно за час до матча. Посмотри их на misli или в новостях.</div>`;
   return h;
 }
 function openMatch(id) {
@@ -620,17 +607,18 @@ function viewMore() {
     <p><b>MBS 2.</b> Матч можно поставить только в экспрессе, минимум два события.</p>
     <p><b>Честно.</b> Гарантий прибыли нет. Ставь только то, что готов потерять.</p></div></details>`;
   if (d) {
-    const s = d.status, oa = s.oddsapi || {}, ap = s.apif || {};
+    const s = d.status, oa = s.oddsapi || {}, fd = s.footballdata || {};
     h += `<details class="card fold" data-k="own"><summary><h3>Состояние данных</h3></summary>
       <div class="set-row"><label>misli.az<small>${s.misli.ok ? "работает" : "не отвечает"}</small></label><span class="num">${s.misli.count} матчей</span></div>
       <div class="set-row"><label>The Odds API (Pinnacle)<small>осталось запросов в этом месяце</small></label><span class="num">${oa.remaining ?? "—"}</span></div>
-      <div class="set-row"><label>API-Football<small>запросов сегодня</small></label><span class="num">${ap.used_today ?? 0}/${ap.limit ?? 90}</span></div>
+      <div class="set-row"><label>football-data.org<small>результаты и форма команд</small></label><span>${!fd.key ? "нужен ключ" : fd.ok ? "работает" : "не отвечает"}</span></div>
       <div class="set-row"><label>Claude<small>последний разбор</small></label><span class="num">${S.claude.generated_at ? dmy(S.claude.generated_at) + " " + hm(S.claude.generated_at) : "—"}</span></div>
       <div class="set-row"><label>Telegram-уведомления</label><span>${s.telegram && s.telegram.configured ? "вкл" : "не настроены"}</span></div></details>`;
     if (d.errors && d.errors.length) h += `<details class="card"><summary class="muted">Технические сообщения (${d.errors.length})</summary><ul class="reasons">${d.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>`;
   }
   h += `<div class="btns"><button class="btn full" data-promo type="button">Акции misli: проверить</button></div>
     <p class="muted" style="margin:8px 2px 16px">Бонус может перекрыть наценку, но только при мягких условиях отыгрыша. Сначала прочитай их.</p>`;
+  h += `<p class="muted" style="margin:0 2px 16px">Football data provided by the Football-Data.org API</p>`;
   h += `<div class="btns"><button class="btn danger full" data-reset type="button">Удалить все мои ставки</button></div>
     <p class="muted" style="text-align:center;margin-top:16px">18+ · Ставки — это риск. Если игра перестала быть развлечением, сделай паузу.</p>`;
   return h;

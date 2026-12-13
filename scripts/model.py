@@ -82,7 +82,7 @@ def pct(x):
     return f"{x * 100:.0f}%"
 
 
-def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
+def analyze(match, sharp_ev, sharp_age_ms, cfg):
     """Добавляет в match: fair-вероятности по исходам, pick, причины."""
     fair = fair_probs(sharp_ev)
     f1x2, src1x2, q1x2 = _best_fair(fair.get("1x2"))
@@ -108,8 +108,6 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
         mk["margin"] = round(misli_margin, 4)
         for i, o in enumerate(mk["outcomes"]):
             o["misli_p"] = round(misli_p[i], 4)
-            if mk["key"] == "1x2" and pred and pred.get("p", {}).get(o["key"]) is not None:
-                o["apif_p"] = pred["p"][o["key"]]
             if mk["key"] == "1x2" and fair.get("1x2", {}).get("market") and fair["1x2"]["market"][0]:
                 o["market_p"] = round(fair["1x2"]["market"][0][o["key"]], 4)
             if not p or o["key"] not in p or o["odds"] <= 1.01:
@@ -147,28 +145,11 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
         reasons.append("Pinnacle по этому рынку нет, поэтому сравниваю с медианой нескольких букмекеров — надёжность ниже.")
     if o["ev"] >= 0.05:
         conf += 1
-    if mk["key"] == "1x2" and o.get("apif_p") is not None:
-        diff = o["apif_p"] - o["fair_p"]
-        if diff >= -0.03:
-            conf += 1
-            reasons.append(f"Модель API-Football согласна: даёт этому исходу {pct(o['apif_p'])}.")
-        else:
-            conf -= 1
-            reasons.append(f"Модель API-Football осторожнее: {pct(o['apif_p'])}. Учти это.")
-    if pred and pred.get("advice"):
-        reasons.append(f"Совет API-Football: «{ru_advice(pred['advice'])}».")
-    if pred and pred.get("form"):
-        fh, fa = pred["form"].get("home"), pred["form"].get("away")
-        if fh or fa:
-            reasons.append(f"Форма (последние матчи, W-победа D-ничья L-поражение): {match['home']} {fh or '—'}, "
-                           f"{match['away']} {fa or '—'}.")
-    if injuries:
-        names = ", ".join(f"{i['player']} ({i['team']})" for i in injuries[:6])
-        reasons.append(f"Травмы и дисквалификации: {names}.")
-    if lineups:
-        reasons.append("Составы уже объявлены — проверь, все ли ключевые игроки на поле.")
-    else:
-        reasons.append("Составов пока нет. Лучше дождаться их (выходят примерно за час до матча).")
+    if match.get("stat"):
+        ru = lambda f: f.translate(str.maketrans("WDL", "ВНП"))
+        reasons.append(f"Последние 5 игр (В победа, Н ничья, П поражение): {match['home']} {ru(match['stat']['home']['form'])}, "
+                       f"{match['away']} {ru(match['stat']['away']['form'])}.")
+    reasons.append("Составы выходят примерно за час до матча. Посмотри их перед ставкой.")
     if match["sharp_age_min"] and match["sharp_age_min"] >= 60:
         reasons.append(f"Честную линию проверяли {match['sharp_age_min'] // 60} ч {match['sharp_age_min'] % 60} мин назад.")
     if match.get("mbs", 1) > 1:
@@ -181,17 +162,6 @@ def analyze(match, sharp_ev, sharp_age_ms, pred, lineups, injuries, cfg):
         "confidence": max(1, min(3, conf)), "source": o["src"], "reasons": reasons,
     }
     return match
-
-
-_ADV = [("Combo Double chance", "Комбо: двойной шанс"), ("Double chance", "Двойной шанс"), ("Winner", "Победа"),
-        ("draw or", "ничья или"), ("or draw", "или ничья"), ("and target", "и тотал"), ("goals", "голов"), ("over ", "больше "), ("under ", "меньше "),
-        ("No predictions available", "прогноза нет"), (" : ", ": ")]
-
-
-def ru_advice(s):
-    for a, b in _ADV:
-        s = s.replace(a, b)
-    return s
 
 
 def human_label(m, market, outcome, line):

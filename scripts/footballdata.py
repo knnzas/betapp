@@ -1,0 +1,96 @@
+"""football-data.org: результаты, форма и таблица. Бесплатно: 12 турниров, 10 запросов в минуту.
+Условия сервиса требуют подпись в приложении: "Football data provided by the Football-Data.org API"."""
+import time
+from datetime import datetime, timedelta, timezone
+
+from common import HttpError, http_json, iso_to_ms, log, match_events, now_ms
+
+BASE = "https://api.football-data.org/v4"
+H = 3600 * 1000
+REFRESH = 6 * H      # форма и таблица лиги
+PER_RUN = 4          # лиг за один запуск, чтобы не упереться в 10 запросов в минуту
+STATUS = {"FINISHED": "FT", "POSTPONED": "PST", "CANCELLED": "CANC", "AWARDED": "AWD"}
+
+
+def _match(x):
+    s = x.get("score") or {}
+    g = (s.get("regularTime") if s.get("duration", "REGULAR") != "REGULAR" else s.get("fullTime")) or {}  # ставки считаются по 90 минутам
+    return {"k": iso_to_ms(x["utcDate"]), "h": x["homeTeam"]["name"], "a": x["awayTeam"]["name"],
+            "gh": g.get("home"), "ga": g.get("away"), "st": STATUS.get(x["status"], x["status"])}
+
+
+def _table(rows):
+    """Из сыгранных матчей сезона: очки, место, форма и голы за последние 5 игр."""
+    t = {}
+    for r in sorted((r for r in rows if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None), key=lambda r: r["k"]):
+        for me, gf, ga in ((r["h"], r["gh"], r["ga"]), (r["a"], r["ga"], r["gh"])):
+            t.setdefault(me, []).append((gf, ga))
+    out = {}
+    for name, gs in t.items():
+        last = gs[-5:]
+        out[name] = {"pl": len(gs), "pts": sum(3 if f > a else f == a for f, a in gs), "gd": sum(f - a for f, a in gs), "gs": sum(f for f, _ in gs),
+                     "form": "".join("W" if f > a else "L" if f < a else "D" for f, a in last),
+                     "gf": round(sum(f for f, _ in last) / len(last), 1), "ga": round(sum(a for _, a in last) / len(last), 1)}
+    for i, name in enumerate(sorted(out, key=lambda n: (-out[n]["pts"], -out[n]["gd"], -out[n]["gs"], n))):
+        out[name]["pos"] = i + 1
+    return out
+
+
+def _get(key, path, calls):
+    if calls:
+        time.sleep(6.5)
+    calls.append(path)
+    data, _ = http_json(BASE + path, {"X-Auth-Token": key})
+    return [_match(x) for x in data.get("matches", []) if (x.get("homeTeam") or {}).get("name") and (x.get("awayTeam") or {}).get("name")]
+
+
+def update(key, leagues, matches, waiting, cache, now):
+    """waiting: сыгранные матчи без итога {id: {league, kickoff, home, away}}. Возвращает (итоги по id, ошибки)."""
+    comps = cache.setdefault("comps", {})
+    if not key or now < cache.get("retry_at", 0):
+        return {}, [cache["error"]] if key and cache.get("error") else []
+    cache.pop("error", None)
+    calls, done = [], {}
+    try:
+        codes = {lg["key"]: lg["fd"] for lg in leagues if lg.get("fd")}
+        wait = {k: v for k, v in waiting.items() if v["league"] in codes}
+        if wait:  # один запрос на все лиги сразу
+            day = lambda ms, plus: (datetime.fromtimestamp(ms / 1000, timezone.utc) + timedelta(days=plus)).strftime("%Y-%m-%d")
+            rows = _get(key, f"/matches?competitions={','.join(sorted(set(codes.values())))}"
+                             f"&dateFrom={day(min(v['kickoff'] for v in wait.values()), 0)}&dateTo={day(now, 1)}", calls)
+            rows = [r for r in rows if r["st"] in ("PST", "CANC", "AWD") or r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None]
+            ours = list(wait.items())
+            for i, j in match_events(ours, rows, lambda x: (x[1]["kickoff"], x[1]["home"], x[1]["away"]), lambda r: (r["k"], r["h"], r["a"])).items():
+                done[ours[i][0]] = {"gh": rows[j]["gh"], "ga": rows[j]["ga"], "status": rows[j]["st"]}
+        playing = {m["league"] for m in matches}
+        old = sorted((k for k in codes if k in playing and now - comps.get(k, {}).get("at", 0) > REFRESH), key=lambda k: comps.get(k, {}).get("at", 0))
+        for k in old[:PER_RUN]:
+            rows = _get(key, f"/competitions/{codes[k]}/matches", calls)
+            comps[k] = {"at": now_ms(), "teams": _table(rows),
+                        "next": [{f: r[f] for f in ("k", "h", "a")} for r in rows if now - 3 * H < r["k"] < now + 9 * 24 * H]}
+            log("football-data", k, len(rows))
+    except HttpError as e:
+        cache["error"] = f"HTTP {e.status}"
+        cache["retry_at"] = now + (6 * H if e.status in (400, 401, 403) else H // 2)  # ключ не принят или сервис занят: не стучимся каждый запуск
+        return done, [cache["error"]]
+    return done, []
+
+
+def attach(matches, cache):
+    """Матчу добавляем stat: форма, голы, место обеих команд."""
+    comps = cache.get("comps", {})
+    home_league = {n: t for k, c in comps.items() if k != "ucl" for n, t in c["teams"].items()}
+    by = {}
+    for m in matches:
+        m["stat"] = None
+        by.setdefault(m["league"], []).append(m)
+    for k, ms in by.items():
+        c = comps.get(k)
+        if not c:
+            continue
+        for i, j in match_events(ms, c["next"], lambda m: (m["kickoff"], m["home"], m["away"]), lambda r: (r["k"], r["h"], r["a"])).items():
+            r = c["next"][j]
+            # в Лиге чемпионов форму берём из домашнего чемпионата
+            t = [(home_league if k == "ucl" else {}).get(n) or c["teams"].get(n) for n in (r["h"], r["a"])]
+            if all(t):
+                ms[i]["stat"] = {"home": t[0], "away": t[1]}

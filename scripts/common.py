@@ -114,6 +114,7 @@ ALIASES = {
     "psj": "Paris Saint Germain", "olimpik lion": "Lyon", "olimpik marsel": "Marseille", "trua": "Troyes",
     "suonsi siti": "Swansea City", "vulverhempton": "Wolverhampton Wanderers", "milluoll": "Millwall",
     "bavariya": "Bayern Munich",
+    "olympique lyonnais": "Lyon", "stade rennais fc 1901": "Rennes", "stade rennais fc": "Rennes", "stade brestois 29": "Brest",
 }
 
 

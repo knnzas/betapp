@@ -67,7 +67,7 @@ if __name__ == "__main__":
             print(json.dumps({"id": m["id"], "league": m["league_name"], "home": m["home"], "away": m["away"],
                               "kickoff_baku": local_dt(m["kickoff"], data["tz"]).strftime("%Y-%m-%d %H:%M"),
                               "pick": p and {k: p[k] for k in ("label", "odds", "p", "ev", "confidence", "reasons")},
-                              "apif": m.get("apif") if p else None}, ensure_ascii=False))
+                              "stat": m.get("stat") if p else None}, ensure_ascii=False))
     elif sys.argv[1] == "save":
         with open(sys.argv[2], encoding="utf-8") as f:
             res = merge(json.load(f), prev, data, now)

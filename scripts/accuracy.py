@@ -20,7 +20,6 @@ def _value(row):
 TACTICS = {
     "fav": ("Всегда фаворит misli", lambda r: min(OUT, key=lambda k: r["odds"][k])),
     "claude": ("Исход от Claude", lambda r: _top(r["p"]["claude"]) if "claude" in r["p"] else None),
-    "apif": ("Исход от API-Football", lambda r: _top(r["p"]["apif"]) if "apif" in r["p"] else None),
     "fair": ("Самая честная цена", _value),
 }
 
@@ -32,7 +31,7 @@ def record(rows, matches, claude, now):
         if m["kickoff"] <= now or not mk or len(mk["outcomes"]) != 3:
             continue
         o = {x["key"]: x for x in mk["outcomes"]}
-        got = {"misli": {k: o[k].get("misli_p") for k in OUT}, "apif": {k: o[k].get("apif_p") for k in OUT}}
+        got = {"misli": {k: o[k].get("misli_p") for k in OUT}}
         if m.get("has_fair") and not m.get("line_old"):
             got["market"] = {k: o[k].get("market_p") for k in OUT}
             if o["1"].get("src") == "Pinnacle":
