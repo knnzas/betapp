@@ -17,7 +17,7 @@ import review  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
 import tips  # noqa: E402
-from onibet_ai import engine, learning  # noqa: E402
+from onibet_ai import arena, decision, engine, learning  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
                     now_ms, save_json)
 from telegram import Bot, esc  # noqa: E402
@@ -46,13 +46,14 @@ def fmt_pick_line(m, tz):
 
 
 def fmt_scan(ai, tz):
-    """Итог поиска выгодных ставок. Нет выгоды: так и пишем, NO BET."""
+    """Итог поиска выгодных ставок. Нет выгоды: так и пишем."""
     s = (ai or {}).get("scan")
     if not s or not s["matches"]:
         return None
     head = f"🧠 <b>ONIBET AI</b>\nПроверено ставок: {s['bets']}, матчей: {s['matches']}."
     if not s["found"]:
-        return head + "\n<b>NO BET</b>: выгодных цен сейчас нет. Пропустить тоже решение."
+        return head + "\nВыгодных цен сейчас нет. Пропустить тоже решение." + (
+            f"\nПод наблюдением: {len(s['watch'])}, подробности в приложении." if s.get("watch") else "")
     risk = {"low": "низкий", "mid": "средний", "high": "высокий"}
     return head + "".join(f"\n\n<b>{esc(b['home'])} — {esc(b['away'])}</b>, {local_dt(b['kickoff'], tz).strftime('%d.%m %H:%M')}\n➜ {esc(b['label'])}, коэф. <b>{b['odds']:.2f}</b>, "
                           f"шанс {b['p'] * 100:.0f}%, выгода {b['ev'] * 100:+.1f}%, риск {risk[b['risk']]}, до {b['share'] * 100:.1f}% банка" for b in s["found"][:5]) + "\n\nЛюбая ставка может проиграть."
@@ -95,6 +96,11 @@ def digest(matches, claude, forecasts, now, tz):
                      f"фаворит с шансом {max(miss['p']['pinnacle'].values()) * 100:.0f}% не выиграл.")
         out.append(text)
     return out
+
+
+def approved(m):
+    """Звать ставить можно, только если ядро согласно. Нет решения ядра (сбой) — молчим."""
+    return ((m.get("pick") or {}).get("ai") or {}).get("status") in (decision.STRONG, decision.VALUE)
 
 
 SECRET_ENVS = ("ODDS_API_KEY", "FOOTBALL_DATA_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
@@ -219,6 +225,16 @@ def run(state):
         for m in matches:
             m["pick"] = None
 
+    # сила команд: какая модель считает, решает проверка на прошлых матчах (раз в неделю); сбой не мешает обычному расчёту
+    models = load_json(STATE_DIR / "models.json", {})
+    try:
+        rows = arena.history(load_json(STATE_DIR / "seasons.json", {}), fd_cache.get("comps", {}))
+        arena.review(rows, models, now, cfg.get("team_model"))
+        arena.attach(matches, rows, models, now)
+        save_json(STATE_DIR / "models.json", models)
+    except Exception as e:
+        errors.append(f"сила команд: {type(e).__name__}: {e}")
+
     # лучшие ставки каждого матча из полного списка misli; расчёт подстроен по прошлым промахам
     reviews = load_json(STATE_DIR / "reviews.json", {"rows": {}})
     learned = learning.validated(reviews)   # поправки включаются, только если помогли на новых матчах
@@ -307,7 +323,7 @@ def run(state):
     ai_store = load_json(STATE_DIR / "ai.json", {})
     ai = load_json(DATA_DIR / "ai.json", {})
     try:
-        ai = engine.update(matches if misli_ok else [], claude, ai_store, results, reviews, learned, today, fd_cache.get("comps", {}), cfg, now)
+        ai = engine.update(matches if misli_ok else [], claude, ai_store, results, reviews, learned, today, fd_cache.get("comps", {}), cfg, now, arena.brief(models))
         save_json(STATE_DIR / "ai.json", ai_store)
     except Exception as e:   # ядро не должно ронять приложение: останутся обычные советы
         errors.append(f"ONIBET AI: {type(e).__name__}: {e}")
@@ -326,7 +342,7 @@ def run(state):
     cmds = bot.process_updates(tg)
     bot.setup_menu(tg)
     notified = tg.setdefault("notified", {})
-    fresh = [m for m in matches if m.get("pick") and misli_ok and m["kickoff"] > now]
+    fresh = [m for m in matches if m.get("pick") and misli_ok and m["kickoff"] > now and approved(m)]
     new_picks = [m for m in fresh if m["pick"]["ev"] >= cfg["notify_min_ev"] and m["kickoff"] - now < 36 * H
                  and not notified.get(f"pick:{m['id']}:{m['pick']['key']}")]
     if new_picks:

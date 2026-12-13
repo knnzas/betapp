@@ -9,6 +9,7 @@ import sys
 from common import DATA_DIR, ROOT, load_json, local_dt, now_ms, save_json
 
 H = 3600 * 1000
+GOOD = ("strong", "value", "watch")   # ставки, где ядро видит выгоду: их надо попытаться опровергнуть
 TOP = ("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "uel", "azerbaijan")
 MAX_MATCHES = 20  # как в validate_claude.py
 
@@ -16,6 +17,18 @@ MAX_MATCHES = 20  # как в validate_claude.py
 def pick_key(m):
     p = m.get("pick")
     return p["key"] if p else None
+
+
+def candidates(m):
+    """Возможные выгодные ставки матча с расчётом ядра: то, что Claude должен попробовать опровергнуть."""
+    rows = [(m["pick"], f"{m['pick']['market']}:{m['pick']['outcome']}:{'' if m['pick'].get('line') is None else format(m['pick']['line'], 'g')}")] if m.get("pick") else []
+    rows += [(t, t["k"]) for t in m.get("tips") or []]
+    out = {}
+    for t, k in rows:
+        a = t.get("ai") or {}
+        if a.get("status") in GOOD and k not in out:
+            out[k] = {"k": k, "label": t["label"], "odds": t["odds"], "p": t["p"], "ev": t["ev"], "status": a["status"], "why": a["why"], "sources": a.get("src"), "against": a.get("against")}
+    return list(out.values())
 
 
 def previous():
@@ -33,12 +46,15 @@ def todo(data, prev, now):
         return []
     done = prev.get("matches") or {}
     soon = [m for m in data["matches"] if 10 * 60000 < m["kickoff"] - now < 36 * H]
-    picks = [m for m in soon if m.get("pick") and (done.get(str(m["id"])) or {}).get("for_pick") != pick_key(m)]
+    old = lambda m: done.get(str(m["id"])) or {}
+    picks = [m for m in soon if m.get("pick") and old(m).get("for_pick") != pick_key(m)
+             or not m.get("pick") and m["kickoff"] - now < 24 * H and candidates(m) and now - (old(m).get("at") or 0) > 12 * H]
     picks.sort(key=lambda m: m["kickoff"])
     loud = []
     if local_dt(now, data["tz"]).hour < 14:
         today = {mid for mid, _ in data.get("daily", [])}
-        loud = [m for m in soon if not m.get("pick") and (m["id"] in today or m["league"] in TOP)]
+        taken = {m["id"] for m in picks}
+        loud = [m for m in soon if not m.get("pick") and m["id"] not in taken and (m["id"] in today or m["league"] in TOP)]
         loud.sort(key=lambda m: m["id"] not in today)
     else:   # ставки дня смотрим ещё раз ближе к игре: к этому времени известны травмы, а иногда и составы
         taken, today = {m["id"] for m in picks}, {mid for mid, _ in data.get("daily", [])}
@@ -88,6 +104,10 @@ if __name__ == "__main__":
                               "kickoff_baku": local_dt(m["kickoff"], data["tz"]).strftime("%Y-%m-%d %H:%M"),
                               "pick": p and {k: p[k] for k in ("label", "odds", "p", "ev", "confidence", "reasons")},
                               "tips": [{f: t[f] for f in ("k", "label", "odds", "p")} for t in m.get("tips") or []],
+                              "candidates": candidates(m),
+                              "quality": {f: ((m.get("ai") or {}).get("quality") or {}).get(f) for f in ("score", "miss", "warn")},
+                              "market": [s["text"] for s in ((m.get("ai") or {}).get("move") or {}).get("sig") or []],
+                              "goals": m.get("goals") and {"market": m["goals"]["mk"][:2], "teams": m["goals"].get("st")},
                               "stat": {s: {f: m["stat"][s][f] for f in ("form", "pos", "gf", "ga")} for s in ("home", "away")} if m.get("stat") else None},
                              ensure_ascii=False))
         for r in bad:

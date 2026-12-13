@@ -14,7 +14,7 @@ N = 10                       # счёт считаем от 0 до 9 голов 
 DETAIL_AHEAD = 36 * H        # полный список ставок берём только по ближайшим матчам
 MAX_FETCH = 40
 ODDS, MIN_P = (1.40, 2.60), 0.42   # главные советы: не копеечные и не лотерея
-FORM_PULL = 0.12             # насколько последние игры команд влияют на выбор между ставками
+FORM_PULL = 0.05             # насколько последние игры влияют на выбор между ставками: по проверке на 6 тысячах матчей польза почти нулевая
 MAX_EV = 0.12                # «слишком хорошая» цена почти всегда ошибка расчёта или старая цена
 FAMS = {"res": "Исход", "tot": "Голы в матче", "team": "Голы команды", "btts": "Обе забьют", "mix": "Комбо"}
 FAM = {"1x2": "res", "dc": "res", "dnb": "res", "hc": "res", "ou": "tot", "rng": "tot", "hou": "team", "aou": "team", "btts": "btts",
@@ -124,6 +124,15 @@ def chance(g, market, outcome, line):
     return w, v
 
 
+def over(tot, line):
+    """Шанс «больше» без возвратов. tot[k]: шанс, что голов ровно k. Линия бывает 2.5, 3 и 2.75 (половина на 2.5, половина на 3)."""
+    w = l = 0.0
+    for ln in ((line,) if line * 2 == int(line * 2) else (line - 0.25, line + 0.25)):
+        w += sum(p for k, p in enumerate(tot) if k > ln)
+        l += sum(p for k, p in enumerate(tot) if k < ln)
+    return w / (w + l) if w + l else 0.5
+
+
 def fit(p3, ou, btts):
     """Сколько голов ждёт рынок: подбираем так, чтобы сошлись шансы на исход, тоталы и «обе забьют»."""
     def err(x):
@@ -138,7 +147,7 @@ def fit(p3, ou, btts):
                 w[0 if i > j else 2 if j > i else 1] += p
         e = 2 * sum((a - b) ** 2 for a, b in zip(w, p3))
         for line, p in ou.items():
-            e += (sum(tot[int(line) + 1:]) - p) ** 2
+            e += (over(tot, line) - p) ** 2
         if btts is not None:
             e += (1 - sum(g[0]) - sum(r[0] for r in g) + g[0][0] - btts) ** 2
         return e
@@ -160,7 +169,7 @@ def fit(p3, ou, btts):
 
 
 def market_goals(m, quotes):
-    """-> [голы хозяев, голы гостей, rho] по ценам или None"""
+    """-> [голы хозяев, голы гостей, rho, тотал от Pinnacle?] по ценам или None"""
     one = next((k for k in m["markets"] if k["key"] == "1x2"), None)
     if not one or len(one["outcomes"]) != 3:
         return None
@@ -173,9 +182,12 @@ def market_goals(m, quotes):
         if min(pair) > 1.05:
             ou[line] = devig(pair)[0][0]
     pair = [q.get(("btts", None, o), 0) for o in "YN"]
+    sharp = {float(ln): devig(v)[0][0] for ln, v in ((m.get("sharp") or {}).get("ou") or {}).items()} if fresh else {}
+    if sharp:
+        return fit(p3, sharp, None) + [True]      # и исход, и тотал от Pinnacle: расчёт не зависит от цен misli
     if not ou:
         return None
-    return fit(p3, ou, devig(pair)[0][0] if min(pair) > 1.05 else None)
+    return fit(p3, ou, devig(pair)[0][0] if min(pair) > 1.05 else None) + [False]
 
 
 def team_goals(stat):
@@ -239,10 +251,10 @@ def choose(m, quotes, learn):
     m["tips"], m["more"], m["goals"] = [], [], None
     if not mk:
         return
-    st = None if m["league"] == "ucl" else team_goals(m.get("stat"))
+    st = None if m["league"] == "ucl" else m.get("st_goals") or team_goals(m.get("stat"))
     goals = blend(mk, st, learn.get("w", 0.2))
     g = grid(goals[0], goals[1], mk[2])
-    m["goals"] = {"mk": [round(x, 3) for x in mk], "st": st and [round(x, 3) for x in st], "p": [round(x, 2) for x in goals]}
+    m["goals"] = {"mk": [round(x, 3) for x in mk[:3]], "sharp": mk[3], "st": st and [round(x, 3) for x in st], "p": [round(x, 2) for x in goals]}
     best = {}
     for k, ln, o, odds, az in quotes:
         pw, pv = chance(g, k, o, ln)
@@ -287,7 +299,10 @@ def update(matches, prev, learn, now, fetch):
     for m in matches:
         o, left = old.get(m["id"]) or {}, m["kickoff"] - now
         m["tips_at"] = o.get("tips_at")
-        if now < m["kickoff"] and left < DETAIL_AHEAD and now - (m["tips_at"] or 0) > (25 * 60000 if left < 3 * H else 3 * H):
+        line_at = now - m["sharp_age_min"] * 60000 if m.get("sharp_age_min") is not None else 0
+        hot = any(t.get("ev", -1) >= 0 for t in (o.get("tips") or []) + (o.get("more") or []))   # похоже на выгоду: цену надо держать свежей
+        wait = 25 * 60000 if left < 3 * H or hot or line_at > (m["tips_at"] or 0) else 3 * H
+        if now < m["kickoff"] and left < DETAIL_AHEAD and now - (m["tips_at"] or 0) > wait:
             due.append(m)
     due.sort(key=lambda m: m["kickoff"])
 

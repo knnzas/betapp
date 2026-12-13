@@ -427,3 +427,4 @@ input { caret-color: var(--val); }
 .card .vd.yes { background: var(--val-dim); }
 .card .vd.yes > i { background: var(--val); }
 .card .fold .vd { margin: 10px 0 0; }
+.vd.watch > i { color: var(--amb); }

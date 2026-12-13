@@ -129,11 +129,13 @@ function stopState() {
   }
   return null;
 }
-function stakeFor(p, odds) {
+/* share: доля банка от ядра. Она уже учитывает неточность шанса и общий лимит, больше неё не советуем */
+function stakeFor(p, odds, share) {
   if (S.loadFailed || S.userLoading || stopState()) return 0;
   const k = (p * odds - 1) / (odds - 1);
   if (k <= 0) return 0;
-  const frac = Math.min(k * S.settings.kellyFrac, S.settings.maxPct / 100);
+  const frac = Math.min(k * S.settings.kellyFrac, S.settings.maxPct / 100, share == null ? 1 : share * S.settings.kellyFrac / 0.25);
+  if (frac <= 0) return 0;
   const bank = bankNow();
   const st = bank * frac;
   return bank >= 100 ? Math.max(1, Math.round(st)) : Math.round(st * 10) / 10;
@@ -231,7 +233,7 @@ function autoSettle() {
 
 /* ---------- общие куски ---------- */
 const ICONS = { star: "M12 4l2.400 5.100 5.600.7-4.100 3.900 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.800l5.600-.7z", won: "M5 12.5l4.5 4.5L19 7.5", lost: "M7 7l10 10M17 7L7 17", void: "M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2", on: "M5 16l5-5 3.500 3.500L19 9M14.500 9H19v4.500", off: "M5 9l5 5 3.500-3.500L19 16M14.500 16H19v-4.500",
-  wait: "M12 7.500V12l3 2M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16", none: "M6 12h12", back: "M14.500 6L8.500 12l6 6" };
+  eye: "M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5", wait: "M12 7.500V12l3 2M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16", none: "M6 12h12", back: "M14.500 6L8.500 12l6 6" };
 const ico = (k) => `<svg class="ico i-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k] || ICONS.none}"/></svg>`;
 /* длинное название ставки: главное отдельно, условие возврата отдельно */
 function splitLabel(t) {
@@ -302,12 +304,16 @@ const betBox = (label, p, odds) => {
       <div class="odd"><b class="num">${odds.toFixed(2)}</b><span>коэф.</span></div></div>`;
 };
 /* ---------- ONIBET AI: вердикт и расчёт по каждой ставке ---------- */
+const ST = { strong: "Выгода подтверждена", value: "Ставка выгодная", watch: "Пока понаблюдать", no: "Лучше пропустить" };
+const CONF = { low: "низкая", mid: "средняя", high: "высокая" }, LIQ = { low: "редкий, цена грубее", mid: "обычный", high: "самый большой" };
+const TIER = { direct: "Pinnacle даёт цену на эту же ставку", market: "по средней цене букмекеров", model: "посчитано по ценам Pinnacle на исход и голы", self: "подтвердить нечем, есть только цены misli" };
 const RISK = { low: "низкий", mid: "средний", high: "высокий" }, QUAL = { low: "мало", mid: "средне", high: "хорошо" };
 const pct1 = (x) => `${x > 0 ? "+" : ""}${(x * 100).toFixed(1)}%`;
 /* BET живёт, пока свежа цена Pinnacle: устарела цена, значит уже не BET */
 const isBet = (m, t) => !!(t && t.ai && t.ai.verdict === "BET" && lineOk(m) && m.kickoff > Date.now());
-const vd = (bet, text, title) => `<div class="vd ${bet ? "yes" : "no"}"><i>${ico(bet ? "won" : "none")}</i><div><b>${esc(title || (bet ? "Ставка выгодная" : "Лучше пропустить"))}</b><span>${esc(text)}</span></div></div>`;
-const vdOf = (m, t) => (t && t.ai ? vd(isBet(m, t), t.ai.verdict === "BET" && !isBet(m, t) ? "Цена Pinnacle устарела, выгоду нужно проверить заново." : t.ai.why) : "");
+const vd = (bet, text, title, watch) => `<div class="vd ${bet ? "yes" : watch ? "watch" : "no"}"><i>${ico(bet ? "won" : watch ? "eye" : "none")}</i><div><b>${esc(title || (bet ? "Ставка выгодная" : "Лучше пропустить"))}</b><span>${esc(text)}</span></div></div>`;
+const vdOf = (m, t) => { const a = t && t.ai, bet = isBet(m, t); if (!a) return "";
+  return a.verdict === "BET" && !bet ? vd(false, "Цена Pinnacle устарела, выгоду нужно проверить заново.", ST.watch, true) : vd(bet, a.why, ST[a.status], a.status === "watch"); };
 const betNow = () => (((S.ai || {}).scan || {}).found || []).map((b) => { const m = matchById(b.mid); if (!m) return null;
   const t = allTips(m).find((x) => x.k === b.k) || null, live = lineOk(m) && m.kickoff > Date.now(); return live && (t || livePick(m)) ? [m, t && { ...t, ai: t.ai || { verdict: "BET" } }] : null; }).filter(Boolean);
 const couponVd = (p, odds) => { const ev = p * odds - 1; return vd(false, ev < 0 ? `Наценки перемножились: в среднем ${pct1(ev)} с купона.` : `По расчёту ${pct1(ev)}, но в купоне ошибки расчёта тоже перемножаются. Больше обычной суммы не ставь.`, "Только для интереса"); };
@@ -315,14 +321,17 @@ function aiCard(m, t) {
   const a = t.ai, q = (m.ai || {}).quality;
   if (!a) return "";
   const row = (n, v, s) => `<div class="rk"><span>${n}${s ? `<small>${s}</small>` : ""}</span><b class="num">${v}</b></div>`;
-  const st = isBet(m, t) ? stakeFor(t.p, t.odds) : 0;
+  const st = isBet(m, t) ? stakeFor(t.p, t.odds, a.share) : 0;
   return `<details class="fold in" data-k="ai-${esc(t.k)}"><summary>Расчёт ONIBET AI</summary>
     ${row("Шанс", pc(t.p), a.hi - a.lo >= 0.02 ? `по разным источникам от ${pc(a.lo)} до ${pc(a.hi)}` : "источники согласны")}
     ${row("Шанс в цене misli", pc(a.implied), "нужен больший, чтобы была выгода")}
     ${row("Выгода (EV)", `<span class="${a.ev >= 0 ? "pos" : "negc"}">${pct1(a.ev)}</span>`, "в среднем с каждой ставки")}
-    ${row("Риск", RISK[a.risk])}
-    ${q ? row("Данные о матче", `${QUAL[q.level]}, ${q.n} из ${q.of}`, q.miss.length ? "не хватает: " + esc(q.miss.join(", ")) : "") : ""}
-    ${row("Сколько ставить", st ? `до ${money(st)}` : "0", st ? "четверть от формулы Келли, не больше 3% банка" : isBet(m, t) ? "" : "выгоды нет, лучше пропустить")}
+    ${a.low != null && a.tier !== "self" ? row("Выгода только по рынку", `<span class="${a.low >= 0 ? "pos" : "negc"}">${pct1(a.low)}</span>`, TIER[a.tier] + ", самый осторожный расчёт") : a.tier === "self" ? row("Проверка рынком", "нет", TIER.self) : ""}
+    ${a.conf ? row("Точность шанса", CONF[a.conf], `может ошибаться примерно на ${Math.max(1, Math.round(a.sd * 100))} ${plural(Math.max(1, Math.round(a.sd * 100)), "пункт", "пункта", "пунктов")}`) : ""}
+    ${q ? row("Данные о матче", q.score != null ? `${q.score}&nbsp;из&nbsp;100` : QUAL[q.level], [q.miss.length ? "не хватает: " + esc(q.miss.join(", ")) : "", ...(q.warn || []).map(esc)].filter(Boolean).join(". ")) : ""}
+    ${a.liq ? row("Рынок ставки", LIQ[a.liq]) : ""}
+    ${row("Риск", RISK[a.risk], a.ruin ? `шанс потерять половину банка за 300 таких ставок: ${pc(a.ruin)}` : "")}
+    ${row("Сколько ставить", st ? `до ${money(st)}` : "0", a.cut ? esc(a.cut) : st ? "чем менее точен шанс, тем меньше сумма. Не больше 3% банка" : isBet(m, t) ? "" : "оснований ставить нет")}
     <div class="alt-h">Против этой ставки</div><ul class="reasons" style="margin:0">${(a.against || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     ${Object.keys(a.src || {}).length > 1 ? `<div class="alt-h">Шанс по источникам</div>${Object.entries(a.src).map(([n, v]) => row(esc(n), pc(v))).join("")}` : ""}</details>`;
 }
@@ -331,11 +340,12 @@ function moveCard(m) {
   const v = (m.ai || {}).move;
   if (!v) return "";
   const ch = OUTS.filter((k) => v.o[k] && Math.abs(v.o[k][1] / v.o[k][0] - 1) >= 0.01);
-  if (!ch.length) return "";
-  return `<details class="card fold" data-k="move"><summary><h3>Как менялась цена</h3></summary><table class="src"><tr><th>misli</th><th>Было</th><th>Стало</th></tr>
+  const sig = v.sig || [];
+  if (!ch.length && !sig.length) return "";
+  return `<details class="card fold" data-k="move"><summary><h3>Как менялась цена</h3></summary>${sig.length ? `<ul class="reasons" style="margin:0 0 12px">${sig.map((s) => `<li>${esc(s.text)}</li>`).join("")}</ul>` : ""}<table class="src"><tr><th>misli</th><th>Было</th><th>Стало</th></tr>
     ${OUTS.filter((k) => v.o[k]).map((k) => `<tr><td>${outName(k)}</td><td>${v.o[k][0].toFixed(2)}</td><td>${v.o[k][1].toFixed(2)}</td></tr>`).join("")}</table>
     ${OUTS.every((k) => v.p[k]) ? `<p class="muted" style="margin:10px 0 0">Шанс по Pinnacle: ${OUTS.map((k) => `${outName(k)} ${pc(v.p[k][0])} → ${pc(v.p[k][1])}`).join(", ")}.</p>` : ""}
-    <p class="muted" style="margin:10px 0 0">Слежу с ${dmy(v.at)}, ${hm(v.at)}. Упала цена: на этот исход стали ставить больше.</p></details>`;
+    <p class="muted" style="margin:10px 0 0">Слежу с ${dmy(v.at)}, ${hm(v.at)}. Почему цена изменилась, по самой цене не узнать: бывает травма, состав, крупная ставка или просто округление.</p></details>`;
 }
 function tipCard([m, t], best) {
   const a = t.ai || {}, chips = (isBet(m, t) ? `<span class="chip v">выгодно ${a.ev != null ? pct1(a.ev) : ""}</span>` : "") + ((a.against || []).some((x) => x.startsWith("Сайты")) ? `<span class="chip a">сайты против</span>` : "") + (isGood(m, t) ? `<span class="chip v">цена выше обычной</span>` : "") + tipChip(m, t), note = againstNote(m, t);
@@ -380,6 +390,8 @@ function answer() {
   let h = "";
   if (scan && scan.matches) h += bets.length ? `<div class="h"><b>Выгодные сейчас</b><span>проверено ставок: ${scan.bets}</span></div>` + bets.map(([m, t]) => (t ? tipCard([m, t]) : pickCard(m))).join("")
     : vd(false, `Проверил ${scan.bets} ${plural(scan.bets, "ставку", "ставки", "ставок")} в ${scan.matches} ${plural(scan.matches, "матче", "матчах", "матчах")}. Ниже самые подходящие, но по цене они в минусе.`, "Выгодных ставок сейчас нет");
+  const watch = ((scan || {}).watch || []).filter((b) => { const m = matchById(b.mid); return m && m.kickoff > Date.now(); }).slice(0, 5);
+  if (watch.length) h += `<details class="card fold" data-k="watch"><summary><h3>Под наблюдением: ${watch.length}</h3></summary><p class="muted" style="margin:0 0 6px">Похоже на выгоду, но чего-то не хватает. Ставить пока рано.</p>${watch.map((b) => `<button class="alt" data-open="${esc(b.mid)}" type="button"><span>${esc(b.label)}<small>${esc(b.home)} — ${esc(b.away)}, ${dmy(b.kickoff)} ${hm(b.kickoff)}. ${esc(b.why)}</small></span><b class="num">${b.odds.toFixed(2)}</b></button>`).join("")}</details>`;
   h += `<div class="h"><b>Ставки на сегодня</b><span>${day.length ? "лучшее из всех матчей" : ""}</span></div>`;
   if (!day.length && !good.length) return h + `<div class="ans"><span>На ближайшие часы подходящих матчей нет. Открой любой матч в списке: внутри есть советы по нему.</span></div>${allBtn}`;
   h += good.filter((m) => !ids.has(m.id)).map(pickCard).join("") + (best && !bets.some(([m, t]) => m === best[0] && t && t.k === best[1].k) ? tipCard(best, true) : "") + day.filter((x) => x !== best && !bets.some(([m, t]) => m === x[0] && t && t.k === x[1].k)).map((x) => tipCard(x)).join("");
@@ -554,7 +566,7 @@ const FEW = 20;                      // меньше стольких матче
 function aiStats() {
   const a = S.ai || {}, p = a.perf;
   if (!p) return "";
-  const names = { bet: "Выгодные ставки", daily: "Ставки на сегодня", main: "Главный совет матча" }, cell = (x) => (x == null ? "—" : `<span class="${x >= 0 ? "pos" : "negc"}">${pct1(x)}</span>`);
+  const names = { bet: "Выгодные ставки", ...(p.watch ? { watch: "Под наблюдением" } : {}), daily: "Ставки на сегодня", main: "Главный совет матча" }, cell = (x) => (x == null ? "—" : `<span class="${x >= 0 ? "pos" : "negc"}">${pct1(x)}</span>`);
   const total = p.main.n, wait = p.main.wait, cb = (a.calib || {}).bins || [];
   let h = `<div class="h"><b>ONIBET AI</b><span>проверка прогнозов</span></div><div class="card"><table class="src"><tr><th>Ставки</th><th>Зашло</th><th>Итог</th><th>CLV</th></tr>
     ${Object.entries(names).map(([k, n]) => `<tr><td>${n}</td><td>${p[k].n ? `${p[k].won} из ${p[k].n}` : "—"}</td><td>${cell(p[k].yield)}</td><td>${cell(p[k].clv)}</td></tr>`).join("")}</table>
@@ -563,8 +575,25 @@ function aiStats() {
   if (cb.length) h += `<details class="card fold" data-k="calib"><summary><h3>Сбываются ли шансы</h3></summary><table class="src"><tr><th>Обещали</th><th>Зашло</th><th>Это</th></tr>
     ${cb.map((b) => `<tr><td>${pc(b.said)}</td><td>${b.won} из ${b.n}</td><td>${b.n < 30 ? "мало" : pc(b.real)}</td></tr>`).join("")}</table>
     <p class="muted">${cb.some((b) => b.ok === false) ? "В одной из групп шансы пока не сбываются, расчёт там неточный." : cb.some((b) => b.ok) ? "Где матчей хватает, шансы сбываются как обещано." : "В каждой группе нужно хотя бы 30 матчей, пока выводы делать рано."}</p></details>`;
-  if (a.learn) h += `<div class="card"><h3>Обучение</h3><p class="prose" style="margin:0">${esc(a.learn.why)}</p></div>`;
+  h += deepStats(a);
+  if (a.learn) h += `<div class="card"><h3>Обучение</h3><p class="prose" style="margin:0">${esc(a.learn.why)}</p>${a.model && a.model.why ? `<p class="prose" style="margin:10px 0 0">${esc(a.model.why)}</p>` : ""}</div>`;
   return h;
+}
+/* точность и разрезы: лиги, виды ставок, коэффициенты, версии модели */
+function deepStats(a) {
+  const g = a.perf.main, d = a.stats || {}, keys = Object.keys(d);
+  if (!g.n) return "";
+  const lgName = (k) => ((S.data.leagues || []).find((l) => l.key === k) || {}).name || k, band = ["до 1.50", "1.50–1.79", "1.80–2.19", "от 2.20"];
+  const parts = [["lg", "По лигам", lgName], ["fam", "По видам ставок", (k) => FAMS[k] || k], ["odds", "По коэффициентам", (k) => band[k]], ["ver", "По версиям расчёта", (k) => k]];
+  const row = (n, v, s) => `<div class="rk"><span>${n}<small>${s}</small></span><b class="num">${v}</b></div>`;
+  return `<details class="card fold" data-k="deep"><summary><h3>Точность и разрезы</h3></summary>
+    ${row("Угадано", pc(g.hit), `средний коэффициент ${g.odds.toFixed(2)}. Само по себе это ни о чём: важно, сколько обещали`)}
+    ${row("Ошибка шанса (Брайер)", g.brier == null ? "—" : g.brier.toFixed(3), g.brier_market == null ? "чем меньше, тем лучше" : `у цен букмекеров ${g.brier_market.toFixed(3)}, чем меньше, тем лучше`)}
+    ${row("Log loss", g.ll.toFixed(3), "сильнее наказывает за уверенные промахи, 0.693 это монетка")}
+    ${row("Ошибка калибровки (ECE)", g.ece == null ? "—" : pc(g.ece, 1), g.ece == null ? "появится после 50 ставок" : "средняя разница между обещанным и вышедшим")}
+    ${row("Худшая просадка", `${g.dd.toFixed(1)}`, "в ставках, от лучшего момента")}
+    ${parts.map(([p, name, f]) => { const x = keys.filter((k) => k.startsWith(p + ":")).sort((m, n) => d[n].n - d[m].n); return x.length ? `<div class="alt-h">${name}</div>` + x.map((k) => row(esc(f(k.slice(p.length + 1))), `<span class="${d[k].profit >= 0 ? "pos" : "negc"}">${d[k].profit > 0 ? "+" : ""}${d[k].profit.toFixed(1)}</span>`, `зашло ${d[k].won} из ${d[k].n}, обещали ${d[k].exp.toFixed(1)}${d[k].n < 30 ? ", мало ставок" : Math.abs(d[k].z) >= 2.5 ? (d[k].z < 0 ? ", шанс завышаем" : ", шанс занижаем") : ""}`)).join("") : ""; }).join("")}
+    <p class="muted">Главный совет каждого матча, по 1 ${CUR} на каждый. До 30 ставок в строке это случайность.</p></details>`;
 }
 function viewRating() {
   const a = S.accuracy || {}, src = Object.entries(a.sources || {}).filter(([k, s]) => !OLD_SRC.has(k) && s.n), mine = [], later = [];
@@ -750,6 +779,7 @@ function marketsCard(m) {
     return x.length ? `<div class="alt-h">${name}</div>` + x.map((t) => `<button class="alt" data-tip="${esc(t.k)}" type="button"><span>${esc(t.label)}<small>шанс ${pc(t.p)}</small></span><b class="num">${t.odds.toFixed(2)}</b></button>`).join("") : "";
   }).join("")}<p class="muted">Угловые, карточки и ставки на игроков не разбираю: для них нет бесплатной статистики.</p></details>`;
 }
+const FACT = { injuries: "Травмы", lineups: "Составы", motivation: "Мотивация", fatigue: "Усталость и календарь", tactics: "Тактика", coach: "Тренер", home_away: "Дома и в гостях" };
 function claudeCard(m) {
   const c = claudeOf(m);
   if (!c) return "";
@@ -758,6 +788,8 @@ function claudeCard(m) {
   const pts = c.points || [], src = (c.sources || []).filter((s) => safeUrl(s.url));
   return `<div class="card claude"><h3>Разбор Claude</h3>${head ? `<div class="big2">${head}</div>` : ""}
     ${c.summary ? `<p class="prose" style="margin:0">${esc(c.summary)}</p>` : ""}
+    ${Object.keys(c.reject || {}).length ? `<div class="alt-h">Отклонил</div><ul class="reasons" style="margin:0">${Object.entries(c.reject).map(([k, why]) => { const t = allTips(m).find((x) => x.k === k); return `<li>${t ? `<b>${esc(t.label)}.</b> ` : ""}${esc(why)}</li>`; }).join("")}</ul>` : ""}
+    ${Object.keys(c.factors || {}).length ? `<details class="fold in" data-k="clf"><summary>Что проверил</summary>${Object.entries(c.factors).map(([k, x]) => `<div class="rk"><span>${FACT[k] || esc(k)}<small>${esc(x)}</small></span></div>`).join("")}${(c.missing || []).length ? `<p class="muted" style="margin:10px 0 0">Не удалось узнать: ${esc(c.missing.join(", "))}.</p>` : ""}</details>` : ""}
     ${pts.length || src.length ? `<details class="fold in" data-k="cl"><summary>Факты и ссылки</summary>
       <ul class="reasons">${pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <ul class="src-links">${src.map((s) => `<li>↗ <a href="${esc(safeUrl(s.url))}" data-link="${esc(safeUrl(s.url))}" rel="noopener noreferrer">${esc(s.title || s.url)}</a></li>`).join("")}</ul></details>` : ""}
@@ -778,7 +810,7 @@ function detail(m) {
       ${open || g ? `<div class="guess"><span>Твой прогноз</span>${OUTS.map((k) => `<button class="${g === k ? "on" : ""}" data-guess="${k}" ${open ? "" : "disabled"} type="button">${outName(k)}</button>`).join("")}</div>` : ""}</div>`;
   }
   if (livePick(m) && !(m.tips || []).some((t) => isGood(m, t))) {
-    const st = p.ai && p.ai.verdict !== "BET" ? 0 : stakeFor(p.p, p.odds), row = { ...p, k: "pick" };
+    const st = p.ai && p.ai.verdict !== "BET" ? 0 : stakeFor(p.p, p.odds, (p.ai || {}).share), row = { ...p, k: "pick" };
     h += `<div class="card win"><h3>Цена выше обычной</h3>${vdOf(m, row)}${betBox(p.label, p.p, p.odds)}
       <p class="prose" style="margin:10px 0 0">Шанс примерно ${Math.round(p.p * 100)} из 100, а misli платит так, будто он ${Math.round(100 / p.odds)}. Такое бывает редко. Ставка всё равно может проиграть.${st ? ` По твоим настройкам это ${money(st)}.` : ""}</p>${aiCard(m, row)}
       <div class="btns"><button class="btn pri" data-place type="button">Записать ставку</button><button class="btn" data-misli="${esc(m.id)}" type="button">Открыть на misli.az</button></div></div>`;
@@ -1013,7 +1045,7 @@ document.addEventListener("click", async (e) => {
     const m = matchById(S.openId);
     if (!m || !livePick(m)) { toast("Цена уже изменилась"); render(); return; }
     const p = m.pick;
-    placeModal(m, { market: p.market, line: p.line ?? null, outcome: p.outcome, label: p.label, odds: p.odds, fairP: p.p, stake: p.ai && p.ai.verdict !== "BET" ? 0 : stakeFor(p.p, p.odds) });
+    placeModal(m, { market: p.market, line: p.line ?? null, outcome: p.outcome, label: p.label, odds: p.odds, fairP: p.p, stake: p.ai && p.ai.verdict !== "BET" ? 0 : stakeFor(p.p, p.odds, (p.ai || {}).share) });
     placeForm();
     return;
   }

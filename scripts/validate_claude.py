@@ -4,10 +4,13 @@ Claude-аналитик пушит только в ветку claude-analysis; �
 Запуск: python scripts/validate_claude.py <вход.json> <выход.json>"""
 import json
 import math
+import re
 import sys
 from urllib.parse import urlparse
 
 MAX_MATCHES = 20
+FACTORS = ("injuries", "lineups", "motivation", "fatigue", "tactics", "coach", "home_away")
+BET = re.compile(r"[a-z0-9]{2,4}:[0-9A-Z-]{1,4}:-?[0-9.]{0,5}")   # ключ совета, например ou:O:2.5
 
 
 def text(v, limit):
@@ -62,6 +65,12 @@ def clean(raw):
             if 0.9 <= s <= 1.1:
                 item["p"] = {k: round(p[k] / s, 3) for k in ("1", "X", "2")}
         item["against"] = [text(x, 200) for x in items(m.get("against"))[:4] if text(x, 200)]
+        # отклонённые советы: только известный вид ключа и только вместе с причиной
+        bad = m.get("reject") if isinstance(m.get("reject"), dict) else {}
+        item["reject"] = {k: text(v, 200) for k, v in list(bad.items())[:6] if isinstance(k, str) and BET.fullmatch(k) and len(text(v, 200)) >= 15}
+        fac = m.get("factors") if isinstance(m.get("factors"), dict) else {}
+        item["factors"] = {k: text(fac[k], 220) for k in FACTORS if isinstance(fac.get(k), str) and fac[k].strip()}
+        item["missing"] = [text(x, 120) for x in items(m.get("missing"))[:4] if text(x, 120)]
         seen = m.get("checked") if isinstance(m.get("checked"), dict) else {}
         item["checked"] = {k: seen.get(k) is True for k in ("injuries", "lineups", "news")}
         experts = {}

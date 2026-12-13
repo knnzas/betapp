@@ -1,18 +1,22 @@
 """Футбол для ядра. Новый вид спорта = такой же модуль с теми же функциями плюс строка в engine.SPORTS.
-Сама модель голов живёт в tips.py (Пуассон с поправкой Диксона и Коулза), здесь только доступ к ней."""
+Сама модель голов живёт в tips.py (Пуассон с поправкой Диксона и Коулза), сила команд в strength.py, здесь только доступ к ним."""
 import tips
 
+from . import value
+
 check = tips.check
+FAM = tips.FAM
+OUT = ("1", "X", "2")
 
 
 def _three(p, market, outcome):
-    """Шанс ставки на исход из трёх вероятностей П1, X, П2."""
+    """Ставка на исход из вероятностей П1, X, П2 -> (шанс выиграть, шанс возврата) или None."""
     if market == "1x2":
-        return p[outcome]
+        return p[outcome], 0.0
     if market == "dc":
-        return sum(p[x] for x in outcome)
+        return sum(p[x] for x in outcome), 0.0
     if market == "dnb":
-        return p[outcome] / (p["1"] + p["2"])
+        return p[outcome], p["X"]
     return None
 
 
@@ -21,15 +25,35 @@ def _grid(goals, rho, market, outcome, line):
     return (win, push) if push < 0.99 else None
 
 
-def market_view(m, market, outcome, line):
-    """Только цены букмекеров, без нашей статистики -> (шанс выиграть, шанс возврата) или None."""
-    g = (m.get("goals") or {}).get("mk")
-    got = _grid(g[:2], g[2], market, outcome, line) if g else None
+def _fair(m):
+    """Исход по свежей линии Pinnacle (или медиане букмекеров). Старую линию не берём."""
     one = next((k for k in m["markets"] if k["key"] == "1x2"), None)
-    fair = {o["key"]: o.get("fair_p") for o in one["outcomes"]} if one else {}
-    if len(fair) == 3 and all(fair.values()) and market in ("1x2", "dc"):   # тут есть прямая цена, модель не нужна
-        return _three(fair, market, outcome), 0.0
-    return got
+    p = {o["key"]: o.get("fair_p") for o in one["outcomes"]} if one and not m.get("line_old") else {}
+    return p if len(p) == 3 and all(p.values()) else None
+
+
+def market_range(m, market, outcome, line):
+    """Что говорит рынок без нашей статистики -> (уровень, [(шанс, возврат) по разным методам]). Первый метод основной. Уровни:
+    direct: цена Pinnacle именно на эту ставку; market: медиана букмекеров; model: посчитано по исходу и тоталу Pinnacle; self: в расчёте участвуют цены самой misli."""
+    fair, s = _fair(m), m.get("sharp") if not m.get("line_old") else None
+    g = m.get("goals") or {}
+    if fair and market in ("1x2", "dc", "dnb"):
+        if s:
+            return "direct", [_three(dict(zip(OUT, p)), market, outcome) for p in value.fair_range(s["q"])]
+        return "market", [_three(fair, market, outcome)]
+    base = _grid(g["mk"][:2], g["mk"][2], market, outcome, line) if g.get("mk") else None
+    pair = next((v for ln, v in ((s or {}).get("ou") or {}).items() if market == "ou" and float(ln) == line), None)
+    if pair and base and fair:
+        return "direct", [((1 - base[1]) * p["OU".index(outcome)], base[1]) for p in value.fair_range(pair)]
+    if not base:
+        return "self", []
+    return "model" if fair and s and g.get("sharp") else "self", [base]
+
+
+def market_view(m, market, outcome, line):
+    """Только цены букмекеров, основной метод -> (шанс выиграть, шанс возврата) или None."""
+    got = market_range(m, market, outcome, line)[1]
+    return got[0] if got else None
 
 
 def views(m, market, outcome, line):
@@ -42,11 +66,11 @@ def views(m, market, outcome, line):
     if g.get("st"):
         s = _grid(g["st"], g["mk"][2], market, outcome, line)
         if s:
-            out["Голы команд в сезоне"] = s[0] / (1 - s[1])
+            out["Сила команд"] = s[0] / (1 - s[1])
     for name, p in (m.get("src_p") or {}).items():
         x = _three(p, market, outcome)
         if x is not None:
-            out["ClubElo" if name == "clubelo" else name] = x
+            out["ClubElo" if name == "clubelo" else name] = x[0] / (1 - x[1])
     return {k: round(v, 4) for k, v in out.items()}
 
 

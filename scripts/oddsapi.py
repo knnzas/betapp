@@ -108,7 +108,9 @@ def update(api_key, leagues, misli_matches, state, cache, regions="eu", markets=
             break
         if rank and allowance - cost * sum(needed(k) for k in active) < cost:
             continue
-        qs = urlencode({"apiKey": api_key, "regions": regions, "markets": markets,
+        # тоталы стоят ещё один кредит: берём их перед матчем, если после этого хватает на все обязательные обновления
+        both = rank < 2 and "totals" not in markets and allowance >= cost * (sum(needed(k) for k in active) + 2)
+        qs = urlencode({"apiKey": api_key, "regions": regions, "markets": markets + (",totals" if both else ""),
                         "oddsFormat": "decimal", "dateFormat": "iso"})
         try:
             data, headers = http_json(f"{BASE}/{lg['odds_api']}/odds?{qs}")

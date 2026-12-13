@@ -86,6 +86,12 @@ def analyze(match, sharp_ev, sharp_age_ms, cfg):
     """Добавляет в match: fair-вероятности по исходам, pick, причины."""
     fair = fair_probs(sharp_ev)
     f1x2, src1x2, q1x2 = _best_fair(fair.get("1x2"))
+    books = (sharp_ev or {}).get("books", {})
+    rows = [devig([b["h2h"][k] for k in ("1", "X", "2")])[0] for b in books.values() if len(b.get("h2h") or {}) == 3 and min(b["h2h"].values()) > 1]
+    match["books"] = {"n": len(rows), "sd": round(max(statistics.pstdev(r[i] for r in rows) for i in range(3)), 4)} if len(rows) >= 4 else None
+    match["sharp"] = next(({"src": name, "q": [books[b]["h2h"][k] for k in ("1", "X", "2")],
+                            "ou": {ln: [v["O"], v["U"]] for ln, v in (books[b].get("totals") or {}).items()}}
+                           for b, name in SHARP_BOOKS if len((books.get(b) or {}).get("h2h") or {}) == 3), None)
     # по старой линии «перевес» часто ложный (рынок уже сдвинулся) — ставок по ней не даём
     too_old = sharp_age_ms is not None and sharp_age_ms > cfg["max_line_age_hours"] * H
     best = None

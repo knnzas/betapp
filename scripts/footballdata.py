@@ -145,6 +145,7 @@ def attach(matches, cache):
             if h2h and h2h.get("rows"):
                 ms[i]["h2h"] = h2h["rows"]
             ms[i]["fd_id"] = r.get("id")
+            ms[i]["fd_names"] = [r["h"], r["a"]]
 
 
 def head2head(key, matches, cache, now, per_run=2):
