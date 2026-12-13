@@ -16,7 +16,7 @@ def record(store, matches, now):
     for m in matches:
         if m.get("tips") and now < m["kickoff"] < now + 36 * H:
             rows[str(m["id"])] = {"league": m["league_name"], "home": m["home"], "away": m["away"], "kickoff": m["kickoff"], "goals": m["goals"],
-                                  "tips": [{f: t[f] for f in ("k", "m", "l", "o", "label", "odds", "p", "fam")} for t in m["tips"]]}
+                                  "tips": [{f: t[f] for f in ("k", "m", "l", "o", "label", "odds", "p", "pr", "fam") if f in t} for t in m["tips"]]}
 
 
 def _near(t, gh, ga):
@@ -83,7 +83,8 @@ def learn(store):
     done = [r for r in store.get("rows", {}).values() if "gh" in r]
     k = {}
     for fam in FAMS:
-        s = _tally([t for r in done for t in r["tips"] if t["fam"] == fam])
+        # ждали считаем по шансу до поправок (pr), иначе поправка со временем гасила бы сама себя
+        s = _tally([{**t, "p": t.get("pr", t["p"])} for r in done for t in r["tips"] if t["fam"] == fam])
         k[fam] = round(max(0.85, min(1.1, (s["won"] + 60) / (s["exp"] + 60))), 3)   # 60 «ничейных» ставок гасят случайность
     both = [r for r in done if r["goals"].get("st")]
     w = W0

@@ -282,6 +282,65 @@ if __name__ == "__main__":
     stat = {"home": {"last": [[2, 1], [0, 0]], "form": "WD", "pos": 1}, "away": {"last": [[3, 0], [1, 1], [0, 2]], "form": "WDL", "pos": 2}}
     assert tips.past("1x2", "2", None, stat) == [(0, 2, 0), (1, 3, 0)] and tips.past("ou", "O", 2.0, stat) == [(1, 2, 0), (1, 3, 2)] and tips.support(None) == 0.5
     assert "в 0 из 2 последних игр H и в 1 из 3 игр A. Это немного" in tips.why("1x2", "2", None, {"home": "H", "away": "A", "stat": stat}, [1, 1])
+    # ONIBET AI: формулы, вердикты, история, калибровка, обучение
+    from onibet_ai import engine, football, learning, performance, risk, value
+    assert value.implied(2.0) == 0.5 and abs(value.expected(0.55, 0, 2.0) - 0.1) < 1e-9 and abs(value.expected(0.4, 0.25, 2.0) - 0.05) < 1e-9
+    V = lambda ev=0.05, mev=0.04, fresh=True, q="mid", **kw: value.verdict(ev, mev, 0.02, fresh, q, **kw)[0]
+    assert V() == "BET"
+    assert {V(ev=-0.05), V(ev=0.01), V(ev=0.2), V(mev=-0.01), V(mev=None), V(fresh=False), V(q="low"), V(mbs=2), V(claude_against=True)} == {"NO BET"}
+    assert risk.share(0.5, 1.9) == 0 and risk.share(0.55, 2.0) == 0.025 and risk.share(0.9, 2.0) == risk.MAX_SHARE
+    assert [risk.level(p, p, p, "mid") for p in (0.7, 0.55, 0.4)] == ["low", "mid", "high"] and risk.level(0.7, 0.5, 0.7, "mid") == "mid"
+    gm = {"markets": [{"key": "1x2", "outcomes": [{"key": k, "odds": o, "fair_p": p} for k, o, p in (("1", 2.1, 0.5), ("X", 3.5, 0.28), ("2", 4.5, 0.22))]}],
+          "goals": {"mk": [1.7, 1.1, 0.0], "st": [1.2, 1.4], "p": [1.6, 1.15]}, "src_p": {"clubelo": {"1": 0.46, "X": 0.27, "2": 0.27}}}
+    vv = football.views(gm, "1x2", "1", None)
+    assert vv["Цены букмекеров"] == 0.5 and vv["ClubElo"] == 0.46 and vv["Голы команд в сезоне"] < 0.4
+    assert football.views(gm, "dnb", "1", None)["ClubElo"] == round(0.46 / 0.73, 4) and "ClubElo" not in football.views(gm, "ou", "O", 2.5)
+    assert [football.side(*x) for x in (("dc", "X2"), ("ou", "O"), ("1x2", "X"), ("rb", "1Y"), ("awn", "Y"))] == ["2", None, None, "1", "2"]
+    gm.update(id=7, league="epl", league_name="L", home="H", away="A", kickoff=100 * 3600 * 1000, has_fair=True, line_old=False, sharp_age_min=10, tips_at=1, stat=None,
+              exp={"a": "2", "b": "2", "c": "1"}, more=[], pick=None,
+              tips=[{"k": "1x2:1:", "m": "1x2", "l": None, "o": "1", "label": "Победа H", "odds": 2.1, "p": 0.5, "ev": 0.05, "fam": "res"}])
+    st_ai, t1 = {}, 80 * 3600 * 1000
+    args = lambda res, ms, t: engine.update(ms, {}, st_ai, res, {}, {"on": False, "n": 0, "why": ""}, [(m, m["tips"][0]) for m in ms], {}, {"min_ev": 0.02}, t)
+    rep = args({}, [gm], t1)
+    card = gm["tips"][0]["ai"]
+    assert card["verdict"] == "BET" and card["implied"] == 0.4762 and card["hi"] == 0.5 and rep["scan"]["found"][0]["k"] == "1x2:1:" and card["share"] > 0
+    assert any("2 из 3 ждут победу соперника" in x for x in card["against"]) and gm["ai"]["quality"]["n"] == 4
+    later = json.loads(json.dumps(gm))
+    for o, p in zip(later["markets"][0]["outcomes"], (0.55, 0.26, 0.19)):
+        o.update(fair_p=p, src="Pinnacle")
+    later["tips"][0]["odds"] = 1.95
+    args({}, [later], t1 + 19 * 3600 * 1000)   # цена сдвинулась в нашу сторону: запись не меняется, растёт CLV
+    led = st_ai["ledger"]["7:daily"]
+    assert led["odds"] == 2.1 and abs(performance.clv(led) - (0.55 * 2.1 - 1)) < 1e-9 and st_ai["odds"]["7"]["o"]["1"] == 2.1
+    assert performance.clv({**led, "close": [0.55, 0, led["kickoff"] - 4 * 3600 * 1000]}) is None   # старая цена для CLV не годится
+    perf = args({"7": {"status": "FT", "gh": 2, "ga": 0}}, [], gm["kickoff"] + 3 * 3600 * 1000)["perf"]
+    assert perf["daily"]["yield"] == 1.1 and perf["daily"]["roi"] == 0.011 and perf["daily"]["clv"] == 0.155 and perf["bet"]["won"] == 1
+    neg = dict(gm, id=8, kickoff=200 * 3600 * 1000, tips=[{**gm["tips"][0], "odds": 1.8, "ev": -0.1}])
+    assert args({}, [neg], 190 * 3600 * 1000)["scan"]["found"] == [] and neg["tips"][0]["ai"]["verdict"] == "NO BET" and neg["tips"][0]["ai"]["share"] == 0
+    assert args({}, [dict(neg, sport="chess")], 190 * 3600 * 1000)["scan"]["matches"] == 0   # незнакомый спорт не считаем
+    a95, b95 = performance.wilson(5, 10)
+    assert 0.23 < a95 < 0.24 and 0.76 < b95 < 0.77
+    def played(n, hit, p=0.5, pr=None):   # n матчей, из каждых десяти зашло hit
+        t = lambda i: {"m": "ou", "o": "O", "l": 2.5, "fam": "tot", "p": p, "odds": 1.9, "res": "won" if i % 10 < hit else "lost", **({"pr": pr} if pr else {})}
+        return {"rows": {str(i): {"kickoff": i, "gh": 1, "ga": 1, "goals": {"mk": [1, 1, 0], "st": None, "p": [1, 1]}, "tips": [t(i)]} for i in range(n)}}
+    cb = performance.calibration(played(40, 8))
+    assert cb["bins"][0]["real"] == 0.8 and cb["bins"][0]["ok"] is False and performance.calibration(played(40, 5))["bins"][0]["ok"] is True and performance.calibration(played(20, 8))["bins"][0]["ok"] is None
+    assert not learning.validated(played(50, 8))["on"]                     # мало матчей
+    good = learning.validated(played(200, 8))
+    assert good["on"] and good["k"]["tot"] == 1.1                          # ошибка устойчивая: поправка помогла на новых матчах
+    noise = played(200, 5)
+    for i in range(140):
+        noise["rows"][str(i)]["tips"][0]["res"] = "won" if i % 10 < 8 else "lost"   # удача в первой части, во второй её нет
+    assert not learning.validated(noise)["on"] and learning.validated(noise)["k"]["tot"] == 1.0
+    import review as rv0
+    assert rv0.learn(played(60, 5, p=0.55, pr=0.5))["k"]["tot"] == 1.0      # учимся от шанса до поправки
+    ai = json.loads((common.DATA_DIR / "ai.json").read_text(encoding="utf-8"))
+    assert ai["scan"]["matches"] > 30 and ai["scan"]["bets"] > ai["scan"]["matches"] and ai["perf"]["main"]["wait"] > 0, ai["scan"]
+    assert not [e for e in data["errors"] if "ONIBET" in e], data["errors"]
+    tt = [t for m in data["matches"] for t in m.get("tips") or []]
+    assert tt and all(t["ai"]["verdict"] in ("BET", "NO BET") and t["ai"]["lo"] <= t["p"] <= t["ai"]["hi"] and t["ai"]["against"] for t in tt)
+    assert all(t["ev"] >= CFG["min_ev"] for t in tt if t["ai"]["verdict"] == "BET")
+    assert "NO BET" in run.fmt_scan({"scan": {"matches": 3, "bets": 90, "found": []}}, 4) and "выгода +5.0%" in run.fmt_scan(rep, 4) and run.fmt_scan({}, 4) is None
     # работа над ошибками
     def advice(p=0.55, res=None, k="ou:O:2.5", goals=(1.6, 1.2), st=None):
         t = {"k": k, "m": "ou", "l": 2.5, "o": "O", "label": "Больше 2.5 голов", "odds": 1.8, "p": p, "fam": "tot"}
@@ -355,6 +414,10 @@ if __name__ == "__main__":
     assert [str(m["id"]) for m in analyst.todo(d, one, noon)] == [b]  # разобранное не повторяем
     two = analyst.merge({"matches": {b: {"verdict": "bet"}}}, one, d, noon + 1)
     assert set(two["matches"]) == {a, b} and two["matches"][a]["at"] == noon and analyst.todo(d, two, noon) == []
+    dd = {**d, "daily": [[1, "x"]], "matches": pm + [dict(quiet, kickoff=noon + 2 * 3600 * 1000)]}
+    assert [m["id"] for m in analyst.todo(dd, two, noon)] == [1] and analyst.todo(dd, {"matches": {**two["matches"], "1": {"at": noon - 3600 * 1000}}}, noon) == []
+    cc = clean({"matches": {a: {"verdict": "skip", "against": ["довод", 5, {}], "checked": {"injuries": True, "lineups": "yes"}}}})["matches"][a]
+    assert cc["against"] == ["довод", "5"] and cc["checked"] == {"injuries": True, "lineups": False, "news": False}
     assert clean(two)["matches"][a]["at"] == noon and clean(two)["matches"][a]["for_pick"] == pm[0]["pick"]["key"]
     miss = {"list": [{"id": 5, "kickoff": noon - 20 * 3600 * 1000, "tips": [{"res": "lost"}]}, {"id": 6, "kickoff": noon - 20 * 3600 * 1000, "tips": [{"res": "won"}]}]}
     am = noon - 5 * 3600 * 1000

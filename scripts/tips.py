@@ -246,15 +246,17 @@ def choose(m, quotes, learn):
     best = {}
     for k, ln, o, odds, az in quotes:
         pw, pv = chance(g, k, o, ln)
+        raw = pw
         pw *= learn.get("k", {}).get(FAM[k], 1.0)
         if pv >= 0.99 or pw <= 0:
             continue
         name = label(k, o, ln, m["home"], m["away"])
         p = pw / (1 - pv)
         row = {"k": f"{k}:{o}:{'' if ln is None else format(ln, 'g')}", "m": k, "l": ln, "o": o, "label": name, "odds": odds,
-               "p": round(min(p, 0.99), 4), "ev": round(pw * odds + pv - 1, 4), "fam": FAM[k], "az": az}
+               "p": round(min(p, 0.99), 4), "pr": round(raw / (1 - pv), 4), "ev": round(pw * odds + pv - 1, 4), "fam": FAM[k], "az": az}
         if name not in best or best[name]["odds"] < odds:   # одна и та же ставка бывает в двух местах: берём где дороже
             best[name] = row
+    m["n_bets"] = len(best)
     # из близких по цене ставок берём ту, что чаще заходила в последних играх этих команд; на сам шанс это не влияет
     for r in best.values():
         r["rank"] = round(r["ev"] + FORM_PULL * (support(past(r["m"], r["o"], r["l"], m.get("stat"))) - 0.5), 4)
@@ -304,7 +306,7 @@ def update(matches, prev, learn, now, fetch):
             m["tips_at"] = now
             choose(m, q, learn)
         elif m["tips_at"] and now - m["tips_at"] < 6 * H and o.get("tips"):
-            m.update({f: o.get(f) for f in ("tips", "more", "goals")})   # подробный список ещё свежий
+            m.update({f: o.get(f) for f in ("tips", "more", "goals", "n_bets")})   # подробный список ещё свежий
         else:
             m["tips_at"] = None
             choose(m, basic_quotes(m), learn)

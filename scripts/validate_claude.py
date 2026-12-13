@@ -61,6 +61,9 @@ def clean(raw):
             s = p["1"] + p["X"] + p["2"]
             if 0.9 <= s <= 1.1:
                 item["p"] = {k: round(p[k] / s, 3) for k in ("1", "X", "2")}
+        item["against"] = [text(x, 200) for x in items(m.get("against"))[:4] if text(x, 200)]
+        seen = m.get("checked") if isinstance(m.get("checked"), dict) else {}
+        item["checked"] = {k: seen.get(k) is True for k in ("injuries", "lineups", "news")}
         experts = {}
         for x in items(m.get("experts"))[:10]:  # мнение = сайт из ссылки + исход; один сайт — один голос
             u = https(x.get("url")) if isinstance(x, dict) else None

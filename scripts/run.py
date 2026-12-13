@@ -17,6 +17,7 @@ import review  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
 import tips  # noqa: E402
+from onibet_ai import engine, learning  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
                     now_ms, save_json)
 from telegram import Bot, esc  # noqa: E402
@@ -42,6 +43,19 @@ def fmt_pick_line(m, tz):
     stars = "★" * p["confidence"] + "☆" * (3 - p["confidence"])
     return (f"<b>{esc(m['home'])} — {esc(m['away'])}</b>\n{t} · {esc(m['league_name'])}\n"
             f"➜ {esc(p['label'])}, коэф. <b>{p['odds']:.2f}</b>, шанс {p['p'] * 100:.0f}% {stars}")
+
+
+def fmt_scan(ai, tz):
+    """Итог поиска выгодных ставок. Нет выгоды: так и пишем, NO BET."""
+    s = (ai or {}).get("scan")
+    if not s or not s["matches"]:
+        return None
+    head = f"🧠 <b>ONIBET AI</b>\nПроверено ставок: {s['bets']}, матчей: {s['matches']}."
+    if not s["found"]:
+        return head + "\n<b>NO BET</b>: выгодных цен сейчас нет. Пропустить тоже решение."
+    risk = {"low": "низкий", "mid": "средний", "high": "высокий"}
+    return head + "".join(f"\n\n<b>{esc(b['home'])} — {esc(b['away'])}</b>, {local_dt(b['kickoff'], tz).strftime('%d.%m %H:%M')}\n➜ {esc(b['label'])}, коэф. <b>{b['odds']:.2f}</b>, "
+                          f"шанс {b['p'] * 100:.0f}%, выгода {b['ev'] * 100:+.1f}%, риск {risk[b['risk']]}, до {b['share'] * 100:.1f}% банка" for b in s["found"][:5]) + "\n\nЛюбая ставка может проиграть."
 
 
 def fmt_tip(m, t, tz):
@@ -189,6 +203,8 @@ def run(state):
     for k, r in done.items():
         results[k] = {**r, **{f: known[k][f] for f in ("home", "away", "kickoff")}}
     footballdata.attach(matches, fd_cache)
+    if not errs:
+        errors += [f"football-data.org: {e}" for e in footballdata.head2head(fd_key, matches, fd_cache, now)]
     status["footballdata"] = {"key": bool(fd_key), "ok": bool(fd_key) and not errs, "leagues": len(fd_cache.get("comps", {}))}
 
     for m in matches:
@@ -200,8 +216,9 @@ def run(state):
 
     # лучшие ставки каждого матча из полного списка misli; расчёт подстроен по прошлым промахам
     reviews = load_json(STATE_DIR / "reviews.json", {"rows": {}})
+    learned = learning.validated(reviews)   # поправки включаются, только если помогли на новых матчах
     if status["misli"]["ok"]:
-        errors += tips.update(matches, prev, review.learn(reviews), now, misli.fetch_full)
+        errors += tips.update(matches, prev, learned, now, misli.fetch_full)
         review.record(reviews, matches, now)
     today = tips.daily(matches, now) if status["misli"]["ok"] else []
 
@@ -281,6 +298,16 @@ def run(state):
     accuracy.settle(forecasts, results, now)
     review.settle(reviews, results, now)
 
+    # ONIBET AI: расчёт, риск, доводы против и вердикт каждому совету, поиск выгодных ставок, проверка прошлых прогнозов
+    ai_store = load_json(STATE_DIR / "ai.json", {})
+    ai = load_json(DATA_DIR / "ai.json", {})
+    try:
+        ai = engine.update(matches if misli_ok else [], claude, ai_store, results, reviews, learned, today, fd_cache.get("comps", {}), cfg, now)
+        save_json(STATE_DIR / "ai.json", ai_store)
+    except Exception as e:   # ядро не должно ронять приложение: останутся обычные советы
+        errors.append(f"ONIBET AI: {type(e).__name__}: {e}")
+        log("ONIBET AI", repr(e))
+
     # купон вечера: сначала счёт уже собранных, потом новый (раз в день)
     before = coupon.snapshot(coupons)
     coupon.track(coupons, live, results, now)
@@ -327,6 +354,8 @@ def run(state):
             if now - max(g["kickoff"] for c in cs for g in c["legs"]) < 4 * 24 * H and not notified.get(f"cpr:{d}"):
                 if bot.send(coupon.text_done(cs)):
                     notified[f"cpr:{d}"] = now
+    if "value" in cmds:
+        bot.send(fmt_scan(ai, tz) or "Данных пока нет, попробуй позже.")
     # утренняя подборка (и по команде /today)
     day = loc.strftime("%Y-%m-%d")
     auto = loc.hour >= cfg.get("digest_hour_local", 10) and tg.get("digest_day") != day
@@ -339,6 +368,7 @@ def run(state):
         if soon:
             lines.append("🎯 <b>Цена выше обычной</b>")
             lines += [fmt_pick_line(m, tz) for m in soon[:3]]
+        lines += [x for x in (fmt_scan(ai, tz),) if x]
         if today or soon:
             lines.append("Почему именно так, смотри в приложении. Любая ставка может проиграть.")
         lines += [x for x in (review.text_day(reviews, now, esc),) if x]
@@ -370,6 +400,7 @@ def run(state):
         "matches": matches,
     }
     save_json(DATA_DIR / "matches.json", out)
+    save_json(DATA_DIR / "ai.json", ai)
     save_json(DATA_DIR / "results.json", results)
     save_json(DATA_DIR / "history.json", history)
     save_json(DATA_DIR / "stats.json", stats)
@@ -381,7 +412,7 @@ def run(state):
     save_json(STATE_DIR / "sources.json", src_cache)
     save_json(STATE_DIR / "opinions.json", op_cache)
     save_json(STATE_DIR / "reviews.json", reviews)
-    save_json(DATA_DIR / "reviews.json", review.summary(reviews, review.learn(reviews), now))
+    save_json(DATA_DIR / "reviews.json", review.summary(reviews, learned, now))
     if not (DATA_DIR / "claude.json").exists():
         save_json(DATA_DIR / "claude.json", {"generated_at": None, "matches": {}}, pretty=True)
     save_json(STATE_DIR / "sharp_cache.json", sharp_cache)

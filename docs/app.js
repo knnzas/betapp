@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const H = 3600e3;
 const CUR = "₼";
 const DEFAULTS = { bank: 100, kellyFrac: 0.25, maxPct: 3, minEv: 2, dayLossLimit: 0, stopAfter: 3 };
-const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, stats: { days: {} }, accuracy: {}, coupons: { list: [] }, sec: "tips", cp: "calm", draft: [], live: { m: {} }, reviews: { list: [] }, guess: {}, tab: "matches", day: null, league: "all",
+const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, stats: { days: {} }, accuracy: {}, coupons: { list: [] }, sec: "tips", cp: "calm", draft: [], live: { m: {} }, reviews: { list: [] }, ai: {}, know: null, guess: {}, tab: "matches", day: null, league: "all",
   settings: { ...DEFAULTS }, bets: [], openId: null, placing: null };
 
 /* ---------- хранилище: облако Telegram (личное) или память браузера ---------- */
@@ -183,13 +183,14 @@ async function getJSON(u, fallback) {
   try { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; return await r.json(); }
   catch (e) { return fallback; }
 }
-const FILES = { data: "matches", claude: "claude", results: "results", history: "history", stats: "stats", accuracy: "accuracy", coupons: "coupons", live: "live", reviews: "reviews" };
+const FILES = { data: "matches", claude: "claude", results: "results", history: "history", stats: "stats", accuracy: "accuracy", coupons: "coupons", live: "live", reviews: "reviews", ai: "ai" };
 async function loadData() {
   const ks = Object.keys(FILES);
   const got = await Promise.all(ks.map((k) => getJSON(`data/${FILES[k]}.json`, null)));
   ks.forEach((k, i) => { if (got[i]) S[k] = got[i]; }); // нет сети: остаются прежние данные
   S.tried = true; S.offline = !got[ks.indexOf("data")];
   try { localStorage.removeItem("va_cache"); if (S.data) localStorage.setItem("va_cache2", JSON.stringify(Object.fromEntries(ks.map((k) => [k, S[k]])))); } catch (e) { /* место кончилось */ }
+  if (!S.know) S.know = await getJSON("knowledge.json", null);
   if (!S.userLoading) autoSettle();
 }
 function loadCached() {
@@ -300,10 +301,46 @@ const betBox = (label, p, odds) => {
     <div class="nums"><div class="chance ${lvl(p)}"><b class="num">${n}%</b><span>шанс</span><i aria-hidden="true"><u style="width:${n}%"></u></i></div>
       <div class="odd"><b class="num">${odds.toFixed(2)}</b><span>коэф.</span></div></div>`;
 };
+/* ---------- ONIBET AI: вердикт и расчёт по каждой ставке ---------- */
+const RISK = { low: "низкий", mid: "средний", high: "высокий" }, QUAL = { low: "мало", mid: "средне", high: "хорошо" };
+const pct1 = (x) => `${x > 0 ? "+" : ""}${(x * 100).toFixed(1)}%`;
+/* BET живёт, пока свежа цена Pinnacle: устарела цена, значит уже не BET */
+const isBet = (m, t) => !!(t && t.ai && t.ai.verdict === "BET" && lineOk(m) && m.kickoff > Date.now());
+const vd = (bet, text) => `<div class="vd ${bet ? "yes" : "no"}"><b>${bet ? "BET" : "NO BET"}</b><span>${esc(text)}</span></div>`;
+const vdOf = (m, t) => (t && t.ai ? vd(isBet(m, t), t.ai.verdict === "BET" && !isBet(m, t) ? "Цена Pinnacle устарела, выгоду нужно проверить заново." : t.ai.why) : "");
+const betNow = () => (((S.ai || {}).scan || {}).found || []).map((b) => { const m = matchById(b.mid); if (!m) return null;
+  const t = allTips(m).find((x) => x.k === b.k) || null, live = lineOk(m) && m.kickoff > Date.now(); return live && (t || livePick(m)) ? [m, t && { ...t, ai: t.ai || { verdict: "BET" } }] : null; }).filter(Boolean);
+const couponVd = (p, odds) => { const ev = p * odds - 1; return vd(false, ev < 0 ? `Наценки перемножились: в среднем ${pct1(ev)} с купона. Только для интереса.` : `По расчёту ${pct1(ev)}, но в купоне ошибки расчёта тоже перемножаются. Больше обычной суммы не ставь.`); };
+function aiCard(m, t) {
+  const a = t.ai, q = (m.ai || {}).quality;
+  if (!a) return "";
+  const row = (n, v, s) => `<div class="rk"><span>${n}${s ? `<small>${s}</small>` : ""}</span><b class="num">${v}</b></div>`;
+  const st = isBet(m, t) ? stakeFor(t.p, t.odds) : 0;
+  return `<details class="fold in" data-k="ai-${esc(t.k)}"><summary>Расчёт ONIBET AI</summary>
+    ${row("Шанс", pc(t.p), a.hi - a.lo >= 0.02 ? `по разным источникам от ${pc(a.lo)} до ${pc(a.hi)}` : "источники согласны")}
+    ${row("Шанс в цене misli", pc(a.implied), "нужен больший, чтобы была выгода")}
+    ${row("Выгода (EV)", `<span class="${a.ev >= 0 ? "pos" : "negc"}">${pct1(a.ev)}</span>`, "в среднем с каждой ставки")}
+    ${row("Риск", RISK[a.risk])}
+    ${q ? row("Данные о матче", `${QUAL[q.level]}, ${q.n} из ${q.of}`, q.miss.length ? "не хватает: " + esc(q.miss.join(", ")) : "") : ""}
+    ${row("Сколько ставить", st ? `до ${money(st)}` : "0", st ? "четверть от формулы Келли, не больше 3% банка" : isBet(m, t) ? "" : "выгоды нет, лучше пропустить")}
+    <div class="alt-h">Против этой ставки</div><ul class="reasons" style="margin:0">${(a.against || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    ${Object.keys(a.src || {}).length > 1 ? `<div class="alt-h">Шанс по источникам</div>${Object.entries(a.src).map(([n, v]) => row(esc(n), pc(v))).join("")}` : ""}</details>`;
+}
+/* как менялись цены с тех пор, как матч появился в приложении */
+function moveCard(m) {
+  const v = (m.ai || {}).move;
+  if (!v) return "";
+  const ch = OUTS.filter((k) => v.o[k] && Math.abs(v.o[k][1] / v.o[k][0] - 1) >= 0.01);
+  if (!ch.length) return "";
+  return `<details class="card fold" data-k="move"><summary><h3>Как менялась цена</h3></summary><table class="src"><tr><th>misli</th><th>Было</th><th>Стало</th></tr>
+    ${OUTS.filter((k) => v.o[k]).map((k) => `<tr><td>${outName(k)}</td><td>${v.o[k][0].toFixed(2)}</td><td>${v.o[k][1].toFixed(2)}</td></tr>`).join("")}</table>
+    ${OUTS.every((k) => v.p[k]) ? `<p class="muted" style="margin:10px 0 0">Шанс по Pinnacle: ${OUTS.map((k) => `${outName(k)} ${pc(v.p[k][0])} → ${pc(v.p[k][1])}`).join(", ")}.</p>` : ""}
+    <p class="muted" style="margin:10px 0 0">Слежу с ${dmy(v.at)}, ${hm(v.at)}. Упала цена: на этот исход стали ставить больше.</p></details>`;
+}
 function tipCard([m, t], best) {
-  const chips = (isGood(m, t) ? `<span class="chip v">цена выше обычной</span>` : "") + tipChip(m, t), note = againstNote(m, t);
+  const a = t.ai || {}, chips = (isBet(m, t) ? `<span class="chip v">BET ${a.ev != null ? pct1(a.ev) : ""}</span>` : "") + ((a.against || []).some((x) => x.startsWith("Сайты")) ? `<span class="chip a">сайты против</span>` : "") + (isGood(m, t) ? `<span class="chip v">цена выше обычной</span>` : "") + tipChip(m, t), note = againstNote(m, t);
   return `<button class="pick${best ? " best" : ""}" data-open="${esc(m.id)}" type="button">
-    ${best ? `<div class="best-h">${ico("star")}Лучший совет дня</div>` : ""}<div class="meta"><span>${esc(m.league_name)}</span><span class="num">${hm(m.kickoff)}</span></div>
+    ${best ? `<div class="best-h">${ico("star")}Лучший совет дня</div>` : ""}<div class="meta"><span>${esc(m.league_name)}</span><span class="num">${m.kickoff - Date.now() > 18 * H ? dmy(m.kickoff) + " · " : ""}${hm(m.kickoff)}</span></div>
     <div class="teams">${esc(m.home)} <i>—</i> ${esc(m.away)}</div>
     ${betBox(t.label, t.p, t.odds)}${note ? `<p class="note">${esc(note)}</p>` : ""}${chips ? `<div class="chips">${chips}</div>` : ""}</button>`;
 }
@@ -339,9 +376,13 @@ function answer() {
   /* лучший: выгоднее остальных по цене и форме команд, но с шансом не ниже 50% */
   const best = day.filter(([, t]) => lvl(t.p) !== "lo").sort((x, y) => (y[1].rank ?? -9) - (x[1].rank ?? -9))[0];
   const allBtn = `<button class="btn full" data-sec="all" type="button">Смотреть все матчи</button>`;
-  let h = `<div class="h"><b>Ставки на сегодня</b><span>${day.length ? "лучшее из всех матчей" : ""}</span></div>`;
+  const scan = (S.ai || {}).scan, bets = betNow(), ids = new Set(bets.map(([m]) => m.id));
+  let h = "";
+  if (scan && scan.matches) h += bets.length ? `<div class="h"><b>Выгодные сейчас</b><span>проверено ставок: ${scan.bets}</span></div>` + bets.map(([m, t]) => (t ? tipCard([m, t]) : pickCard(m))).join("")
+    : vd(false, `Проверил ставок: ${scan.bets}, матчей: ${scan.matches}. Выгодных сейчас нет. Ниже самые подходящие, но по цене они в минусе.`);
+  h += `<div class="h"><b>Ставки на сегодня</b><span>${day.length ? "лучшее из всех матчей" : ""}</span></div>`;
   if (!day.length && !good.length) return h + `<div class="ans"><span>На ближайшие часы подходящих матчей нет. Открой любой матч в списке: внутри есть советы по нему.</span></div>${allBtn}`;
-  h += good.map(pickCard).join("") + (best ? tipCard(best, true) : "") + day.filter((x) => x !== best).map((x) => tipCard(x)).join("");
+  h += good.filter((m) => !ids.has(m.id)).map(pickCard).join("") + (best && !bets.some(([m, t]) => m === best[0] && t && t.k === best[1].k) ? tipCard(best, true) : "") + day.filter((x) => x !== best && !bets.some(([m, t]) => m === x[0] && t && t.k === x[1].k)).map((x) => tipCard(x)).join("");
   return h + `<p class="hint">Нажми на ставку, чтобы увидеть почему. Любая может проиграть: на дистанции misli забирает примерно 5–12 ${CUR} с каждых 100.</p>${allBtn}`;
 }
 function emptyData() {
@@ -380,7 +421,7 @@ function ownCoupon() {
     const odds = legs.reduce((a, l) => a * l.o.odds, 1), p = legs.reduce((a, l) => a * l.p, 1), ev = p * odds - 1;
     const need = Math.max(...legs.map((l) => l.m.mbs || 1)), weak = legs.slice().sort((a, b) => a.p - b.p)[0], n = Math.round(1 / p);
     h += `<div class="cp-sum"><b>Все вместе: <span class="num">${odds.toFixed(2)}</span></b><span>${p > 0.4 ? `Зайдёт примерно ${Math.round(p * 100)} раз из 100` : `Зайдёт примерно 1 раз из ${n}`}</span></div>
-      <p class="muted">${st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * odds)}. ` : ""}${ev < 0 ? `В среднем с каждых 100 ${CUR} на таком купоне теряешь около ${Math.max(1, Math.round(-ev * 100))} ${CUR}.` : "Цены хорошие. Проверь коэффициенты на misli перед ставкой."}</p>`;
+      ${legs.length > 1 ? couponVd(p, odds) : ""}<p class="muted">${st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * odds)}. ` : ""}${ev < 0 ? `В среднем с каждых 100 ${CUR} на таком купоне теряешь около ${Math.max(1, Math.round(-ev * 100))} ${CUR}.` : "Цены хорошие. Проверь коэффициенты на misli перед ставкой."}</p>`;
     if (legs.length > 1) h += `<p class="muted">Слабое место: ${esc(weak.home)} — ${esc(weak.away)}. Без него шанс вырастет с ${pc(p, p < 0.1 ? 1 : 0)} до ${pc(p / weak.p, p / weak.p < 0.1 ? 1 : 0)}.</p>`;
     if (legs.some((l) => !l.exact)) h += `<p class="muted">≈ значит примерно: этот матч подробно ещё не разобран.</p>`;
     if (need > legs.length) h += `<div class="banner warn" style="margin:10px 0 0">misli не примет: матчей в купоне должно быть минимум ${need}.</div>`;
@@ -446,7 +487,7 @@ function couponBlock() {
   const begun = c.legs[0].kickoff <= now;
   let h = head + c.legs.map(legRow).join("");
   if (c.result) h += `<div class="cp-sum"><b class="${c.result === "won" ? "pos" : ""}">${fin}</b></div>`;
-  else h += `<div class="cp-sum"><b>Все вместе: <span class="num">${c.odds.toFixed(2)}</span></b><span>Заходит примерно 1 раз из ${n}</span></div>
+  else h += `<div class="cp-sum"><b>Все вместе: <span class="num">${c.odds.toFixed(2)}</span></b><span>Заходит примерно 1 раз из ${n}</span></div>${begun ? "" : couponVd(c.p, c.odds)}
     <p class="muted">${begun ? "Первый матч уже начался, ставить поздно. " : st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * c.odds)}. ` : ""}В среднем с каждых 100 ${CUR} на таких купонах теряешь около ${Math.round((1 - c.p * c.odds) * 100)}\u00a0${CUR}.</p>`;
   if (bet) h += `<p class="muted">В журнале: ${money(bet.stake)} по ${bet.odds.toFixed(2)}.</p>`;
   else if (!c.result) h += (st || begun ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +
@@ -456,12 +497,13 @@ function couponBlock() {
 }
 
 /* ---------- вкладка «Матчи» ---------- */
+const betIds = () => new Set(betNow().map(([m]) => m.id));
 function matchRow(m) {
   const c = chances(m);
   if (!c) return "";
   const t = (m.tips || [])[0];
   const team = (k, n) => `<div class="tl${k === c.fav ? " f" : ""}"><span>${esc(n)}</span><b class="num">${pc(c.p[k])}</b></div>`;
-  const tags = ["ничья " + pc(c.p.X), S.guess[m.id] ? "твой прогноз: " + outName(S.guess[m.id]) : "", claudeOf(m) ? "есть разбор" : ""].filter(Boolean);
+  const tags = [betIds().has(m.id) ? "BET" : "", "ничья " + pc(c.p.X), S.guess[m.id] ? "твой прогноз: " + outName(S.guess[m.id]) : "", claudeOf(m) ? "есть разбор" : ""].filter(Boolean);
   return `<button class="row${livePick(m) ? " hot" : ""}" data-open="${esc(m.id)}" type="button">
     <div class="meta"><span class="num">${hm(m.kickoff)}</span><span>${tags.join(" · ")}</span></div>
     ${team("1", m.home)}${team("2", m.away)}${bar3(c)}
@@ -480,8 +522,10 @@ function viewMatches() {
   if (!S.day || !days.find((d) => d.k === S.day)) S.day = (days.find((d) => d.n) || days[0]).k;
   const dayList = ms.filter((m) => dayKey(m.kickoff) === S.day);
   const lgKeys = [...new Set(dayList.map((m) => m.league))];
-  if (S.league !== "all" && S.league !== "claude" && !lgKeys.includes(S.league)) S.league = "all";
-  const shown = dayList.filter((m) => S.league === "all" || (S.league === "claude" ? claudeOf(m) : m.league === S.league));
+  if (S.league !== "all" && S.league !== "claude" && S.league !== "bet" && !lgKeys.includes(S.league)) S.league = "all";
+  const good = betIds();
+  if (S.league === "bet" && !dayList.some((m) => good.has(m.id))) S.league = "all";
+  const shown = dayList.filter((m) => S.league === "all" || (S.league === "bet" ? good.has(m.id) : false) || (S.league === "claude" ? claudeOf(m) : m.league === S.league));
   const secs = [["tips", "Советы"], ["coupon", "Купон"], ["all", "Все матчи"]];
   const top = `<div class="secs"><div class="seg wide">${secs.map(([k, n]) => `<button class="${k === S.sec ? "on" : ""}" aria-pressed="${k === S.sec}" data-sec="${k}" type="button">${n}</button>`).join("")}</div></div>` + banners();
   if (S.sec === "tips") return top + answer();
@@ -492,6 +536,7 @@ function viewMatches() {
   }).join("")}</div>`;
   const names = Object.fromEntries(S.data.leagues.map((l) => [l.key, l.name]));
   h += `<div class="lgs"><button class="lg${S.league === "all" ? " on" : ""}" data-lg="all" type="button">Все</button>
+    ${dayList.some((m) => good.has(m.id)) ? `<button class="lg${S.league === "bet" ? " on" : ""}" data-lg="bet" type="button">С выгодой</button>` : ""}
     ${dayList.some(claudeOf) ? `<button class="lg${S.league === "claude" ? " on" : ""}" data-lg="claude" type="button">С разбором</button>` : ""}
     ${lgKeys.map((k) => `<button class="lg${S.league === k ? " on" : ""}" data-lg="${esc(k)}" type="button">${esc(names[k] || k)}</button>`).join("")}</div>`;
   if (!shown.length) return h + `<div class="empty" style="margin-top:14px"><b>Нет матчей</b>Выбери другой день или лигу.</div>`;
@@ -505,11 +550,27 @@ function viewMatches() {
 const srcName = (k) => ((S.data && S.data.source_names) || {})[k] || k;
 const OLD_SRC = new Set(["apif"]);   // API-Football больше не используем и не показываем
 const FEW = 20;                      // меньше стольких матчей сравнивать рано
+/* проверка прогнозов: итог, CLV, калибровка, обучение */
+function aiStats() {
+  const a = S.ai || {}, p = a.perf;
+  if (!p) return "";
+  const names = { bet: "С вердиктом BET", daily: "Ставки на сегодня", main: "Главный совет матча" }, cell = (x) => (x == null ? "—" : `<span class="${x >= 0 ? "pos" : "negc"}">${pct1(x)}</span>`);
+  const total = p.main.n, wait = p.main.wait, cb = (a.calib || {}).bins || [];
+  let h = `<div class="h"><b>ONIBET AI</b><span>проверка прогнозов</span></div><div class="card"><table class="src"><tr><th>Ставки</th><th>Зашло</th><th>Итог</th><th>CLV</th></tr>
+    ${Object.entries(names).map(([k, n]) => `<tr><td>${n}</td><td>${p[k].n ? `${p[k].won} из ${p[k].n}` : "—"}</td><td>${cell(p[k].yield)}</td><td>${cell(p[k].clv)}</td></tr>`).join("")}</table>
+    <p class="muted">${total ? "" : `Счёт начат только что, ждут матча: ${wait}. `}Итог: сколько заработано с каждых 100 поставленных (yield). CLV: насколько наша цена лучше последней цены рынка перед игрой.${total < 100 ? " До 100 ставок это ещё ни о чём не говорит." : ""}</p>
+    ${total ? `<p class="muted">Если на каждый главный совет ставить 1% банка, банк изменился бы на ${pct1(p.main.roi)} (ROI).</p>` : ""}</div>`;
+  if (cb.length) h += `<details class="card fold" data-k="calib"><summary><h3>Сбываются ли шансы</h3></summary><table class="src"><tr><th>Обещали</th><th>Зашло</th><th>Это</th></tr>
+    ${cb.map((b) => `<tr><td>${pc(b.said)}</td><td>${b.won} из ${b.n}</td><td>${b.n < 30 ? "мало" : pc(b.real)}</td></tr>`).join("")}</table>
+    <p class="muted">${cb.some((b) => b.ok === false) ? "В одной из групп шансы пока не сбываются, расчёт там неточный." : cb.some((b) => b.ok) ? "Где матчей хватает, шансы сбываются как обещано." : "В каждой группе нужно хотя бы 30 матчей, пока выводы делать рано."}</p></details>`;
+  if (a.learn) h += `<div class="card"><h3>Обучение</h3><p class="prose" style="margin:0">${esc(a.learn.why)}</p></div>`;
+  return h;
+}
 function viewRating() {
   const a = S.accuracy || {}, src = Object.entries(a.sources || {}).filter(([k, s]) => !OLD_SRC.has(k) && s.n), mine = [], later = [];
   for (const [mid, o] of Object.entries(S.guess)) { const r = (a.matches || {})[mid]; if (r) mine.push([r, o]); }
   const sum = (x) => `<b class="num ${x >= 0 ? "pos" : "negc"}">${x > 0 ? "+" : ""}${x.toFixed(1)} ${CUR}</b>`;
-  let h = "";
+  let h = aiStats();
   if ((S.reviews || {}).n) h += reviewBlock();
   else later.push(["Работа над ошибками", "Разбор каждого сыгранного матча: что советовал, что вышло и почему."]);
   if (src.length) {
@@ -670,12 +731,13 @@ function tipsCard(m) {
   const [main, ...rest] = m.tips || [];
   if (!main) return "";
   const place = (t) => `<p class="muted az">На misli: ${pathHtml({ market: t.m, line: t.l, outcome: t.o })}</p>`;
-  return `<div class="card win"><h3>Что ставить</h3>
+  const bet = isBet(m, main);
+  return `<div class="card${bet || !main.ai ? " win" : ""}"><h3>${bet || !main.ai ? "Что ставить" : "Самая подходящая ставка"}</h3>${vdOf(m, main)}
     <button class="verdict tip1" data-tip="${esc(main.k)}" type="button">${betBox(main.label, main.p, main.odds)}</button>
-    ${againstNote(m, main) ? `<p class="note">${esc(againstNote(m, main))}</p>` : ""}<p class="prose" style="margin:10px 0 0">${esc(main.why)}</p>${place(main)}
+    ${againstNote(m, main) ? `<p class="note">${esc(againstNote(m, main))}</p>` : ""}<p class="prose" style="margin:10px 0 0">${esc(main.why)}</p>${aiCard(m, main)}${place(main)}
     ${isGood(m, main) || tipChip(m, main) ? `<div class="chips">${isGood(m, main) ? `<span class="chip v">цена выше обычной</span>` : ""}${tipChip(m, main)}</div>` : ""}
     ${rest.length ? `<div class="alt-h">Ещё подходит</div>` + rest.map((t) => `<button class="alt" data-tip="${esc(t.k)}" type="button"><span>${esc(t.label)}<small>${FAMS[t.fam]} · шанс ${pc(t.p)}</small></span><b class="num">${t.odds.toFixed(2)}</b></button>
-      <details class="fold in alt-w" data-k="why-${esc(t.k)}"><summary>Почему</summary>${againstNote(m, t) ? `<p class="note">${esc(againstNote(m, t))}</p>` : ""}<p class="prose" style="margin:0">${esc(t.why)}</p>${place(t)}${tipChip(m, t)}</details>`).join("") : ""}
+      <details class="fold in alt-w" data-k="why-${esc(t.k)}"><summary>Почему</summary>${againstNote(m, t) ? `<p class="note">${esc(againstNote(m, t))}</p>` : ""}<p class="prose" style="margin:0">${esc(t.why)}</p>${vdOf(m, t)}${place(t)}${tipChip(m, t)}</details>${aiCard(m, t)}`).join("") : ""}
     <p class="muted" style="margin:12px 0 0">Нажми на ставку, чтобы открыть её на misli, добавить в купон или записать.${main.ev < 0 ? ` Если ставить так всегда, в среднем теряешь около ${Math.max(1, Math.round(-main.ev * 100))}\u00a0${CUR} с каждых 100.` : ""}</p>
     <div class="btns"><button class="btn full" data-misli="${esc(m.id)}" type="button">Открыть матч на misli.az</button></div></div>`;
 }
@@ -716,21 +778,22 @@ function detail(m) {
       ${open || g ? `<div class="guess"><span>Твой прогноз</span>${OUTS.map((k) => `<button class="${g === k ? "on" : ""}" data-guess="${k}" ${open ? "" : "disabled"} type="button">${outName(k)}</button>`).join("")}</div>` : ""}</div>`;
   }
   if (livePick(m) && !(m.tips || []).some((t) => isGood(m, t))) {
-    const st = stakeFor(p.p, p.odds);
-    h += `<div class="card win"><h3>Цена выше обычной</h3>${betBox(p.label, p.p, p.odds)}
-      <p class="prose" style="margin:10px 0 0">Шанс примерно ${Math.round(p.p * 100)} из 100, а misli платит так, будто он ${Math.round(100 / p.odds)}. Такое бывает редко. Ставка всё равно может проиграть.${st ? ` По твоим настройкам это ${money(st)}.` : ""}</p>
+    const st = p.ai && p.ai.verdict !== "BET" ? 0 : stakeFor(p.p, p.odds), row = { ...p, k: "pick" };
+    h += `<div class="card win"><h3>Цена выше обычной</h3>${vdOf(m, row)}${betBox(p.label, p.p, p.odds)}
+      <p class="prose" style="margin:10px 0 0">Шанс примерно ${Math.round(p.p * 100)} из 100, а misli платит так, будто он ${Math.round(100 / p.odds)}. Такое бывает редко. Ставка всё равно может проиграть.${st ? ` По твоим настройкам это ${money(st)}.` : ""}</p>${aiCard(m, row)}
       <div class="btns"><button class="btn pri" data-place type="button">Записать ставку</button><button class="btn" data-misli="${esc(m.id)}" type="button">Открыть на misli.az</button></div></div>`;
   }
   h += tipsCard(m) + odds3;
   if (c) h += opinions(m, c);
-  h += claudeCard(m) + sourcesTable(m) + marketsCard(m);
+  h += claudeCard(m) + sourcesTable(m) + moveCard(m) + marketsCard(m);
   if (m.stat) {
     const t = [m.stat.home, m.stat.away], row = (name, f) => `<tr><td>${name}</td>${t.map((x) => `<td>${f(x)}</td>`).join("")}</tr>`;
     h += `<details class="card fold" data-k="form"><summary><h3>Форма и таблица</h3></summary>
       <table class="src"><tr><th></th><th>${esc(m.home)}</th><th>${esc(m.away)}</th></tr>
       ${row("Последние 5 игр", (x) => form(x.form))}${row("Забивает в среднем", (x) => x.gf.toFixed(1))}${row("Пропускает в среднем", (x) => x.ga.toFixed(1))}
       ${row("Место в лиге", (x) => x.pos)}${row("Очки", (x) => `${x.pts} за ${x.pl} игр`)}</table>
-      <p class="muted" style="margin:10px 0 0">Голы посчитаны за последние 5 игр, самая свежая игра справа.</p></details>`;
+      <p class="muted" style="margin:10px 0 0">Голы посчитаны за последние 5 игр, самая свежая игра справа.</p>
+      ${(m.h2h || []).length ? `<div class="alt-h">Прошлые встречи</div>${m.h2h.map((r) => `<div class="rk"><span>${esc(r.h)} — ${esc(r.a)}<small>${dmy(r.k)} ${loc(r.k).getUTCFullYear()}</small></span><b class="num">${r.gh}:${r.ga}</b></div>`).join("")}<p class="muted" style="margin:10px 0 0">На шанс не влияют: старые встречи плохо предсказывают новую.</p>` : ""}</details>`;
   }
   if (m.kickoff > Date.now()) h += `<div class="banner info">Составы выходят примерно за час до матча. Посмотри их на misli или в новостях.</div>`;
   return h;
@@ -780,6 +843,10 @@ function viewBets() {
     h += `<div class="stats"><div class="stat"><small>Банк</small><b>${money(bankNow())}</b></div>
       <div class="stat"><small>Итог</small><b class="${pr >= 0 ? "pos" : "negc"}">${pr > 0 ? "+" : ""}${money(pr)}</b></div>
       <div class="stat"><small>Угадано</small><b>${s.filter((b) => b.status === "won").length} из ${s.length}</b></div></div>`;
+    const turn = s.reduce((a, b) => a + b.stake, 0), cl = s.filter((b) => b.closeFair).map((b) => b.odds / b.closeFair - 1), avg = cl.length ? cl.reduce((a, x) => a + x, 0) / cl.length : null;
+    const r = (n, v, t) => `<div class="rk"><span>${n}<small>${t}</small></span><b class="num ${v >= 0 ? "pos" : "negc"}">${pct1(v)}</b></div>`;
+    h += `<details class="card fold" data-k="myroi" style="margin-top:12px"><summary><h3>Мои показатели</h3></summary>${r("Итог с оборота (yield)", pr / turn, `поставлено всего ${money(turn)}`)}${S.settings.bankSet ? r("Рост банка (ROI)", pr / S.settings.bank, `начинал с ${money(S.settings.bank)}`) : ""}
+      ${avg == null ? "" : r("CLV", avg, `насколько мои цены лучше последней цены рынка, ставок: ${cl.length}`)}${s.length < 100 ? `<p class="muted">Пока ставок меньше 100, это больше удача, чем умение.</p>` : ""}</details>`;
     h += `<div style="margin-top:12px">${bankChart()}</div>`;
   }
   h += `<div class="h"><b>Мои ставки</b><button class="lg" data-add type="button">+ Своя ставка</button></div>`;
@@ -817,12 +884,17 @@ function viewMore() {
     <p><b>Мой купон.</b> Нажми на коэффициент в матче и выбери «Добавить в мой купон». Итоги по Азербайджану, Турции, Лиге Европы и Лиге конференций могут не прийти, тогда отметь результат в журнале сам.</p>
     <p><b>MBS 2.</b> Матч можно поставить только в экспрессе, минимум два события.</p>
     <p><b>Честно.</b> Гарантий прибыли нет. Ставь только то, что готов потерять.</p></div></details>`;
+  const lg = (S.ai || {}).leagues || [];
+  if (S.know) h += `<details class="card fold" data-k="know"><summary><h3>База знаний</h3></summary>${S.know.sections.map((x, i) => `<details class="fold in" data-k="know-${i}"><summary>${esc(x.t)}</summary><ul class="reasons" style="margin:0">${x.x.map((y) => `<li>${esc(y)}</li>`).join("")}</ul></details>`).join("")}
+    ${lg.length ? `<details class="fold in" data-k="know-lg"><summary>Лиги в цифрах</summary><table class="src"><tr><th>Лига</th><th>Голов</th><th>Ничьих</th><th>Наценка</th></tr>${lg.map((l) => `<tr><td>${esc(l.name)}</td><td>${l.goals ? l.goals.toFixed(1) : "—"}</td><td>${l.draw ? pc(l.draw) : "—"}</td><td>${pc(l.margin, 1)}</td></tr>`).join("")}</table>
+    <p class="muted">Голы и ничьи: за этот сезон, по сыгранным матчам. Наценка: сколько misli забирает на ставках «кто победит».</p></details>` : ""}</details>`;
   if (d) {
     const s = d.status, oa = s.oddsapi || {}, fd = s.footballdata || {};
     h += `<details class="card fold" data-k="own"><summary><h3>Состояние данных</h3></summary>
       <div class="set-row"><label>misli.az<small>${s.misli.ok ? "работает" : "не отвечает"}</small></label><span class="num">${s.misli.count} матчей</span></div>
       <div class="set-row"><label>The Odds API (Pinnacle)<small>осталось запросов в этом месяце</small></label><span class="num">${oa.remaining ?? "—"}</span></div>
       <div class="set-row"><label>football-data.org<small>результаты и форма команд</small></label><span>${!fd.key ? "нужен ключ" : fd.ok ? "работает" : "не отвечает"}</span></div>
+      <div class="set-row"><label>ONIBET AI<small>${(S.ai || {}).scan ? `проверено ставок: ${S.ai.scan.bets}` : "ещё не считал"}</small></label><span class="num">${S.ai && S.ai.at ? hm(S.ai.at) : "—"}</span></div>
       <div class="set-row"><label>Claude<small>последний разбор</small></label><span class="num">${S.claude.generated_at ? dmy(S.claude.generated_at) + " " + hm(S.claude.generated_at) : "—"}</span></div>
       <div class="set-row"><label>Telegram-уведомления</label><span>${s.telegram && s.telegram.configured ? "вкл" : "не настроены"}</span></div></details>`;
     if (d.errors && d.errors.length) h += `<details class="card"><summary class="muted">Технические сообщения (${d.errors.length})</summary><ul class="reasons">${d.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>`;
@@ -941,7 +1013,7 @@ document.addEventListener("click", async (e) => {
     const m = matchById(S.openId);
     if (!m || !livePick(m)) { toast("Цена уже изменилась"); render(); return; }
     const p = m.pick;
-    placeModal(m, { market: p.market, line: p.line ?? null, outcome: p.outcome, label: p.label, odds: p.odds, fairP: p.p, stake: stakeFor(p.p, p.odds) });
+    placeModal(m, { market: p.market, line: p.line ?? null, outcome: p.outcome, label: p.label, odds: p.odds, fairP: p.p, stake: p.ai && p.ai.verdict !== "BET" ? 0 : stakeFor(p.p, p.odds) });
     placeForm();
     return;
   }

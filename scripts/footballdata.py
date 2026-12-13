@@ -15,7 +15,7 @@ STATUS = {"FINISHED": "FT", "POSTPONED": "PST", "CANCELLED": "CANC", "AWARDED": 
 def _match(x):
     s = x.get("score") or {}
     g = (s.get("regularTime") if s.get("duration", "REGULAR") != "REGULAR" else s.get("fullTime")) or {}  # ставки считаются по 90 минутам
-    return {"k": iso_to_ms(x["utcDate"]), "h": x["homeTeam"]["name"], "a": x["awayTeam"]["name"],
+    return {"id": x.get("id"), "k": iso_to_ms(x["utcDate"]), "h": x["homeTeam"]["name"], "a": x["awayTeam"]["name"],
             "gh": g.get("home"), "ga": g.get("away"), "st": STATUS.get(x["status"], x["status"])}
 
 
@@ -46,6 +46,16 @@ def _avg(rows):
     return [round(sum(r[k] for r in done) / len(done), 3) for k in ("gh", "ga")] if len(done) >= 20 else None
 
 
+def _facts(rows):
+    """Чем отличается лига: доля побед хозяев, ничьих, гостей и голов. Только сыгранные матчи этого сезона."""
+    d = [(r["gh"], r["ga"]) for r in rows if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None]
+    if len(d) < 20:
+        return None
+    share = lambda f: round(sum(f(h, a) for h, a in d) / len(d), 3)
+    return {"n": len(d), "home": share(lambda h, a: h > a), "draw": share(lambda h, a: h == a), "away": share(lambda h, a: h < a),
+            "goals": round(sum(h + a for h, a in d) / len(d), 2), "over25": share(lambda h, a: h + a > 2), "btts": share(lambda h, a: h > 0 and a > 0)}
+
+
 def _get(key, path, calls):
     if calls:
         time.sleep(6.5)
@@ -73,11 +83,11 @@ def update(key, leagues, matches, waiting, cache, now):
             for i, j in match_events(ours, rows, lambda x: (x[1]["kickoff"], x[1]["home"], x[1]["away"]), lambda r: (r["k"], r["h"], r["a"])).items():
                 done[ours[i][0]] = {"gh": rows[j]["gh"], "ga": rows[j]["ga"], "status": rows[j]["st"]}
         playing = {m["league"] for m in matches}
-        old = sorted((k for k in codes if k in playing and (now - comps.get(k, {}).get("at", 0) > REFRESH or "avg" not in comps[k])), key=lambda k: comps.get(k, {}).get("at", 0))
+        old = sorted((k for k in codes if k in playing and (now - comps.get(k, {}).get("at", 0) > REFRESH or "facts" not in comps[k])), key=lambda k: comps.get(k, {}).get("at", 0))
         for k in old[:PER_RUN]:
             rows = _get(key, f"/competitions/{codes[k]}/matches", calls)
-            comps[k] = {"at": now_ms(), "teams": _table(rows), "avg": _avg(rows),
-                        "next": [{f: r[f] for f in ("k", "h", "a")} for r in rows if now - 3 * H < r["k"] < now + 9 * 24 * H]}
+            comps[k] = {"at": now_ms(), "teams": _table(rows), "avg": _avg(rows), "facts": _facts(rows),
+                        "next": [{f: r[f] for f in ("id", "k", "h", "a")} for r in rows if now - 3 * H < r["k"] < now + 9 * 24 * H]}
             log("football-data", k, len(rows))
     except HttpError as e:
         cache["error"] = f"HTTP {e.status}"
@@ -104,3 +114,28 @@ def attach(matches, cache):
             t = [(home_league if k == "ucl" else {}).get(n) or c["teams"].get(n) for n in (r["h"], r["a"])]
             if all(t):
                 ms[i]["stat"] = {"home": t[0], "away": t[1], "avg": c.get("avg")}
+            h2h = (cache.get("h2h") or {}).get(str(r.get("id")))
+            if h2h and h2h.get("rows"):
+                ms[i]["h2h"] = h2h["rows"]
+            ms[i]["fd_id"] = r.get("id")
+
+
+def head2head(key, matches, cache, now, per_run=2):
+    """Прошлые встречи команд для ближайших матчей: не больше двух запросов за запуск, один раз на матч.
+    Сбой здесь не трогает результаты и форму. На шанс не влияет, только показываем."""
+    store = cache.setdefault("h2h", {})
+    for k in [k for k, v in store.items() if now - v["at"] > 10 * 24 * H]:
+        del store[k]
+    if not key or now < max(cache.get("h2h_off", 0), cache.get("retry_at", 0)):
+        return []
+    todo = sorted((m for m in matches if m.get("fd_id") and 0 < m["kickoff"] - now < 36 * H and str(m["fd_id"]) not in store), key=lambda m: m["kickoff"])
+    for m in todo[:per_run]:
+        try:
+            rows = [r for r in _get(key, f"/matches/{int(m['fd_id'])}/head2head?limit=10", [1]) if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None]
+        except HttpError as e:
+            cache["h2h_off"] = now + (H // 2 if e.status == 429 else 24 * H)
+            return [f"встречи команд: HTTP {e.status}"]
+        rows = [{f: r[f] for f in ("k", "h", "a", "gh", "ga")} for r in sorted(rows, key=lambda r: -r["k"])[:6]]
+        store[str(m["fd_id"])] = {"at": now, "rows": rows}
+        m["h2h"] = rows
+    return []

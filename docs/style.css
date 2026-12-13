@@ -413,3 +413,9 @@ input { caret-color: var(--val); }
 .step-n .ico { width: 18px; height: 18px; color: var(--val); }
 .step-t { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .step-t small { display: block; margin-top: 2px; color: var(--mu); font-size: 13px; font-weight: 500; }
+/* вердикт ONIBET AI */
+.vd { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; margin: 0 0 12px; border-radius: 10px; background: var(--s2); border: 1px solid var(--line); font-size: 14px; line-height: 1.4; color: var(--soft); }
+.vd b { flex: none; font-weight: 800; color: var(--amb); }
+.vd.yes { background: var(--val-dim); border-color: transparent; }
+.vd.yes b { color: var(--val); }
+.card .fold .vd { margin: 10px 0 0; }

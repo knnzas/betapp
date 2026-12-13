@@ -36,17 +36,18 @@ class Bot:
     def setup_menu(self, state):
         if not (self.token and self.chat_id and self.app_url):
             return
-        if state.get("menu_url") == self.app_url and state.get("menu_v") == 2:
+        if state.get("menu_url") == self.app_url and state.get("menu_v") == 3:
             return
         try:
             self.call("setChatMenuButton", {"chat_id": self.chat_id, "menu_button": {
                 "type": "web_app", "text": "Ставки", "web_app": {"url": self.app_url}}})
             self.call("setMyCommands", {"commands": [
                 {"command": "today", "description": "Подборка на сегодня (ответ в течение 15 мин)"},
+                {"command": "value", "description": "Есть ли сейчас выгодные ставки"},
                 {"command": "quiet", "description": "Не писать по ходу матчей купона"},
                 {"command": "loud", "description": "Снова писать по ходу матчей купона"},
                 {"command": "start", "description": "Открыть приложение"}]})
-            state["menu_url"], state["menu_v"] = self.app_url, 2
+            state["menu_url"], state["menu_v"] = self.app_url, 3
         except HttpError as e:
             log("telegram menu error", e.status)
 
@@ -106,6 +107,8 @@ class Bot:
                           "Я отвечаю не сразу, а при обновлении данных — раз в 15 минут.")
             elif text.startswith("/today"):
                 cmds.add("today")
+            elif text.startswith("/value"):
+                cmds.add("value")
             elif text.startswith("/quiet") or text.startswith("/loud"):
                 state["quiet"] = text.startswith("/quiet")
                 self.send("Хорошо, по ходу матчей купона не пишу. Вернуть: /loud" if state["quiet"] else

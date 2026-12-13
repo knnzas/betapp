@@ -28,7 +28,7 @@ def previous():
 
 
 def todo(data, prev, now):
-    """Выгодные цены без разбора — всегда; ставки дня и громкие матчи — только утром (до 14:00)."""
+    """Выгодные цены без разбора — всегда; громкие матчи — только утром (до 14:00), ставки дня — утром и за 4 часа до игры."""
     if now - data.get("generated_at", 0) > 6 * H:
         return []
     done = prev.get("matches") or {}
@@ -40,6 +40,11 @@ def todo(data, prev, now):
         today = {mid for mid, _ in data.get("daily", [])}
         loud = [m for m in soon if not m.get("pick") and (m["id"] in today or m["league"] in TOP)]
         loud.sort(key=lambda m: m["id"] not in today)
+    else:   # ставки дня смотрим ещё раз ближе к игре: к этому времени известны травмы, а иногда и составы
+        taken, today = {m["id"] for m in picks}, {mid for mid, _ in data.get("daily", [])}
+        loud = [m for m in soon if m["id"] in today and m["id"] not in taken and m["kickoff"] - now < 4 * H
+                and now - ((done.get(str(m["id"])) or {}).get("at") or 0) > 5 * H]
+        loud.sort(key=lambda m: m["kickoff"])
     return picks[:12] + loud
 
 
