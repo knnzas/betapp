@@ -28,7 +28,7 @@ def previous():
 
 
 def todo(data, prev, now):
-    """Ставки без разбора — всегда; громкие матчи без ставки — только утром (до 14:00)."""
+    """Выгодные цены без разбора — всегда; ставки дня и громкие матчи — только утром (до 14:00)."""
     if now - data.get("generated_at", 0) > 6 * H:
         return []
     done = prev.get("matches") or {}
@@ -37,11 +37,21 @@ def todo(data, prev, now):
     picks.sort(key=lambda m: m["kickoff"])
     loud = []
     if local_dt(now, data["tz"]).hour < 14:
-        loud = [m for m in soon if not m.get("pick") and m["league"] in TOP]
+        today = {mid for mid, _ in data.get("daily", [])}
+        loud = [m for m in soon if not m.get("pick") and (m["id"] in today or m["league"] in TOP)]
+        loud.sort(key=lambda m: m["id"] not in today)
     return picks[:12] + loud
 
 
-def merge(new, prev, data, now):
+def misses(reviews, prev, data, now):
+    """Вчерашние главные советы, которые не зашли и ещё не объяснены. Только утром, не больше пяти."""
+    if local_dt(now, data["tz"]).hour >= 14:
+        return []
+    done = prev.get("reviews") or {}
+    return [r for r in reviews.get("list", []) if now - r["kickoff"] < 40 * H and r["tips"][0]["res"] == "lost" and str(r["id"]) not in done][:5]
+
+
+def merge(new, prev, data, now, known=()):
     by_id = {str(m["id"]): m for m in data["matches"]}
     out = {}
     for mid, a in (new.get("matches") or {}).items():
@@ -52,24 +62,37 @@ def merge(new, prev, data, now):
     for at, mid, a in sorted(old, key=lambda x: -x[0]):
         if len(out) < MAX_MATCHES:
             out[mid] = {**a, "at": at}
-    return {"generated_at": now, "model": "Claude", "matches": out}
+    rev = {k: {**v, "at": now} for k, v in (new.get("reviews") or {}).items() if k in known and isinstance(v, dict)}
+    for k, v in sorted((prev.get("reviews") or {}).items(), key=lambda x: -(x[1].get("at") or 0)):
+        if k not in rev and len(rev) < 40:
+            rev[k] = v
+    return {"generated_at": now, "model": "Claude", "matches": out, "reviews": rev, "lessons": new.get("lessons") or prev.get("lessons") or []}
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     data, prev, now = load_json(DATA_DIR / "matches.json", {"matches": []}), previous(), now_ms()
+    reviews = load_json(DATA_DIR / "reviews.json", {})
     if sys.argv[1] == "todo":
-        items = todo(data, prev, now)
-        if not items:
+        items, bad = todo(data, prev, now), misses(reviews, prev, data, now)
+        if not items and not bad:
             print("НЕЧЕГО_РАЗБИРАТЬ")
         for m in items:
             p = m.get("pick")
             print(json.dumps({"id": m["id"], "league": m["league_name"], "home": m["home"], "away": m["away"],
                               "kickoff_baku": local_dt(m["kickoff"], data["tz"]).strftime("%Y-%m-%d %H:%M"),
                               "pick": p and {k: p[k] for k in ("label", "odds", "p", "ev", "confidence", "reasons")},
-                              "stat": m.get("stat") if p else None}, ensure_ascii=False))
+                              "tips": [{f: t[f] for f in ("k", "label", "odds", "p")} for t in m.get("tips") or []],
+                              "stat": {s: {f: m["stat"][s][f] for f in ("form", "pos", "gf", "ga")} for s in ("home", "away")} if m.get("stat") else None},
+                             ensure_ascii=False))
+        for r in bad:
+            print(json.dumps({"review": str(r["id"]), "league": r["league"], "home": r["home"], "away": r["away"],
+                              "date": local_dt(r["kickoff"], data["tz"]).strftime("%Y-%m-%d"), "score": f"{r['gh']}:{r['ga']}",
+                              "tip": r["tips"][0], "text": r["text"]}, ensure_ascii=False))
+        if items or bad:
+            print(json.dumps({"lessons": prev.get("lessons") or []}, ensure_ascii=False))
     elif sys.argv[1] == "save":
         with open(sys.argv[2], encoding="utf-8") as f:
-            res = merge(json.load(f), prev, data, now)
+            res = merge(json.load(f), prev, data, now, {str(r["id"]) for r in reviews.get("list", [])})
         save_json(DATA_DIR / "claude.json", res, pretty=True)
         print("сохранено разборов:", len(res["matches"]))

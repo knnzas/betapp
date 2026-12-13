@@ -63,6 +63,39 @@ def _parse_markets(ev):
     return markets
 
 
+# Подтип ставки на misli -> (наш рынок, исходы по номерам). Берём только то, что можно проверить по счёту матча.
+OU2 = {1: "U", 2: "O"}
+FULL = {
+    1: ("1x2", {1: "1", 2: "X", 3: "2"}), 92: ("dc", {1: "1X", 2: "12", 3: "X2"}), 696: ("dnb", {1: "1", 2: "2"}), 100: ("hc", {1: "1", 3: "2"}),
+    785: ("ou", OU2), 603: ("hou", OU2), 604: ("aou", OU2), 89: ("btts", {1: "Y", 2: "N"}), 4: ("rng", {1: "0-1", 2: "2-3", 3: "4-5", 4: "6-99"}),
+    7: ("ro", {1: "1U", 2: "XU", 3: "2U", 4: "1O", 5: "XO", 6: "2O"}), 698: ("rb", {1: "1Y", 2: "1N", 3: "XY", 4: "XN", 5: "2Y", 6: "2N"}),
+    700: ("ob", {1: "OY", 2: "UY", 3: "ON", 4: "UN"}), 731: ("or", {1: "1U"}), 732: ("or", {1: "1O"}), 733: ("or", {1: "2U"}), 734: ("or", {1: "2O"}),
+    735: ("or", {1: "XU"}), 736: ("or", {1: "XO"}), 643: ("hwn", {1: "Y"}), 644: ("awn", {1: "Y"}),
+}
+LINED = ("hc", "ou", "hou", "aou", "ro", "ob", "or")
+
+
+def fetch_full(event_id):
+    """Все ставки одного матча: [(рынок, линия, исход, коэффициент, как называется на misli)]."""
+    data, _ = http_json(f"{BASE}/event/{event_id}/single", HEADERS)
+    out = []
+    for q in (data.get("data") or {}).get("m") or []:
+        market, outs = FULL.get(q.get("st"), (None, {}))
+        if not market or q.get("s") != 1 or (q["st"] == 1) != (q.get("t") == 1):
+            continue
+        line = None
+        if market in LINED:
+            try:
+                line = float(str(q.get("ov")).replace(",", "."))
+            except ValueError:
+                continue
+        for o in q.get("o", []):
+            if o.get("on") in outs and (o.get("od") or 0) > 1.01:
+                name = " ".join(str(q.get("n", "")).replace("{0}", "").split())
+                out.append((market, line, outs[o["on"]], round(float(o["od"]), 2), f"{name} → {' '.join(str(o.get('n', '')).split())}"))
+    return out
+
+
 def fetch(leagues, days_ahead):
     comps = _competitions()
     data, _ = http_json(f"{BASE}/event/0?sportType=SOCCER&betType=PRE_EVENT", HEADERS, timeout=60)

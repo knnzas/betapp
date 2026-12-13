@@ -20,9 +20,10 @@ def _match(x):
 
 
 def _table(rows):
-    """Из сыгранных матчей сезона: очки, место, форма и голы за последние 5 игр."""
+    """Из сыгранных матчей сезона: очки, место, форма и голы за последние 5 игр, счёт последних 8, [игры, забито, пропущено] дома (H) и в гостях (A)."""
     t = {}
-    for r in sorted((r for r in rows if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None), key=lambda r: r["k"]):
+    played = sorted((r for r in rows if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None), key=lambda r: r["k"])
+    for r in played:
         for me, gf, ga in ((r["h"], r["gh"], r["ga"]), (r["a"], r["ga"], r["gh"])):
             t.setdefault(me, []).append((gf, ga))
     out = {}
@@ -30,10 +31,19 @@ def _table(rows):
         last = gs[-5:]
         out[name] = {"pl": len(gs), "pts": sum(3 if f > a else f == a for f, a in gs), "gd": sum(f - a for f, a in gs), "gs": sum(f for f, _ in gs),
                      "form": "".join("W" if f > a else "L" if f < a else "D" for f, a in last),
+                     "last": [list(x) for x in gs[-8:]],
+                     **{side: [sum(r[me] == name for r in played), sum(r[f] for r in played if r[me] == name), sum(r[a] for r in played if r[me] == name)]
+                        for side, me, f, a in (("H", "h", "gh", "ga"), ("A", "a", "ga", "gh"))},
                      "gf": round(sum(f for f, _ in last) / len(last), 1), "ga": round(sum(a for _, a in last) / len(last), 1)}
     for i, name in enumerate(sorted(out, key=lambda n: (-out[n]["pts"], -out[n]["gd"], -out[n]["gs"], n))):
         out[name]["pos"] = i + 1
     return out
+
+
+def _avg(rows):
+    """Сколько в среднем забивают в этой лиге хозяева и гости."""
+    done = [r for r in rows if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None]
+    return [round(sum(r[k] for r in done) / len(done), 3) for k in ("gh", "ga")] if len(done) >= 20 else None
 
 
 def _get(key, path, calls):
@@ -63,10 +73,10 @@ def update(key, leagues, matches, waiting, cache, now):
             for i, j in match_events(ours, rows, lambda x: (x[1]["kickoff"], x[1]["home"], x[1]["away"]), lambda r: (r["k"], r["h"], r["a"])).items():
                 done[ours[i][0]] = {"gh": rows[j]["gh"], "ga": rows[j]["ga"], "status": rows[j]["st"]}
         playing = {m["league"] for m in matches}
-        old = sorted((k for k in codes if k in playing and now - comps.get(k, {}).get("at", 0) > REFRESH), key=lambda k: comps.get(k, {}).get("at", 0))
+        old = sorted((k for k in codes if k in playing and (now - comps.get(k, {}).get("at", 0) > REFRESH or "avg" not in comps[k])), key=lambda k: comps.get(k, {}).get("at", 0))
         for k in old[:PER_RUN]:
             rows = _get(key, f"/competitions/{codes[k]}/matches", calls)
-            comps[k] = {"at": now_ms(), "teams": _table(rows),
+            comps[k] = {"at": now_ms(), "teams": _table(rows), "avg": _avg(rows),
                         "next": [{f: r[f] for f in ("k", "h", "a")} for r in rows if now - 3 * H < r["k"] < now + 9 * 24 * H]}
             log("football-data", k, len(rows))
     except HttpError as e:
@@ -93,4 +103,4 @@ def attach(matches, cache):
             # в Лиге чемпионов форму берём из домашнего чемпионата
             t = [(home_league if k == "ucl" else {}).get(n) or c["teams"].get(n) for n in (r["h"], r["a"])]
             if all(t):
-                ms[i]["stat"] = {"home": t[0], "away": t[1]}
+                ms[i]["stat"] = {"home": t[0], "away": t[1], "avg": c.get("avg")}

@@ -69,7 +69,7 @@ def fake_http_json(url, headers=None, timeout=30, retries=2):
                 h, a = ({"name": ENG.get(m[s], m[s]), "shortName": ENG.get(m[s], m[s])} for s in ("home", "away"))
                 iso = lambda ms: datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 out.append({"utcDate": iso(m["kickoff"]), "status": "TIMED", "homeTeam": h, "awayTeam": a, "score": {"fullTime": {"home": None, "away": None}}})
-                for n, sc in enumerate(((2, 0), (1, 1), (0, 3))):
+                for n, sc in enumerate(((2, 0), (1, 1), (0, 3)) * 3):
                     out.append({"utcDate": iso(m["kickoff"] - (n + 10) * 86400000), "status": "FINISHED", "homeTeam": h, "awayTeam": a,
                                 "score": {"duration": "REGULAR", "fullTime": {"home": sc[0], "away": sc[1]}}})
         return {"matches": out}, {}
@@ -178,11 +178,10 @@ if __name__ == "__main__":
     import coupon
     six = 1797076800000  # 12.12.2026 16:00 по Баку
     def game(i, p, hour=20, **kw):
-        outs = [{"key": "1", "odds": round(0.95 / p, 2), "fair_p": p, "ev": -0.05 - i / 1000}, {"key": "X", "odds": 4.0, "fair_p": 0.2, "ev": -0.01},
-                {"key": "2", "odds": 4.0, "fair_p": 0.8 - p, "ev": -0.1}]
-        return {"id": i, "league": "epl", "home": f"H{i}", "away": f"A{i}", "kickoff": six + (hour - 16) * 3600 * 1000, "mbs": 1, "has_fair": True, "line_old": False,
-                "markets": [{"key": "1x2", "outcomes": outs}], **kw}
-    gs = [game(i, 0.55) for i in range(10)] + [game(20, 0.55, line_old=True), game(21, 0.55, 17), game(22, 0.55, mbs=6)]
+        t = {"k": "1x2:1:", "m": "1x2", "l": None, "o": "1", "label": f"Победа H{i}", "az": "", "odds": round(0.95 / p, 2), "p": p, "ev": -0.05 - i / 1000,
+             "fam": ("res", "tot", "btts")[i % 3]}
+        return {"id": i, "league": "epl", "home": f"H{i}", "away": f"A{i}", "kickoff": six + (hour - 16) * 3600 * 1000, "mbs": 1, "has_fair": True, "tips_at": 1, "tips": [t], **kw}
+    gs = [game(i, 0.55) for i in range(10)] + [game(20, 0.55, tips_at=None), game(21, 0.55, 17), game(22, 0.55, mbs=6)]
     cp = {"list": []}
     assert coupon.build(cp, gs, six - 1, 4) == [] and coupon.build({"list": []}, gs[:7], six, 4) == []  # рано; мало выбора
     calm, risky = coupon.build(cp, gs, six, 4)
@@ -210,7 +209,7 @@ if __name__ == "__main__":
     was = coupon.snapshot(cp)
     coupon.track(cp, lv, {"5": fin["5"]}, ko + 2)
     items = coupon.news(cp, was)
-    assert len(items) == 1 and "H5 — A5 1:1: не зашёл\nКупон сгорел." in coupon.text_news(items, str)
+    assert len(items) == 1 and "H5 — A5 1:1: не зашёл\n     Победа H5\nКупон сгорел." in coupon.text_news(items, str)
     was = coupon.snapshot(cp)
     assert len(was) == 1  # о сгоревшем купоне больше не пишем
     assert risky["result"] == "lost" and not coupon.finished_days(cp)  # проиграл, но матчи ещё идут
@@ -219,6 +218,63 @@ if __name__ == "__main__":
     assert calm["result"] == "won" and calm["final"] == 2.99 and calm["profit"] == 1.99  # отменённый матч = 1
     assert list(coupon.finished_days(cp)) == ["2026-12-12"] and not coupon.playing(cp, ko + 3) and coupon.due(cp, {}, over) == []
     assert coupon.totals(cp) == {"calm": {"n": 1, "won": 1, "profit": 1.99}, "risky": {"n": 1, "won": 0, "profit": -1.0}}
+    same = [dict(g, tips=[dict(g["tips"][0], fam="res")]) for g in gs]
+    assert len(coupon.build({"list": []}, same, six, 4)) == 2  # все ставки одного вида: купон всё равно собирается
+    mixed = coupon._choose([(g, g["tips"][0]) for g in same[:4] + gs[4:6]], "calm", set())
+    assert len({o["fam"] for _, o in mixed}) > 1  # но если есть выбор, одного вида не больше двух
+    # разбор матча по всем ставкам misli
+    import tips, review
+    real = misli.http_json
+    misli.http_json = lambda url, h=None, timeout=30: ({"data": {"m": [
+        {"st": 1, "t": 1, "s": 1, "n": "ON", "o": [{"on": 1, "n": "H", "od": 1.8}, {"on": 2, "n": "X", "od": 3.6}, {"on": 3, "n": "A", "od": 4.2}]},
+        {"st": 1, "t": 2, "s": 1, "n": "чужая", "o": [{"on": 1, "n": "?", "od": 9}]}, {"st": 89, "t": 2, "s": 0, "n": "закрыта", "o": [{"on": 1, "n": "?", "od": 9}]},
+        {"st": 604, "t": 2, "s": 1, "ov": "1,5", "n": "QK A/Ü 1,5", "o": [{"on": 1, "n": "ALT 1,5", "od": 1.5}, {"on": 2, "n": "ÜST 1,5", "od": 1}]},
+        {"st": 5052, "t": 2, "s": 1, "n": "игрок", "o": [{"on": 1, "n": "?", "od": 2}]}]}}, {})
+    assert misli.fetch_full(1) == [("1x2", None, "1", 1.8, "ON → H"), ("1x2", None, "X", 3.6, "ON → X"), ("1x2", None, "2", 4.2, "ON → A"),
+                                   ("aou", 1.5, "U", 1.5, "QK A/Ü 1,5 → ALT 1,5")]
+    misli.http_json = real
+    ck = tips.check
+    assert ck("hc", "1", -1.0, 2, 0) and not ck("hc", "1", -1.0, 1, 0) and ck("hc", "2", 1.0, 0, 2) and not ck("hc", "2", 1.0, 0, 1) and ck("hc", "2", -2.0, 1, 0)
+    assert ck("dnb", "1", None, 1, 1) is None and ck("ou", "O", 3.0, 2, 1) is None and ck("aou", "O", 1.5, 0, 2) and not ck("hou", "U", 0.5, 1, 0)
+    assert ck("ro", "1O", 2.5, 2, 1) and not ck("ro", "1O", 2.5, 2, 0) and ck("or", "XU", 2.5, 2, 0) and not ck("or", "XU", 2.5, 3, 0)
+    assert ck("rb", "2N", None, 0, 1) and ck("ob", "UY", 2.5, 1, 1) and ck("rng", "6-99", None, 4, 3) and ck("hwn", "Y", None, 1, 0) and not ck("awn", "Y", None, 1, 2)
+    assert tips.label("hc", "1", -1.0, "H", "A") == "H победит с разницей 2+" and tips.label("hc", "2", -2.0, "H", "A") == "A не проиграет с разницей 2+"
+    assert tips.label("hc", "2", -1.0, "H", "A") == "A не проиграет" == tips.label("dc", "X2", None, "H", "A") and tips.label("aou", "U", 1.5, "H", "A") == "A забьёт не больше 1"
+    g = tips.grid(1.7, 1.1, -0.05)
+    assert abs(sum(map(sum, g)) - 1) < 1e-9 and tips.chance(g, "dnb", "1", None)[1] > 0.2
+    p3 = [tips.chance(g, "1x2", o, None)[0] for o in "1X2"]
+    back = tips.fit(p3, {x: tips.chance(g, "ou", "O", x)[0] for x in (1.5, 2.5, 3.5)}, tips.chance(g, "btts", "Y", None)[0])
+    assert abs(back[0] - 1.7) < 0.05 and abs(back[1] - 1.1) < 0.05, back   # из шансов восстановили те же голы
+    assert tips.blend([2.0, 1.0, 0], [9.0, 1.0], 0.2)[0] == 2.0 * 1.35 ** 0.2 and tips.blend([2.0, 1.0, 0], None, 0.2) == [2.0, 1.0]
+    adv = [m for m in data["matches"] if m.get("tips")]
+    assert len(adv) > 30 and any(m["goals"]["st"] for m in adv) and any(m["tips_at"] for m in adv), "советы не собрались"
+    assert all(len({t["fam"] for t in m["tips"]}) == len(m["tips"]) and t["ev"] <= tips.MAX_EV and 1.4 <= t["odds"] <= 2.6 for m in adv for t in m["tips"])
+    fams = [next(t for m in adv if m["id"] == i for t in m["tips"] if t["k"] == k)["fam"] for i, k in data["daily"]]
+    assert fams and all(fams.count(f) <= 2 for f in fams)
+    stat = {"home": {"last": [[2, 1], [0, 0]], "form": "WD", "pos": 1}, "away": {"last": [[3, 0], [1, 1], [0, 2]], "form": "WDL", "pos": 2}}
+    assert tips.past("1x2", "2", None, stat) == [(0, 2, 0), (1, 3, 0)] and tips.past("ou", "O", 2.0, stat) == [(1, 2, 0), (1, 3, 2)] and tips.support(None) == 0.5
+    assert "в 0 из 2 последних игр H и в 1 из 3 игр A. Это немного" in tips.why("1x2", "2", None, {"home": "H", "away": "A", "stat": stat}, [1, 1])
+    # работа над ошибками
+    def advice(p=0.55, res=None, k="ou:O:2.5", goals=(1.6, 1.2), st=None):
+        t = {"k": k, "m": "ou", "l": 2.5, "o": "O", "label": "Больше 2.5 голов", "odds": 1.8, "p": p, "fam": "tot"}
+        return {"id": 1, "league_name": "L", "home": "H", "away": "A", "kickoff": 1000, "tips": [t], "goals": {"mk": [*goals, 0], "st": st, "p": list(goals)}}
+    rv = {}
+    review.record(rv, [advice()], 10)
+    review.record(rv, [advice(p=0.9)], 1000)  # матч начался: совет уже не меняем
+    review.settle(rv, {"1": {"status": "FT", "gh": 1, "ga": 1}}, 2000)
+    r1 = rv["rows"]["1"]
+    assert r1["tips"][0]["res"] == "lost" and r1["tips"][0]["p"] == 0.55 and "Не хватило одного гола" in r1["text"]
+    assert review.learn(rv)["w"] == 0.2 and 0.98 < review.learn(rv)["k"]["tot"] < 1 and review.lessons(rv, review.learn(rv)) == []
+    review.record(rv, [dict(advice(), id=2)], 10)
+    review.settle(rv, {"2": {"status": "PST", "gh": None, "ga": None}}, 2000)
+    assert "2" not in rv["rows"]
+    many = {"rows": {}}
+    review.record(many, [dict(advice(st=[2.6, 1.9]), id=i) for i in range(60)], 10)
+    review.settle(many, {str(i): {"status": "FT", "gh": 0 if i % 3 else 3, "ga": 0} for i in range(60)}, 2000)
+    ln = review.learn(many)  # голов мало, статистика ждала много: вес вниз, шанс на тоталы вниз
+    assert ln["w"] < 0.2 and ln["k"]["tot"] < 0.95 and len(review.lessons(many, ln)) == 2, (ln, review.lessons(many, ln))
+    sm = review.summary(many, ln, 2000)
+    assert sm["main"]["n"] == 60 and sm["main"]["won"] == 20 and len(sm["list"]) == 40 and "20 из 60" in review.text_day(many, 2000, str)
     # живой счёт misli и итоги The Odds API
     misli.http_json = lambda *a, **k: ({"data": {"e": [{"i": 1, "sc": {"s": "SECOND_HALF", "min": 70, "ht": {"r": 2}, "at": {"r": 0}}}, {"i": 2},
                                                        {"i": 3, "sc": {"s": "EXTRA_TIME", "min": 95, "ht": {"r": 2}, "at": {"r": 2}}}]}}, {})
@@ -272,6 +328,13 @@ if __name__ == "__main__":
     two = analyst.merge({"matches": {b: {"verdict": "bet"}}}, one, d, noon + 1)
     assert set(two["matches"]) == {a, b} and two["matches"][a]["at"] == noon and analyst.todo(d, two, noon) == []
     assert clean(two)["matches"][a]["at"] == noon and clean(two)["matches"][a]["for_pick"] == pm[0]["pick"]["key"]
+    miss = {"list": [{"id": 5, "kickoff": noon - 20 * 3600 * 1000, "tips": [{"res": "lost"}]}, {"id": 6, "kickoff": noon - 20 * 3600 * 1000, "tips": [{"res": "won"}]}]}
+    am = noon - 5 * 3600 * 1000
+    assert [r["id"] for r in analyst.misses(miss, {}, d, am)] == [5] and analyst.misses(miss, {}, d, noon) == [] and analyst.misses(miss, {"reviews": {"5": {}}}, d, am) == []
+    three = analyst.merge({"matches": {}, "reviews": {"5": {"why": "Красная карточка"}, "99": {"why": "нет такого"}}, "lessons": ["раз"]}, {}, d, am, {"5"})
+    four = clean(analyst.merge({"matches": {}}, three, d, am + 1, {"5"}))
+    assert four["reviews"] == {"5": {"why": "Красная карточка", "at": am}} and four["lessons"] == ["раз"]
+    assert clean({"matches": {}, "reviews": {"x": {"why": "a"}, "1": 5}, "lessons": [1, "", "ок"]})["lessons"] == ["ок"]
     bad = {"generated_at": float("nan"), "matches": {a: {"verdict": "skip", "points": {"x": 1}, "sources": 5, "confidence": float("inf"),
                                                          "p": {"1": float("nan"), "X": 0.3, "2": 0.3}}}}
     assert clean(bad)["matches"][a]["points"] == [] and clean({"matches": [1]})["matches"] == {}

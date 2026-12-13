@@ -48,6 +48,8 @@ def clean(raw):
             item["at"] = int(m["at"])
         if isinstance(m.get("for_pick"), str):  # к какой ставке относится вердикт
             item["for_pick"] = text(m["for_pick"], 30)
+        if isinstance(m.get("best"), str):  # какой из советов приложения Claude считает лучшим
+            item["best"] = text(m["best"], 30)
         try:
             c = int(m.get("confidence", 0))
             if 1 <= c <= 3:
@@ -73,6 +75,10 @@ def clean(raw):
                 if u:
                     item["sources"].append({"title": text(src.get("title") or u, 160), "url": u})
         out["matches"][str(mid)] = item
+    rev = raw.get("reviews") if isinstance(raw.get("reviews"), dict) else {}
+    out["reviews"] = {str(k): {"why": text(v.get("why", ""), 500), "at": int(v["at"]) if num(v.get("at")) else 0}
+                      for k, v in list(rev.items())[:40] if str(k).isdigit() and isinstance(v, dict) and text(v.get("why", ""), 500)}
+    out["lessons"] = [text(x, 220) for x in items(raw.get("lessons"))[:8] if isinstance(x, str) and x.strip()]
     return out
 
 

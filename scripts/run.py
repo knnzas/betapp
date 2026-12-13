@@ -12,8 +12,10 @@ import footballdata  # noqa: E402
 import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
+import review  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
+import tips  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
                     now_ms, save_json)
 from telegram import Bot, esc  # noqa: E402
@@ -38,7 +40,12 @@ def fmt_pick_line(m, tz):
     t = local_dt(m["kickoff"], tz).strftime("%d.%m %H:%M")
     stars = "★" * p["confidence"] + "☆" * (3 - p["confidence"])
     return (f"<b>{esc(m['home'])} — {esc(m['away'])}</b>\n{t} · {esc(m['league_name'])}\n"
-            f"➜ {esc(p['label'])}, коэф. <b>{p['odds']:.2f}</b>, справедливо {1 / p['p']:.2f} {stars}")
+            f"➜ {esc(p['label'])}, коэф. <b>{p['odds']:.2f}</b>, шанс {p['p'] * 100:.0f}% {stars}")
+
+
+def fmt_tip(m, t, tz):
+    return (f"{local_dt(m['kickoff'], tz).strftime('%H:%M')} <b>{esc(m['home'])} — {esc(m['away'])}</b>\n"
+            f"➜ {esc(t['label'])}, коэф. <b>{t['odds']:.2f}</b>, шанс {t['p'] * 100:.0f}%")
 
 
 BIG = ("ucl", "epl", "laliga", "seriea", "bundesliga", "ligue1", "uel", "turkey", "azerbaijan")
@@ -188,6 +195,13 @@ def run(state):
         for m in matches:
             m["pick"] = None
 
+    # лучшие ставки каждого матча из полного списка misli; расчёт подстроен по прошлым промахам
+    reviews = load_json(STATE_DIR / "reviews.json", {"rows": {}})
+    if status["misli"]["ok"]:
+        errors += tips.update(matches, prev, review.learn(reviews), now, misli.fetch_full)
+        review.record(reviews, matches, now)
+    today = tips.daily(matches, now) if status["misli"]["ok"] else []
+
     # 4) итоги матчей купона, которых ещё нет: спрашиваем The Odds API по лигам (это тратит лимит)
     has_fd = {lg["key"] for lg in cfg["leagues"] if lg.get("fd")} if status["footballdata"]["ok"] else set()
     need = {}
@@ -262,6 +276,7 @@ def run(state):
     if misli_ok:
         accuracy.record(forecasts, matches, claude, now)
     accuracy.settle(forecasts, results, now)
+    review.settle(reviews, results, now)
 
     # купон вечера: сначала счёт уже собранных, потом новый (раз в день)
     before = coupon.snapshot(coupons)
@@ -293,7 +308,7 @@ def run(state):
         if abs(drop) >= cfg.get("odds_move_alert", 0.07):
             arrow = "📉 падает" if drop > 0 else "📈 растёт"
             still = h.get("ev_close")
-            tail = (f"Перевес сейчас: {still * 100:+.1f}%." if still is not None else "")
+            tail = ("Цена всё ещё хорошая." if still > 0 else "Ставить уже невыгодно.") if still is not None else ""
             if bot.send(f"{arrow} коэффициент\n<b>{esc(h['home'])} — {esc(h['away'])}</b>\n{esc(h['label'])}: "
                         f"{h['odds_first']:.2f} → <b>{h['odds_close']:.2f}</b>. {tail}"):
                 notified[f"mv:{h['key']}:{h['outcome']}"] = now
@@ -316,12 +331,14 @@ def run(state):
         soon = [m for m in fresh if m["kickoff"] - now < 24 * H]
         soon.sort(key=lambda m: -m["pick"]["ev"] * m["pick"]["confidence"])
         y = [h for h in history["picks"] if h.get("result") and h["result"] != "void" and now - h["kickoff"] < 30 * H]
-        lines = [f"☀️ <b>Подборка на {loc.strftime('%d.%m')}</b>"]
+        lines = [f"☀️ <b>Ставки на {loc.strftime('%d.%m')}</b>"]
+        lines += [fmt_tip(m, t, tz) for m, t in today] or ["Подходящих матчей на ближайшие часы нет."]
         if soon:
-            lines += [fmt_pick_line(m, tz) for m in soon[:5]]
-            lines.append("Ставка может проиграть. Сумма по твоим настройкам есть в приложении.")
-        else:
-            lines.append("Выгодных цен пока нет. Если появятся, напишу.")
+            lines.append("🎯 <b>Цена выше обычной</b>")
+            lines += [fmt_pick_line(m, tz) for m in soon[:3]]
+        if today or soon:
+            lines.append("Почему именно так, смотри в приложении. Любая ставка может проиграть.")
+        lines += [x for x in (review.text_day(reviews, now, esc),) if x]
         lines += digest(matches, claude, forecasts, now, tz)
         if y:
             pr = sum(h.get("profit", 0) for h in y)
@@ -346,6 +363,7 @@ def run(state):
         "leagues": [{"key": lg["key"], "name": lg["name"], "sharp": bool(lg.get("odds_api"))} for lg in cfg["leagues"]],
         "settings": {k: cfg[k] for k in ("min_ev", "min_prob", "max_odds")},
         "source_names": {**accuracy.NAMES, **sources.NAMES},
+        "daily": [[m["id"], t["k"]] for m, t in today],
         "matches": matches,
     }
     save_json(DATA_DIR / "matches.json", out)
@@ -358,6 +376,8 @@ def run(state):
     save_json(DATA_DIR / "accuracy.json", accuracy.summary(forecasts, {**accuracy.NAMES, **sources.NAMES}, now))
     save_json(STATE_DIR / "forecasts.json", forecasts)
     save_json(STATE_DIR / "sources.json", src_cache)
+    save_json(STATE_DIR / "reviews.json", reviews)
+    save_json(DATA_DIR / "reviews.json", review.summary(reviews, review.learn(reviews), now))
     if not (DATA_DIR / "claude.json").exists():
         save_json(DATA_DIR / "claude.json", {"generated_at": None, "matches": {}}, pretty=True)
     save_json(STATE_DIR / "sharp_cache.json", sharp_cache)

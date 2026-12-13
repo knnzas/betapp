@@ -324,3 +324,16 @@ table.src { width: 100%; border-collapse: collapse; font-size: 13px; }
 .bet .leg { font-size: 13px; }
 .bet .bet-sub + .leg { margin-top: 8px; }
 #cpTop { scroll-margin-top: 92px; }
+
+/* --- советы и разборы --- */
+.tip1 { width: 100%; text-align: left; min-height: 48px; }
+.az { margin: 6px 0 0; }
+.alt-h { margin: 16px 0 2px; color: var(--mu); font-size: 12px; font-weight: 800; }
+.alt { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; text-align: left; border-top: 1px solid var(--line); font-weight: 700; }
+.alt-h + .alt { border-top: 0; }
+.alt small { display: block; color: var(--mu); font-size: 12px; font-weight: 600; }
+.alt b { font-size: 17px; }
+.fold.in.alt-w { margin-top: 0; padding-top: 0; border-top: 0; }
+.rev { padding: 10px 14px; margin-bottom: 8px; }
+.rev-t { font-size: 14px; font-weight: 700; }
+.rev-t small { display: block; color: var(--mu); font-size: 12px; font-weight: 600; }

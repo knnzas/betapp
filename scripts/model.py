@@ -134,9 +134,8 @@ def analyze(match, sharp_ev, sharp_age_ms, cfg):
     _, mk, o, q, kelly = best
     conf = 1
     reasons = []
-    reasons.append(f"misli.az даёт коэффициент {o['odds']:.2f}. По линии {o['src']} честная вероятность "
-                   f"{pct(o['fair_p'])}, то есть честный коэффициент {o['fair_odds']:.2f}. "
-                   f"Перевес в твою пользу: +{o['ev'] * 100:.1f}%.")
+    reasons.append(f"misli.az даёт коэффициент {o['odds']:.2f}. По ценам {o['src']} шанс {pct(o['fair_p'])}, "
+                   f"а misli платит так, будто он {pct(1 / o['odds'])}.")
     if q == 2:
         conf += 1
         reasons.append(f"{o['src']} — самая точная линия в мире (маленькая маржа, принимает крупные ставки профи). "
