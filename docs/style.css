@@ -308,3 +308,19 @@ table.src { width: 100%; border-collapse: collapse; font-size: 13px; }
 .cp-sum b .num { color: var(--tx); font-size: 18px; }
 .cpn p { margin: 8px 0 0; }
 .cp-all { border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* --- свой купон --- */
+.seg.wide button { padding: 8px 4px; }
+.leg.own { grid-template-columns: 1fr 44px; }
+.leg-x { min-height: 44px; color: var(--neg); font-weight: 800; }
+.btn.full { display: block; width: 100%; }
+.btn.add { border-color: var(--tx); }
+.cp-bar { position: fixed; left: 14px; right: 14px; bottom: calc(76px + var(--safe-b)); z-index: 55; display: none; max-width: 612px; margin: 0 auto;
+  min-height: 48px; border-radius: 12px; background: var(--tx); color: var(--bg); font-weight: 800; }
+.cp-bar.on { display: block; }
+.cp-bar.low { bottom: calc(14px + var(--safe-b)); }
+.sheet-body { padding-bottom: calc(84px + var(--safe-b)); }
+.view { padding-bottom: calc(150px + var(--safe-b)); }
+.bet .leg { font-size: 13px; }
+.bet .bet-sub + .leg { margin-top: 8px; }
+#cpTop { scroll-margin-top: 92px; }

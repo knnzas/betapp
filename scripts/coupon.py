@@ -123,6 +123,42 @@ def track(store, live, results, now):
             c.update(result="none", profit=0)
 
 
+def snapshot(store):
+    """Состояние живых купонов до обновления: по нему видно, что изменилось."""
+    return {c["id"]: {g["mid"]: g["state"] for g in c["legs"]} for c in store.get("list", []) if not c["result"]}
+
+
+def news(store, before):
+    """Важные перемены по купонам, которые ещё были живы: [(купон, [матчи])]. Ничья в начале матча новостью не считается."""
+    out = []
+    for c in store.get("list", []):
+        old = before.get(c["id"])
+        if old is None:
+            continue
+        legs = [g for g in c["legs"] if g["state"] != old.get(g["mid"]) and g["state"] not in ("wait", "none")
+                and not (g["state"] == "off" and old.get(g["mid"]) == "wait" and g["score"] == "0:0")]
+        if legs:
+            out.append((c, legs))
+    return out
+
+
+def text_news(items, esc):
+    blocks = []
+    for c, legs in items:
+        lines = [f"<b>{KINDS[c['kind']]['name']} купон</b>"]
+        for g in legs:
+            icon, word = {"won": ("✅", "зашёл"), "lost": ("❌", "не зашёл"), "void": ("↩", "матч отменён"),
+                          "on": ("🟢", "пока заходит"), "off": ("🟡", "пока не заходит")}[g["state"]]
+            score = f" {g['score']}" if g["score"] and g["state"] != "void" else ""
+            lines.append(f"{icon} {esc(g['home'])} — {esc(g['away'])}{score}{' (' + str(g['min']) + '′)' if g['min'] else ''}: {word}")
+        n = len(c["legs"])
+        hit = sum(g["state"] == "won" for g in c["legs"])
+        lines.append({"lost": "Купон сгорел.", "won": f"🎉 Купон зашёл! Коэф. {c.get('final') or c['odds']:.2f}.", "void": "Все матчи отменены, это возврат."}
+                     .get(c["result"], f"Готово {hit} из {n}, купон ещё жив."))
+        blocks.append("\n".join(lines))
+    return "🎫 " + "\n\n".join(blocks)
+
+
 def totals(store):
     out = {}
     for kind in KINDS:

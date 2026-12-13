@@ -142,9 +142,9 @@ def run(state):
         for i, j in mp.items():
             sharp_for[ms[i]["id"]] = (evs[j], now - c["fetched_at"])
 
-    # живой счёт матчей купона (с самой misli, без лимита запросов)
+    # живой счёт (с самой misli): для купона вечера и для своих купонов в приложении
     live = {}
-    if coupon.playing(coupons, now):
+    if coupon.playing(coupons, now) or any(0 <= now - v["kickoff"] < 2.5 * H for v in state.get("known", {}).values()):
         try:
             live = misli.fetch_live()
         except Exception as e:
@@ -264,7 +264,9 @@ def run(state):
     accuracy.settle(forecasts, results, now)
 
     # купон вечера: сначала счёт уже собранных, потом новый (раз в день)
+    before = coupon.snapshot(coupons)
     coupon.track(coupons, live, results, now)
+    coupon_news = coupon.news(coupons, before)
     if misli_ok:
         coupon.build(coupons, matches, now, tz)
 
@@ -300,6 +302,8 @@ def run(state):
     if today_coupons and not notified.get(f"cp:{today_coupons[0]['day']}"):
         if bot.send(coupon.text_new(today_coupons, tz, esc)):
             notified[f"cp:{today_coupons[0]['day']}"] = now
+    if coupon_news and not tg.get("quiet"):  # ночью приходит без звука
+        bot.send(coupon.text_news(coupon_news, esc), silent=loc.hour >= 23 or loc.hour < 9)
     if loc.hour >= 9 or loc.hour < 1:  # ночью не будим, итог придёт утром
         for d, cs in coupon.finished_days(coupons).items():
             if now - max(g["kickoff"] for c in cs for g in c["legs"]) < 4 * 24 * H and not notified.get(f"cpr:{d}"):
@@ -348,6 +352,8 @@ def run(state):
     save_json(DATA_DIR / "results.json", results)
     save_json(DATA_DIR / "history.json", history)
     save_json(DATA_DIR / "stats.json", stats)
+    ours = {int(k) for k in known}
+    save_json(DATA_DIR / "live.json", {"at": now, "m": {str(k): v for k, v in live.items() if k in ours}})
     save_json(DATA_DIR / "coupons.json", {"at": now, "totals": coupon.totals(coupons), "list": coupons["list"]})
     save_json(DATA_DIR / "accuracy.json", accuracy.summary(forecasts, {**accuracy.NAMES, **sources.NAMES}, now))
     save_json(STATE_DIR / "forecasts.json", forecasts)

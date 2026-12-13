@@ -18,11 +18,11 @@ class Bot:
     def call(self, method, payload):
         return http_post_json(API.format(token=self.token, method=method), payload)
 
-    def send(self, text, chat_id=None, button=True):
+    def send(self, text, chat_id=None, button=True, silent=False):
         chat = chat_id or self.chat_id
         if not (self.token and chat):
             return False
-        payload = {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
+        payload = {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True, "disable_notification": silent}
         if button and self.app_url:
             payload["reply_markup"] = {"inline_keyboard": [[{"text": "📊 Открыть приложение", "web_app": {"url": self.app_url}}]]}
         try:
@@ -36,15 +36,17 @@ class Bot:
     def setup_menu(self, state):
         if not (self.token and self.chat_id and self.app_url):
             return
-        if state.get("menu_url") == self.app_url:
+        if state.get("menu_url") == self.app_url and state.get("menu_v") == 2:
             return
         try:
             self.call("setChatMenuButton", {"chat_id": self.chat_id, "menu_button": {
                 "type": "web_app", "text": "Ставки", "web_app": {"url": self.app_url}}})
             self.call("setMyCommands", {"commands": [
-                {"command": "today", "description": "Подборка на сегодня (ответ в течение 30 мин)"},
+                {"command": "today", "description": "Подборка на сегодня (ответ в течение 15 мин)"},
+                {"command": "quiet", "description": "Не писать по ходу матчей купона"},
+                {"command": "loud", "description": "Снова писать по ходу матчей купона"},
                 {"command": "start", "description": "Открыть приложение"}]})
-            state["menu_url"] = self.app_url
+            state["menu_url"], state["menu_v"] = self.app_url, 2
         except HttpError as e:
             log("telegram menu error", e.status)
 
@@ -99,11 +101,15 @@ class Bot:
             if chat != self.chat_id:  # посторонних молча игнорируем
                 continue
             if text.startswith("/start"):
-                self.send("Готово! Я присылаю: утреннюю подборку в 10:00, новые value-ставки, выход составов и резкие "
-                          "движения коэффициентов. Приложение открывается кнопкой ниже или «Ставки» в меню. "
-                          "Я отвечаю не сразу, а при обновлении данных — раз в 30 минут.")
+                self.send("Готово! Я присылаю: утреннюю подборку в 10:00, выгодные цены, купон вечера и новости по ходу его матчей. "
+                          "Не нужны новости по ходу матчей? Отправь /quiet. Приложение открывается кнопкой ниже или «Ставки» в меню. "
+                          "Я отвечаю не сразу, а при обновлении данных — раз в 15 минут.")
             elif text.startswith("/today"):
                 cmds.add("today")
+            elif text.startswith("/quiet") or text.startswith("/loud"):
+                state["quiet"] = text.startswith("/quiet")
+                self.send("Хорошо, по ходу матчей купона не пишу. Вернуть: /loud" if state["quiet"] else
+                          "Буду писать, когда в матчах купона что-то меняется. Отключить: /quiet", button=False)
         return cmds
 
 

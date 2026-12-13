@@ -195,16 +195,27 @@ if __name__ == "__main__":
     assert not coupon.playing(cp, ko - 1) and coupon.playing(cp, ko)
     lv = {i: {"gh": 1, "ga": 0, "min": 60} for i in range(8)}
     lv[1] = {"gh": 0, "ga": 0, "min": 60}
+    was = coupon.snapshot(cp)
     coupon.track(cp, lv, {}, ko + 1)
+    items = coupon.news(cp, was)
+    assert [[g["mid"] for g in legs] for _, legs in items] == [[0, 2], [3, 4, 5, 6, 7]]  # 0:0 в начале — не новость
+    assert "H0 — A0 1:0 (60′): пока заходит" in coupon.text_news(items, str) and "Готово 0 из 3" in coupon.text_news(items, str)
+    assert coupon.news(cp, coupon.snapshot(cp)) == []
     assert [g["state"] for g in calm["legs"]] == ["on", "off", "on"] and calm["legs"][0]["at"] == ko + 1 and not calm["result"]
     coupon.track(cp, {}, {}, over)  # счёт пропал: время последнего ответа не подделываем
     assert calm["legs"][0]["at"] == ko + 1 and len(coupon.due(cp, {0: 1}, over)) == 7 and coupon.due(cp, {}, ko + 1) == []
     fin = {str(i): {"status": "FT", "gh": 2, "ga": 1} for i in range(8)}
     fin["2"] = {"status": "PST", "gh": None, "ga": None}
     fin["5"] = {"status": "FT", "gh": 1, "ga": 1}
+    was = coupon.snapshot(cp)
     coupon.track(cp, lv, {"5": fin["5"]}, ko + 2)
+    items = coupon.news(cp, was)
+    assert len(items) == 1 and "H5 — A5 1:1: не зашёл\nКупон сгорел." in coupon.text_news(items, str)
+    was = coupon.snapshot(cp)
+    assert len(was) == 1  # о сгоревшем купоне больше не пишем
     assert risky["result"] == "lost" and not coupon.finished_days(cp)  # проиграл, но матчи ещё идут
     coupon.track(cp, lv, fin, ko + 3)
+    assert "Купон зашёл! Коэф. 2.99" in coupon.text_news(coupon.news(cp, was), str)
     assert calm["result"] == "won" and calm["final"] == 2.99 and calm["profit"] == 1.99  # отменённый матч = 1
     assert list(coupon.finished_days(cp)) == ["2026-12-12"] and not coupon.playing(cp, ko + 3) and coupon.due(cp, {}, over) == []
     assert coupon.totals(cp) == {"calm": {"n": 1, "won": 1, "profit": 1.99}, "risky": {"n": 1, "won": 0, "profit": -1.0}}
