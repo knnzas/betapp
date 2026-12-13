@@ -529,10 +529,11 @@ function viewRating() {
   if (tac.length) h += `<div class="h"><b>Проверка тактик</b><span>если ставить по 1 ${CUR}</span></div><div class="card">${tac.sort((x, y) => (x.n < FEW) - (y.n < FEW) || y.profit / y.n - x.profit / x.n).map((t) => `<div class="rk"><span>${esc(t.name)}<small>зашло ${t.won} из ${t.n}${t.n < FEW ? ", мало матчей" : ""}</small></span>${sum(t.profit)}</div>`).join("")}
     <p class="muted">Это проверка на прошедших матчах, без настоящих денег. Плюс на паре десятков матчей чаще всего просто удача.</p></div>`;
   else later.push(["Проверка тактик", "Что было бы, если всегда ставить на фаворита или по Claude."]);
+  const wait = a.wait || {}, next = Object.entries(wait).filter(([s]) => !(a.experts || {})[s]).sort((x, y) => y[1] - x[1]);
   const ex = Object.entries(a.experts || {}).sort((x, y) => y[1].won / y[1].n - x[1].won / x[1].n || y[1].n - x[1].n);
-  if (ex.length) h += `<div class="h"><b>Эксперты с сайтов</b><span>всего ${ex.length}</span></div><div class="card">${ex.slice(0, 30).map(([site, e]) => `<div class="rk"><span>${esc(site)}<small>угадал ${e.won} из ${e.n}</small></span>${sum(e.profit)}</div>`).join("")}
+  if (ex.length || next.length) h += `<div class="h"><b>Эксперты с сайтов</b><span>сайтов: ${ex.length + next.length}</span></div><div class="card">${ex.slice(0, 30).map(([site, e]) => `<div class="rk"><span>${esc(site)}<small>угадал ${e.won} из ${e.n}${wait[site] ? `, ждут итога: ${wait[site]}` : ""}</small></span>${sum(e.profit)}</div>`).join("")}${next.slice(0, 20).map(([site, n]) => `<div class="rk"><span>${esc(site)}<small>ждут итога матча</small></span><b class="num">${n}</b></div>`).join("")}
     <p class="muted">Справа: итог, если ставить по 1 ${CUR} на каждый их прогноз на misli. До 30 матчей это ещё ни о чём не говорит.</p></div>`;
-  else later.push(["Эксперты с сайтов", "Счёт каждого сайта, чьи прогнозы собирает Claude."]);
+  else later.push(["Эксперты с сайтов", "Счёт каждого сайта, чьи прогнозы собирает приложение."]);
   h += trackRecord();
   if (later.length) h += `<details class="card fold later" data-k="later"${h ? "" : " open"}><summary><h3>Появится после новых матчей</h3></summary>${later.map(([n, t]) => `<div class="rk"><span>${n}<small>${t}</small></span></div>`).join("")}</details>`;
   return h;
@@ -572,6 +573,11 @@ function trackRecord() {
 /* ---------- детальная страница матча ---------- */
 function form(s) { return `<span class="form">${esc(s || "—").split("").map((c) => `<span class="${c}">${{ W: "В", D: "Н", L: "П" }[c] || c}</span>`).join("")}</span>`; }
 /* «что думают»: мнение каждого источника словами */
+/* мнения сайтов: собранные скриптом и найденные Claude; один сайт — один голос */
+function expertsOf(m) {
+  const cl = claudeOf(m), auto = m.exp || {};
+  return [...Object.entries(auto).map(([site, pick]) => ({ site, pick, url: "https://" + site })), ...((cl && cl.experts) || []).filter((e) => !auto[e.site])];
+}
 function opinions(m, c) {
   const rows = [], cl = claudeOf(m);
   const add = (name, p) => {
@@ -587,7 +593,8 @@ function opinions(m, c) {
   if (c.o["1"].src === "Pinnacle") add("Другие букмекеры", of("market_p"));
   for (const [k, p] of Object.entries(m.src_p || {})) add(srcName(k), p);
   if (cl && cl.p) add("Claude", cl.p);
-  const ex = (cl && cl.experts) || [];
+  const ex = expertsOf(m), tally = OUTS.map((k) => [k, ex.filter((e) => e.pick === k).length]).filter(([, n]) => n);
+  if (ex.length > 1) rows.push(`<div class="rk"><span>Сайты с прогнозами<small>собрано: ${ex.length}</small></span><b>${tally.map(([k, n]) => `${{ 1: "хозяева", X: "ничья", 2: "гости" }[k]} ${n}`).join(", ")}</b></div>`);
   for (const e of ex) { const u = safeUrl(e.url); rows.push(`<div class="rk"><span>${u ? `<a href="${esc(u)}" data-link="${esc(u)}" rel="noopener noreferrer">${esc(e.site)}</a>` : esc(e.site)}</span><b>${{ 1: "победа хозяев", X: "ничья", 2: "победа гостей" }[e.pick] || "—"}</b></div>`); }
   return rows.length ? `<div class="card"><h3>Что думают</h3>${rows.join("")}</div>` : "";
 }

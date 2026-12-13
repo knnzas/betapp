@@ -94,7 +94,7 @@ if __name__ == "__main__":
     # временное состояние, чтобы не испортить настоящее
     tmp = Path(tempfile.mkdtemp())
     common.STATE_DIR = tmp
-    import footballdata, oddsapi, sources, telegram, run
+    import footballdata, oddsapi, opinions, sources, telegram, run
     real_text, FEED = sources.http_text, []
 
     def fake_text(url, timeout=25):  # ClubElo со страницей из наших же матчей
@@ -103,6 +103,13 @@ if __name__ == "__main__":
         return "".join(cell.format(datetime.fromtimestamp(m["kickoff"] / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), '<td></td><tr style="height: 20px;">'[:9] + r.format(ENG.get(m["home"], m["home"]), "45.0", "25.0"),
                                    '<tr style="height: 20px;">' + r.format(ENG.get(m["away"], m["away"]), "30.0", "1.0")) for m in MATCHES)
     sources.http_text = fake_text
+
+    def fake_site(url, timeout=25):  # работает один сайт из семи, остальные лежат
+        if "mybets" not in url:
+            raise OSError("нет сети")
+        e = lambda t: ENG.get(t, t)
+        return "".join(f"<div class='event-fixtures'><span class='homespan'>{e(m['home'])}</span><span class='awayspan'>{e(m['away'])}</span><div class='tipdiv'><span>1</span>" for m in MATCHES)
+    opinions.fetch = fake_site
     for mod in (footballdata, oddsapi, telegram):
         mod.http_json = fake_http_json
     telegram.http_post_json = fake_post
@@ -118,7 +125,7 @@ if __name__ == "__main__":
     with_fair = sum(1 for m in data["matches"] if m.get("has_fair"))
     with_stat = sum(1 for m in data["matches"] if m.get("stat"))
     print(f"\nматчей {len(data['matches'])}, с линией Pinnacle {with_fair}, с формой {with_stat}, ставок {len(picks)}")
-    assert with_fair > 30, "сопоставление с The Odds API не сработало"
+    assert with_fair > 0.3 * len(data["matches"]), "сопоставление с The Odds API не сработало"
     assert with_stat > 10, "форма команд не подключилась"
     assert len(FD_CALLS) == footballdata.PER_RUN and all(m["stat"]["away"]["form"] for m in data["matches"] if m.get("stat"))
     assert picks, "нет ни одной ставки"
@@ -158,6 +165,26 @@ if __name__ == "__main__":
         raise OSError("нет сети")
     sources.http_text = boom
     assert sources.update([dict(picks[0])], {}, data["generated_at"]) == ["ClubElo (рейтинг): OSError"]
+    import opinions as op
+    assert any(m.get("exp") == {"mybets.today": "1"} for m in data["matches"]), "мнения сайтов не подключились"
+    assert data["status"]["opinions"]["adibet.com"] == {"n": 0, "err": "OSError"}
+    td = "<td><font><span>{}</span></font></td>"
+    tip = '<a data-trans="tips.our.tip.card %h%">{} Prediction</a> <p class="x">{}</p>'
+    pages = {
+        "zulubet.com": ('<tr><td><span class="m3"><a href="https://www.zulubet.com/match-1.html">Real Madrid - Osasuna</a><table><tr><td>57%</td></tr></table><b>1</b></td></tr>'
+                        '<tr><span class="m3"><a href="https://www.zulubet.com/match-2.html">Napoli - AC Milan</a><b>X2</b>', [["Real Madrid", "Osasuna", "1"]]),
+        "statarea.com": ("<div class='cmatch'><div class='type3'>2</div><div class='teams'><a>Lyon</a> - <a>Marseille</a></div>"
+                         "<div class='cmatch'><div class='type3'>2</div><div class='teams'><a>Logrones</a> - <a>Osasuna B</a></div>", [["Lyon", "Marseille", "2"]]),
+        "adibet.com": ("<tr>" + td.format("Porto - Estrela") + td.format("1") + td.format("O 2.5") + "</tr><tr>" + td.format("Lugano - Thun") + td.format("GG") + td.format("1") + "</tr>", [["Porto", "Estrela", "1"]]),
+        "footballpredictions.com": ('<article class="fp-hub-card"><span class="fp-hub-card-name">Brighton &amp; Hove</span><span class="fp-hub-card-name">Everton</span><strong class="bd-s">1-1</strong>', [["Brighton & Hove", "Everton", "X"]]),
+        "scorepredictor.net": ("<tr><h4>Viking</h4><h4>0</h4><h4>1</h4><h4>HamKam</h4><h4>2</h4></tr><tr><h4>A</h4><h4>0</h4><h4>1</h4><h4>D</h4><h4>1</h4></tr>", [["Viking", "HamKam", "2"]]),
+        "sportytrader.com": (tip.format("Napoli vs AC Milan", "AC Milan wins") + tip.format("Espanyol vs Celta", "Espanyol or Draw") + tip.format("Pyramids vs Zamalek", "Draw") + tip.format("Lyon vs Nice", "Under 2.5 goals"),
+                             [["Napoli", "AC Milan", "2"], ["Pyramids", "Zamalek", "X"]]),
+    }
+    for site, (page, want) in pages.items():
+        assert op.parse(site, page) == want, (site, op.parse(site, page))
+    assert op.find({"home": "Real Madrid", "away": "CA Osasuna"}, [["Osasuna", "Real Madrid", "2"], ["Real Madrid", "Osasuna", "1"]]) == "1"
+    assert op.find({"home": "Real Madrid", "away": "CA Osasuna"}, [["Real Madrid", "Barcelona", "1"]]) is None
     o3 = lambda a, b, c: {"1": a, "X": b, "2": c}
     rows = {"5": {"home": "A", "away": "B", "kickoff": 1, "odds": o3(1.5, 4.0, 6.0), "p": {"pinnacle": o3(0.6, 0.25, 0.15), "claude": o3(0.2, 0.3, 0.5)}, "e": {"a.com": "1", "b.com": "2"}},
             "6": {"home": "C", "away": "D", "kickoff": 2, "odds": o3(2.0, 3.0, 4.0), "p": {"pinnacle": o3(0.5, 0.3, 0.2)}}}
@@ -168,6 +195,7 @@ if __name__ == "__main__":
     assert set(rows) == {"5"} and acc["sources"]["pinnacle"]["hit"] == 1 and acc["sources"]["claude"]["hit"] == 0
     assert acc["sources"]["pinnacle"]["brier"] == 0.245 and acc["sources"]["claude"]["vs"] > 0  # 0.4²+0.25²+0.15²
     assert acc["experts"] == {"a.com": {"n": 1, "won": 1, "profit": 0.5}, "b.com": {"n": 1, "won": 0, "profit": -1}}
+    assert accuracy.summary({"7": {"e": {"a.com": "1"}}}, {}, 10)["wait"] == {"a.com": 1} and acc["wait"] == {}
     assert acc["tactics"]["fav"]["profit"] == 0.5 and acc["tactics"]["claude"]["profit"] == -1
     fc = {}
     m0 = next(m for m in data["matches"] if m.get("has_fair"))

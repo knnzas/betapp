@@ -96,3 +96,6 @@ if __name__ == "__main__":
             res = merge(json.load(f), prev, data, now, {str(r["id"]) for r in reviews.get("list", [])})
         save_json(DATA_DIR / "claude.json", res, pretty=True)
         print("сохранено разборов:", len(res["matches"]))
+        few = [f"{mid} ({len(a.get('experts') or [])})" for mid, a in res["matches"].items() if a["at"] == now and len(a.get("experts") or []) < 3]
+        if few:
+            print("МАЛО ЭКСПЕРТОВ, поищи ещё и сохрани снова:", ", ".join(few))

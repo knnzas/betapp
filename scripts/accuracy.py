@@ -45,6 +45,8 @@ def record(rows, matches, claude, now):
                 row["p"][name] = {k: round(p[k], 4) for k in OUT}
         for x in ((claude.get("matches") or {}).get(str(m["id"])) or {}).get("experts") or []:
             row.setdefault("e", {})[x["site"]] = x["pick"]
+        if m.get("exp"):
+            row.setdefault("e", {}).update(m["exp"])
 
 
 def settle(rows, results, now):
@@ -91,7 +93,12 @@ def summary(rows, names, now):
             e["n"] += 1
             e["won"] += o == r["r"]
             e["profit"] = round(e["profit"] + (r["odds"][o] - 1 if o == r["r"] else -1), 2)
+    wait = {}  # мнения записаны, матч ещё не сыгран
+    for r in rows.values():
+        if "r" not in r:
+            for site in r.get("e") or {}:
+                wait[site] = wait.get(site, 0) + 1
     last = sorted(done.items(), key=lambda x: -x[1]["kickoff"])[:150]
-    return {"at": now, "sources": sources, "tactics": tactics, "experts": experts,
+    return {"at": now, "sources": sources, "tactics": tactics, "experts": experts, "wait": wait,
             "matches": {k: {"home": r["home"], "away": r["away"], "kickoff": r["kickoff"], "r": r["r"],
                             "top": {s: _top(p) for s, p in r["p"].items()}} for k, r in last}}

@@ -12,6 +12,7 @@ import footballdata  # noqa: E402
 import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
+import opinions  # noqa: E402
 import review  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
@@ -169,6 +170,8 @@ def run(state):
 
     src_cache = load_json(STATE_DIR / "sources.json", {})
     errors += sources.update(matches, src_cache, now)
+    op_cache = load_json(STATE_DIR / "opinions.json", {})
+    status["opinions"] = opinions.update(matches, op_cache, now)
 
     # 3) football-data.org: итоги сыгранных матчей, форма и таблица
     results = load_json(DATA_DIR / "results.json", {})
@@ -376,6 +379,7 @@ def run(state):
     save_json(DATA_DIR / "accuracy.json", accuracy.summary(forecasts, {**accuracy.NAMES, **sources.NAMES}, now))
     save_json(STATE_DIR / "forecasts.json", forecasts)
     save_json(STATE_DIR / "sources.json", src_cache)
+    save_json(STATE_DIR / "opinions.json", op_cache)
     save_json(STATE_DIR / "reviews.json", reviews)
     save_json(DATA_DIR / "reviews.json", review.summary(reviews, review.learn(reviews), now))
     if not (DATA_DIR / "claude.json").exists():
