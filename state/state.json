@@ -785,6 +785,12 @@
    "kickoff": 1797777000000,
    "home": "SC Freiburg",
    "away": "VfB Stuttgart"
+  },
+  "3125707": {
+   "league": "laliga",
+   "kickoff": 1797779700000,
+   "home": "Celta Vigo",
+   "away": "Atlético Madrid"
   }
  },
  "scores_asked": {
