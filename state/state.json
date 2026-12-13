@@ -1,17 +1,23 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 435,
-  "used_today": 9,
+  "remaining": 426,
+  "used_today": 18,
   "day": "2026-12-13",
   "far_today": 10,
-  "remaining_reset": 500
+  "remaining_reset": 500,
+  "scores": {
+   "day": "2026-12-13",
+   "used": 8
+  }
  },
  "apif": {
   "day": "2026-12-13",
-  "used": 34,
+  "used": 35,
   "pred_today": 0,
-  "server_remaining": 99
+  "server_remaining": 99,
+  "suspended": "access: Your account is suspended, check on https://dashboard.api-football.com.",
+  "suspended_at": 1797150637465
  },
  "fixture_map": {
   "3119409": {
@@ -455,10 +461,734 @@
  },
  "tg": {
   "notified": {
-   "cp:2026-12-12": 1797093920311
+   "cp:2026-12-12": 1797093920311,
+   "cpr:2026-12-12": 1797150632755
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
-  "digest_day": "2026-12-13"
+  "digest_day": "2026-12-13",
+  "apif_alerted": 1797150632755
+ },
+ "known": {
+  "3119409": {
+   "league": "turkey",
+   "kickoff": 1797091200000,
+   "home": "Eyüpspor",
+   "away": "Qalatasaray"
+  },
+  "3119125": {
+   "league": "turkey",
+   "kickoff": 1797080400000,
+   "home": "Alanyaspor",
+   "away": "Samsunspor"
+  },
+  "3119080": {
+   "league": "turkey",
+   "kickoff": 1797071400000,
+   "home": "Ərzurumspor",
+   "away": "Kasımpaşa"
+  },
+  "3120658": {
+   "league": "championship",
+   "kickoff": 1797087600000,
+   "home": "Portsmut",
+   "away": "Birminqem Siti"
+  },
+  "3120660": {
+   "league": "championship",
+   "kickoff": 1797087600000,
+   "home": "Vest Hem",
+   "away": "Bristol Siti"
+  },
+  "3120657": {
+   "league": "championship",
+   "kickoff": 1797087600000,
+   "home": "Kardiff Siti",
+   "away": "Sauthempton"
+  },
+  "3120455": {
+   "league": "championship",
+   "kickoff": 1797078600000,
+   "home": "Preston Nort End",
+   "away": "Midlsbro"
+  },
+  "3120659": {
+   "league": "championship",
+   "kickoff": 1797087600000,
+   "home": "Şeffild Yunayted",
+   "away": "Börnli"
+  },
+  "3120456": {
+   "league": "championship",
+   "kickoff": 1797078600000,
+   "home": "Stok Siti",
+   "away": "Vest Bromviç Albion"
+  },
+  "3112693": {
+   "league": "laliga",
+   "kickoff": 1797080400000,
+   "home": "Levante",
+   "away": "Alaves"
+  },
+  "3112952": {
+   "league": "laliga",
+   "kickoff": 1797088500000,
+   "home": "Vilyarreal",
+   "away": "Rayo Valekano"
+  },
+  "3113167": {
+   "league": "laliga",
+   "kickoff": 1797105600000,
+   "home": "Real Betis",
+   "away": "Rasinq Santander"
+  },
+  "3113065": {
+   "league": "laliga",
+   "kickoff": 1797096600000,
+   "home": "Malaqa",
+   "away": "Barselona"
+  },
+  "3113052": {
+   "league": "seriea",
+   "kickoff": 1797094800000,
+   "home": "Leççe",
+   "away": "Sassuolo"
+  },
+  "3113160": {
+   "league": "seriea",
+   "kickoff": 1797104700000,
+   "home": "Komo",
+   "away": "Bolonya"
+  },
+  "3112819": {
+   "league": "seriea",
+   "kickoff": 1797084000000,
+   "home": "Kalyari",
+   "away": "Venesiya"
+  },
+  "3112859": {
+   "league": "bundesliga",
+   "kickoff": 1797085800000,
+   "home": "Köln",
+   "away": "RB Leypziq"
+  },
+  "3112860": {
+   "league": "bundesliga",
+   "kickoff": 1797085800000,
+   "home": "Ştutqart",
+   "away": "Yunion Berlin"
+  },
+  "3112861": {
+   "league": "bundesliga",
+   "kickoff": 1797085800000,
+   "home": "Paderborn",
+   "away": "Elversberq"
+  },
+  "3112862": {
+   "league": "bundesliga",
+   "kickoff": 1797085800000,
+   "home": "B. Dortmund",
+   "away": "Auqsburq"
+  },
+  "3113062": {
+   "league": "bundesliga",
+   "kickoff": 1797096600000,
+   "home": "B.Münhenqladbax",
+   "away": "Ayntraxt Frankfurt"
+  },
+  "3112901": {
+   "league": "epl",
+   "kickoff": 1797087600000,
+   "home": "Liverpul",
+   "away": "Lids Yunayted"
+  },
+  "3112902": {
+   "league": "epl",
+   "kickoff": 1797087600000,
+   "home": "Fulhem",
+   "away": "Brentford"
+  },
+  "3113061": {
+   "league": "epl",
+   "kickoff": 1797096600000,
+   "home": "Mançester Siti",
+   "away": "Çelsi"
+  },
+  "3112900": {
+   "league": "epl",
+   "kickoff": 1797087600000,
+   "home": "İpsviç Taun",
+   "away": "Nyukasl Yunayted"
+  },
+  "3120670": {
+   "league": "portugal",
+   "kickoff": 1797089400000,
+   "home": "Eştoril-Praya",
+   "away": "Santa-Klara"
+  },
+  "3120717": {
+   "league": "portugal",
+   "kickoff": 1797098400000,
+   "home": "Maritimu",
+   "away": "Riu Ave"
+  },
+  "3120813": {
+   "league": "portugal",
+   "kickoff": 1797107400000,
+   "home": "Jil Visente",
+   "away": "Sportinq"
+  },
+  "3120801": {
+   "league": "eredivisie",
+   "kickoff": 1797105600000,
+   "home": "PEK Zvolle",
+   "away": "Ekselsior"
+  },
+  "3120669": {
+   "league": "eredivisie",
+   "kickoff": 1797089400000,
+   "home": "Utrext",
+   "away": "Fortuna Sittard"
+  },
+  "3120716": {
+   "league": "eredivisie",
+   "kickoff": 1797097500000,
+   "home": "Herenven",
+   "away": "Qou Ehed İqlz"
+  },
+  "3113159": {
+   "league": "ligue1",
+   "kickoff": 1797104700000,
+   "home": "Havr",
+   "away": "Le-Man"
+  },
+  "3113156": {
+   "league": "ligue1",
+   "kickoff": 1797104700000,
+   "home": "Anje",
+   "away": "Strasbur"
+  },
+  "3113158": {
+   "league": "ligue1",
+   "kickoff": 1797104700000,
+   "home": "Nitsa",
+   "away": "Lans"
+  },
+  "3120512": {
+   "league": "turkey",
+   "kickoff": 1797166800000,
+   "home": "Göztepe",
+   "away": "Konyaspor"
+  },
+  "3120675": {
+   "league": "turkey",
+   "kickoff": 1797177600000,
+   "home": "Fenerbahçe",
+   "away": "Trabzonspor"
+  },
+  "3120371": {
+   "league": "turkey",
+   "kickoff": 1797157800000,
+   "home": "Kocaelispor",
+   "away": "Gençlerbirliği S.K."
+  },
+  "3120511": {
+   "league": "turkey",
+   "kickoff": 1797166800000,
+   "home": "Rizespor",
+   "away": "Başakşehir"
+  },
+  "3121236": {
+   "league": "championship",
+   "kickoff": 1797170400000,
+   "home": "Lincoln",
+   "away": "Norwich"
+  },
+  "3114919": {
+   "league": "laliga",
+   "kickoff": 1797192000000,
+   "home": "Real Madrid",
+   "away": "Osasuna"
+  },
+  "3114468": {
+   "league": "laliga",
+   "kickoff": 1797166800000,
+   "home": "Atletico Madrid",
+   "away": "Valencia"
+  },
+  "3114595": {
+   "league": "laliga",
+   "kickoff": 1797174900000,
+   "home": "Deportivo La Coruna",
+   "away": "Athletic Club"
+  },
+  "3114784": {
+   "league": "laliga",
+   "kickoff": 1797183000000,
+   "home": "Real Sociedad",
+   "away": "Getafe"
+  },
+  "3114918": {
+   "league": "seriea",
+   "kickoff": 1797191100000,
+   "home": "Napoli",
+   "away": "AC Milan"
+  },
+  "3114733": {
+   "league": "seriea",
+   "kickoff": 1797181200000,
+   "home": "Parma",
+   "away": "Fiorentina"
+  },
+  "3114526": {
+   "league": "seriea",
+   "kickoff": 1797170400000,
+   "home": "Inter",
+   "away": "Torino"
+  },
+  "3114289": {
+   "league": "seriea",
+   "kickoff": 1797161400000,
+   "home": "Lazio",
+   "away": "AS Roma"
+  },
+  "3114827": {
+   "league": "bundesliga",
+   "kickoff": 1797186600000,
+   "home": "Werder Bremen",
+   "away": "Bayer Leverkusen"
+  },
+  "3114558": {
+   "league": "bundesliga",
+   "kickoff": 1797172200000,
+   "home": "FSV Mainz 05",
+   "away": "SC Freiburg"
+  },
+  "3114522": {
+   "league": "epl",
+   "kickoff": 1797170400000,
+   "home": "Brighton",
+   "away": "Everton"
+  },
+  "3114521": {
+   "league": "epl",
+   "kickoff": 1797170400000,
+   "home": "Arsenal",
+   "away": "Bournemouth"
+  },
+  "3114623": {
+   "league": "epl",
+   "kickoff": 1797179400000,
+   "home": "Coventry",
+   "away": "Aston Villa"
+  },
+  "3114852": {
+   "league": "epl",
+   "kickoff": 1797188400000,
+   "home": "Crystal Palace",
+   "away": "Manchester United"
+  },
+  "3114523": {
+   "league": "epl",
+   "kickoff": 1797170400000,
+   "home": "Sunderland",
+   "away": "Nottingham Forest"
+  },
+  "3121261": {
+   "league": "portugal",
+   "kickoff": 1797175800000,
+   "home": "Moreirense",
+   "away": "Famalicao"
+  },
+  "3121304": {
+   "league": "portugal",
+   "kickoff": 1797193800000,
+   "home": "FC Porto",
+   "away": "Estrela"
+  },
+  "3121249": {
+   "league": "portugal",
+   "kickoff": 1797175800000,
+   "home": "Casa Pia",
+   "away": "Nacional"
+  },
+  "3121246": {
+   "league": "portugal",
+   "kickoff": 1797184800000,
+   "home": "Vitória SC",
+   "away": "Alverca"
+  },
+  "3121274": {
+   "league": "eredivisie",
+   "kickoff": 1797168600000,
+   "home": "Groningen",
+   "away": "Feyenoord"
+  },
+  "3121286": {
+   "league": "eredivisie",
+   "kickoff": 1797176700000,
+   "home": "AZ Alkmaar",
+   "away": "NEC Nijmegen"
+  },
+  "3121255": {
+   "league": "eredivisie",
+   "kickoff": 1797168600000,
+   "home": "Willem II",
+   "away": "ADO Den Haag"
+  },
+  "3121280": {
+   "league": "eredivisie",
+   "kickoff": 1797160500000,
+   "home": "PSV Eindhoven",
+   "away": "Telstar"
+  },
+  "3121254": {
+   "league": "eredivisie",
+   "kickoff": 1797188400000,
+   "home": "Ajax",
+   "away": "Cambuur"
+  },
+  "3114624": {
+   "league": "ligue1",
+   "kickoff": 1797178500000,
+   "home": "Rennes",
+   "away": "Monaco"
+  },
+  "3114524": {
+   "league": "ligue1",
+   "kickoff": 1797170400000,
+   "home": "Lorient",
+   "away": "Lille"
+  },
+  "3121319": {
+   "league": "azerbaijan",
+   "kickoff": 1797163200000,
+   "home": "Qarabag",
+   "away": "Zira"
+  },
+  "3121317": {
+   "league": "azerbaijan",
+   "kickoff": 1797172200000,
+   "home": "Sabah FA",
+   "away": "Safa Baku"
+  },
+  "3114625": {
+   "league": "bundesliga",
+   "kickoff": 1797179400000,
+   "home": "1899 Hoffenheim",
+   "away": "Bayern München"
+  },
+  "3120654": {
+   "league": "championship",
+   "kickoff": 1797087600000,
+   "home": "Çarlton Atletik",
+   "away": "Suonsi Siti"
+  },
+  "3120655": {
+   "league": "championship",
+   "kickoff": 1797087600000,
+   "home": "Vulverhempton",
+   "away": "Milluoll"
+  },
+  "3114917": {
+   "league": "ligue1",
+   "kickoff": 1797191100000,
+   "home": "Lyon",
+   "away": "Marseille"
+  },
+  "3113015": {
+   "league": "ligue1",
+   "kickoff": 1797092100000,
+   "home": "PSJ",
+   "away": "Paris"
+  },
+  "3113157": {
+   "league": "ligue1",
+   "kickoff": 1797104700000,
+   "home": "Brest",
+   "away": "Trua"
+  },
+  "3121320": {
+   "league": "azerbaijan",
+   "kickoff": 1797253200000,
+   "home": "Turan Tovuz",
+   "away": "Araz-Naxçıvan"
+  },
+  "3121316": {
+   "league": "azerbaijan",
+   "kickoff": 1797261300000,
+   "home": "Neftçi",
+   "away": "İmişli"
+  },
+  "3121484": {
+   "league": "turkey",
+   "kickoff": 1797267600000,
+   "home": "Gazişehir Gaziantep",
+   "away": "Besiktas JK"
+  },
+  "3115958": {
+   "league": "seriea",
+   "kickoff": 1797269400000,
+   "home": "Atalanta BC",
+   "away": "Genoa"
+  },
+  "3116097": {
+   "league": "seriea",
+   "kickoff": 1797277500000,
+   "home": "Juventus",
+   "away": "Monza"
+  },
+  "3116102": {
+   "league": "laliga",
+   "kickoff": 1797278400000,
+   "home": "Espanyol",
+   "away": "Celta Vigo"
+  },
+  "3116061": {
+   "league": "epl",
+   "kickoff": 1797278400000,
+   "home": "Hull City",
+   "away": "Tottenham Hotspur"
+  },
+  "3121524": {
+   "league": "portugal",
+   "kickoff": 1797279300000,
+   "home": "Benfica",
+   "away": "Braga"
+  },
+  "3124433": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Borats Banya-Luka",
+   "away": "Riqa"
+  },
+  "3124432": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Tvente",
+   "away": "Kayrat Almatı"
+  },
+  "3122994": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Ayaks",
+   "away": "Xetafe"
+  },
+  "3122993": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Monako",
+   "away": "Linkoln Red İmps"
+  },
+  "3122992": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Srvena Zvezda",
+   "away": "Trabzonspor"
+  },
+  "3122991": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Atalanta",
+   "away": "Myelbü"
+  },
+  "3122973": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Yablonets",
+   "away": "İberiya 1999"
+  },
+  "3122972": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Luqano",
+   "away": "Sent-Trüyden"
+  },
+  "3122971": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Universitatya Krayova",
+   "away": "Kopenhagen"
+  },
+  "3122970": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Kauno Jalqiris",
+   "away": "Frayburq"
+  },
+  "3122969": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Gent",
+   "away": "Brann"
+  },
+  "3122968": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Braqa",
+   "away": "Eqnatiya"
+  },
+  "3122967": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Midtyullann",
+   "away": "Hayduk Split"
+  },
+  "3122966": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Pafos",
+   "away": "Harts"
+  },
+  "3122965": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "İnter Eskaldes",
+   "away": "Orxus"
+  },
+  "3122964": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "ÇSKA Sofiya",
+   "away": "Tun"
+  },
+  "3122963": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Norşellann",
+   "away": "KuPS"
+  },
+  "3122567": {
+   "league": "uecl",
+   "kickoff": 1797537600000,
+   "home": "Panatinaykos",
+   "away": "Brayton"
+  },
+  "3122359": {
+   "league": "seriea",
+   "kickoff": 1797615000000,
+   "home": "Frosinone",
+   "away": "Lazio"
+  },
+  "3122445": {
+   "league": "bundesliga",
+   "kickoff": 1797622200000,
+   "home": "Bayern Munich",
+   "away": "Werder Bremen"
+  },
+  "3122458": {
+   "league": "seriea",
+   "kickoff": 1797623100000,
+   "home": "Lecce",
+   "away": "Inter Milan"
+  },
+  "3123870": {
+   "league": "epl",
+   "kickoff": 1797683400000,
+   "home": "Brentford",
+   "away": "Newcastle United"
+  },
+  "3123921": {
+   "league": "laliga",
+   "kickoff": 1797685200000,
+   "home": "Sevilla",
+   "away": "Real Racing Club de Santander"
+  },
+  "3124182": {
+   "league": "seriea",
+   "kickoff": 1797688800000,
+   "home": "Sassuolo",
+   "away": "Parma"
+  },
+  "3124207": {
+   "league": "bundesliga",
+   "kickoff": 1797690600000,
+   "home": "Elversberg",
+   "away": "Hamburger SV"
+  },
+  "3124206": {
+   "league": "bundesliga",
+   "kickoff": 1797690600000,
+   "home": "Bayer Leverkusen",
+   "away": "Eintracht Frankfurt"
+  },
+  "3124205": {
+   "league": "bundesliga",
+   "kickoff": 1797690600000,
+   "home": "FSV Mainz 05",
+   "away": "1. FC Köln"
+  },
+  "3124204": {
+   "league": "bundesliga",
+   "kickoff": 1797690600000,
+   "home": "Augsburg",
+   "away": "SC Paderborn"
+  },
+  "3124224": {
+   "league": "epl",
+   "kickoff": 1797692400000,
+   "home": "Bournemouth",
+   "away": "Coventry City"
+  },
+  "3124223": {
+   "league": "epl",
+   "kickoff": 1797692400000,
+   "home": "Leeds United",
+   "away": "Fulham"
+  },
+  "3124222": {
+   "league": "epl",
+   "kickoff": 1797692400000,
+   "home": "Manchester City",
+   "away": "Hull City"
+  },
+  "3124265": {
+   "league": "laliga",
+   "kickoff": 1797693300000,
+   "home": "Valencia",
+   "away": "Espanyol"
+  },
+  "3124372": {
+   "league": "seriea",
+   "kickoff": 1797699600000,
+   "home": "AC Milan",
+   "away": "Como"
+  },
+  "3124393": {
+   "league": "laliga",
+   "kickoff": 1797701400000,
+   "home": "CA Osasuna",
+   "away": "Villarreal"
+  },
+  "3124392": {
+   "league": "bundesliga",
+   "kickoff": 1797701400000,
+   "home": "RB Leipzig",
+   "away": "Borussia Dortmund"
+  },
+  "3124389": {
+   "league": "epl",
+   "kickoff": 1797701400000,
+   "home": "Liverpool",
+   "away": "Tottenham Hotspur"
+  },
+  "3124491": {
+   "league": "seriea",
+   "kickoff": 1797709500000,
+   "home": "AS Roma",
+   "away": "Juventus"
+  },
+  "3124498": {
+   "league": "laliga",
+   "kickoff": 1797710400000,
+   "home": "Barcelona",
+   "away": "Real Sociedad"
+  }
+ },
+ "scores_asked": {
+  "laliga": 1797150632755,
+  "seriea": 1797150632755,
+  "ligue1": 1797150632755,
+  "portugal": 1797150632755
  }
 }
