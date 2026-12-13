@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 422,
-  "used_today": 22,
+  "remaining": 421,
+  "used_today": 23,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
@@ -736,6 +736,12 @@
    "kickoff": 1797710400000,
    "home": "Barcelona",
    "away": "Real Sociedad"
+  },
+  "3125308": {
+   "league": "seriea",
+   "kickoff": 1797766200000,
+   "home": "Fiorentina",
+   "away": "Bologna"
   }
  },
  "scores_asked": {
