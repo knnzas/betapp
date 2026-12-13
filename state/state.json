@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 421,
-  "used_today": 23,
+  "remaining": 417,
+  "used_today": 27,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
@@ -14,7 +14,8 @@
  "tg": {
   "notified": {
    "cp:2026-12-12": 1797093920311,
-   "cpr:2026-12-12": 1797150632755
+   "cpr:2026-12-12": 1797150632755,
+   "cp:2026-12-13": 1797163237998
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
