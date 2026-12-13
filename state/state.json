@@ -11,454 +11,6 @@
    "used": 8
   }
  },
- "apif": {
-  "day": "2026-12-13",
-  "used": 35,
-  "pred_today": 0,
-  "server_remaining": 99,
-  "suspended": "access: Your account is suspended, check on https://dashboard.api-football.com.",
-  "suspended_at": 1797150637465
- },
- "fixture_map": {
-  "3119409": {
-   "fid": 1584496,
-   "kickoff": 1797091200000,
-   "home": "Eyüpspor",
-   "away": "Qalatasaray"
-  },
-  "3119125": {
-   "fid": 1584493,
-   "kickoff": 1797080400000,
-   "home": "Alanyaspor",
-   "away": "Samsunspor"
-  },
-  "3119080": {
-   "fid": 1584495,
-   "kickoff": 1797071400000,
-   "home": "Ərzurumspor",
-   "away": "Kasımpaşa"
-  },
-  "3120658": {
-   "fid": 1563328,
-   "kickoff": 1797087600000,
-   "home": "Portsmut",
-   "away": "Birminqem Siti"
-  },
-  "3120660": {
-   "fid": 1563333,
-   "kickoff": 1797087600000,
-   "home": "Vest Hem",
-   "away": "Bristol Siti"
-  },
-  "3120657": {
-   "fid": 1563325,
-   "kickoff": 1797087600000,
-   "home": "Kardiff Siti",
-   "away": "Sauthempton"
-  },
-  "3120455": {
-   "fid": 1563329,
-   "kickoff": 1797078600000,
-   "home": "Preston Nort End",
-   "away": "Midlsbro"
-  },
-  "3120659": {
-   "fid": 1563331,
-   "kickoff": 1797087600000,
-   "home": "Şeffild Yunayted",
-   "away": "Börnli"
-  },
-  "3120456": {
-   "fid": 1563332,
-   "kickoff": 1797078600000,
-   "home": "Stok Siti",
-   "away": "Vest Bromviç Albion"
-  },
-  "3112693": {
-   "fid": 1570488,
-   "kickoff": 1797080400000,
-   "home": "Levante",
-   "away": "Alaves"
-  },
-  "3112952": {
-   "fid": 1570492,
-   "kickoff": 1797088500000,
-   "home": "Vilyarreal",
-   "away": "Rayo Valekano"
-  },
-  "3113167": {
-   "fid": 1570484,
-   "kickoff": 1797105600000,
-   "home": "Real Betis",
-   "away": "Rasinq Santander"
-  },
-  "3113065": {
-   "fid": 1570489,
-   "kickoff": 1797096600000,
-   "home": "Malaqa",
-   "away": "Barselona"
-  },
-  "3113052": {
-   "fid": 1550233,
-   "kickoff": 1797094800000,
-   "home": "Leççe",
-   "away": "Sassuolo"
-  },
-  "3113160": {
-   "fid": 1550229,
-   "kickoff": 1797104700000,
-   "home": "Komo",
-   "away": "Bolonya"
-  },
-  "3112819": {
-   "fid": 1550228,
-   "kickoff": 1797084000000,
-   "home": "Kalyari",
-   "away": "Venesiya"
-  },
-  "3112859": {
-   "fid": 1575254,
-   "kickoff": 1797085800000,
-   "home": "Köln",
-   "away": "RB Leypziq"
-  },
-  "3112860": {
-   "fid": 1575251,
-   "kickoff": 1797085800000,
-   "home": "Ştutqart",
-   "away": "Yunion Berlin"
-  },
-  "3112861": {
-   "fid": 1575256,
-   "kickoff": 1797085800000,
-   "home": "Paderborn",
-   "away": "Elversberq"
-  },
-  "3112862": {
-   "fid": 1575250,
-   "kickoff": 1797085800000,
-   "home": "B. Dortmund",
-   "away": "Auqsburq"
-  },
-  "3113062": {
-   "fid": 1575249,
-   "kickoff": 1797096600000,
-   "home": "B.Münhenqladbax",
-   "away": "Ayntraxt Frankfurt"
-  },
-  "3112901": {
-   "fid": 1557514,
-   "kickoff": 1797087600000,
-   "home": "Liverpul",
-   "away": "Lids Yunayted"
-  },
-  "3112902": {
-   "fid": 1557511,
-   "kickoff": 1797087600000,
-   "home": "Fulhem",
-   "away": "Brentford"
-  },
-  "3113061": {
-   "fid": 1557515,
-   "kickoff": 1797096600000,
-   "home": "Mançester Siti",
-   "away": "Çelsi"
-  },
-  "3112900": {
-   "fid": 1557513,
-   "kickoff": 1797087600000,
-   "home": "İpsviç Taun",
-   "away": "Nyukasl Yunayted"
-  },
-  "3120670": {
-   "fid": 1575566,
-   "kickoff": 1797089400000,
-   "home": "Eştoril-Praya",
-   "away": "Santa-Klara"
-  },
-  "3120717": {
-   "fid": 1575569,
-   "kickoff": 1797098400000,
-   "home": "Maritimu",
-   "away": "Riu Ave"
-  },
-  "3120813": {
-   "fid": 1575568,
-   "kickoff": 1797107400000,
-   "home": "Jil Visente",
-   "away": "Sportinq"
-  },
-  "3120801": {
-   "fid": 1552260,
-   "kickoff": 1797105600000,
-   "home": "PEK Zvolle",
-   "away": "Ekselsior"
-  },
-  "3120669": {
-   "fid": 1552258,
-   "kickoff": 1797089400000,
-   "home": "Utrext",
-   "away": "Fortuna Sittard"
-  },
-  "3120716": {
-   "fid": 1552255,
-   "kickoff": 1797097500000,
-   "home": "Herenven",
-   "away": "Qou Ehed İqlz"
-  },
-  "3113159": {
-   "fid": 1552849,
-   "kickoff": 1797104700000,
-   "home": "Havr",
-   "away": "Le-Man"
-  },
-  "3113156": {
-   "fid": 1552846,
-   "kickoff": 1797104700000,
-   "home": "Anje",
-   "away": "Strasbur"
-  },
-  "3113158": {
-   "fid": 1552851,
-   "kickoff": 1797104700000,
-   "home": "Nitsa",
-   "away": "Lans"
-  },
-  "3120512": {
-   "fid": 1584499,
-   "kickoff": 1797166800000,
-   "home": "Göztəpə",
-   "away": "Konyaspor"
-  },
-  "3120675": {
-   "fid": 1584497,
-   "kickoff": 1797177600000,
-   "home": "Fənərbaxça",
-   "away": "Trabzonspor"
-  },
-  "3120371": {
-   "fid": 1584500,
-   "kickoff": 1797157800000,
-   "home": "Kocaelispor",
-   "away": "Gənclərbirliyi"
-  },
-  "3120511": {
-   "fid": 1584501,
-   "kickoff": 1797166800000,
-   "home": "Çaykur Rizəspor",
-   "away": "İstanbul Başakşəhər"
-  },
-  "3121236": {
-   "fid": 1563327,
-   "kickoff": 1797170400000,
-   "home": "Linkoln Siti",
-   "away": "Norviç Siti"
-  },
-  "3114919": {
-   "fid": 1570490,
-   "kickoff": 1797192000000,
-   "home": "Real Madrid",
-   "away": "Osasuna"
-  },
-  "3114468": {
-   "fid": 1570483,
-   "kickoff": 1797166800000,
-   "home": "Atletiko Madrid",
-   "away": "Valensiya"
-  },
-  "3114595": {
-   "fid": 1570485,
-   "kickoff": 1797174900000,
-   "home": "Deportivo A Korunya",
-   "away": "Atletik Bilbao"
-  },
-  "3114784": {
-   "fid": 1570491,
-   "kickoff": 1797183000000,
-   "home": "Real Sosyedad",
-   "away": "Xetafe"
-  },
-  "3114918": {
-   "fid": 1550234,
-   "kickoff": 1797191100000,
-   "home": "Napoli",
-   "away": "Milan"
-  },
-  "3114733": {
-   "fid": 1550235,
-   "kickoff": 1797181200000,
-   "home": "Parma",
-   "away": "Fiorentina"
-  },
-  "3114526": {
-   "fid": 1550230,
-   "kickoff": 1797170400000,
-   "home": "İnter",
-   "away": "Torino"
-  },
-  "3114289": {
-   "fid": 1550232,
-   "kickoff": 1797161400000,
-   "home": "Latsio",
-   "away": "Roma"
-  },
-  "3114827": {
-   "fid": 1575255,
-   "kickoff": 1797186600000,
-   "home": "Verder Bremen",
-   "away": "Bayer Leverkuzen"
-  },
-  "3114558": {
-   "fid": 1575252,
-   "kickoff": 1797172200000,
-   "home": "Mayns 05",
-   "away": "Frayburq"
-  },
-  "3114522": {
-   "fid": 1557508,
-   "kickoff": 1797170400000,
-   "home": "Brayton",
-   "away": "Everton"
-  },
-  "3114521": {
-   "fid": 1557507,
-   "kickoff": 1797170400000,
-   "home": "Arsenal",
-   "away": "Bornmut"
-  },
-  "3114623": {
-   "fid": 1557509,
-   "kickoff": 1797179400000,
-   "home": "Koventri Siti",
-   "away": "Aston Villa"
-  },
-  "3114852": {
-   "fid": 1557510,
-   "kickoff": 1797188400000,
-   "home": "Kristal Pelas",
-   "away": "Mançester Yunayted"
-  },
-  "3114523": {
-   "fid": 1557516,
-   "kickoff": 1797170400000,
-   "home": "Sanderlend",
-   "away": "Nottinqem Forest"
-  },
-  "3121261": {
-   "fid": 1575570,
-   "kickoff": 1797175800000,
-   "home": "Moreyrense",
-   "away": "Famalikan"
-  },
-  "3121304": {
-   "fid": 1575567,
-   "kickoff": 1797193800000,
-   "home": "Portu",
-   "away": "Eştrela"
-  },
-  "3121249": {
-   "fid": 1575565,
-   "kickoff": 1797175800000,
-   "home": "Kaza Piya",
-   "away": "Nasyonal"
-  },
-  "3121246": {
-   "fid": 1575571,
-   "kickoff": 1797184800000,
-   "home": "Vitoriya Gimaraynş",
-   "away": "Alverca Futebol"
-  },
-  "3121274": {
-   "fid": 1552254,
-   "kickoff": 1797168600000,
-   "home": "Qroningen",
-   "away": "Feyenoord"
-  },
-  "3121286": {
-   "fid": 1552253,
-   "kickoff": 1797176700000,
-   "home": "AZ Alkmar",
-   "away": "NEK Neymeqen"
-  },
-  "3121255": {
-   "fid": 1552259,
-   "kickoff": 1797168600000,
-   "home": "Villem Tilburq II",
-   "away": "ADO Den Haaq"
-  },
-  "3121280": {
-   "fid": 1552256,
-   "kickoff": 1797160500000,
-   "home": "PSV",
-   "away": "SC Telstar"
-  },
-  "3121254": {
-   "fid": 1552252,
-   "kickoff": 1797188400000,
-   "home": "Ayaks",
-   "away": "Kambur"
-  },
-  "3114624": {
-   "fid": 1552853,
-   "kickoff": 1797178500000,
-   "home": "Renn",
-   "away": "Monako"
-  },
-  "3114524": {
-   "fid": 1552850,
-   "kickoff": 1797170400000,
-   "home": "Loryan",
-   "away": "Lill"
-  },
-  "3121319": {
-   "fid": 1601953,
-   "kickoff": 1797163200000,
-   "home": "Qarabağ",
-   "away": "Zirə"
-  },
-  "3121317": {
-   "fid": 1601954,
-   "kickoff": 1797172200000,
-   "home": "Sabah",
-   "away": "Şəfa"
-  },
-  "3114625": {
-   "fid": 1575248,
-   "kickoff": 1797179400000,
-   "home": "Hoffenhaym",
-   "away": "Bavariya"
-  },
-  "3120654": {
-   "fid": 1563326,
-   "kickoff": 1797087600000,
-   "home": "Çarlton Atletik",
-   "away": "Suonsi Siti"
-  },
-  "3120655": {
-   "fid": 1563334,
-   "kickoff": 1797087600000,
-   "home": "Vulverhempton",
-   "away": "Milluoll"
-  },
-  "3114917": {
-   "fid": 1552854,
-   "kickoff": 1797191100000,
-   "home": "Olimpik Lion",
-   "away": "Olimpik Marsel"
-  },
-  "3113015": {
-   "fid": 1552852,
-   "kickoff": 1797092100000,
-   "home": "PSJ",
-   "away": "Paris"
-  },
-  "3113157": {
-   "fid": 1552848,
-   "kickoff": 1797104700000,
-   "home": "Brest",
-   "away": "Trua"
-  }
- },
  "tg": {
   "notified": {
    "cp:2026-12-12": 1797093920311,
@@ -677,50 +229,50 @@
   "3120512": {
    "league": "turkey",
    "kickoff": 1797166800000,
-   "home": "Göztepe",
-   "away": "Konyaspor"
+   "home": "Goztepe",
+   "away": "Torku Konyaspor"
   },
   "3120675": {
    "league": "turkey",
    "kickoff": 1797177600000,
-   "home": "Fenerbahçe",
+   "home": "Fenerbahce",
    "away": "Trabzonspor"
   },
   "3120371": {
    "league": "turkey",
    "kickoff": 1797157800000,
    "home": "Kocaelispor",
-   "away": "Gençlerbirliği S.K."
+   "away": "Genclerbirligi SK"
   },
   "3120511": {
    "league": "turkey",
    "kickoff": 1797166800000,
-   "home": "Rizespor",
-   "away": "Başakşehir"
+   "home": "Çaykur Rizespor",
+   "away": "Basaksehir"
   },
   "3121236": {
    "league": "championship",
    "kickoff": 1797170400000,
-   "home": "Lincoln",
-   "away": "Norwich"
+   "home": "Lincoln City",
+   "away": "Norwich City"
   },
   "3114919": {
    "league": "laliga",
    "kickoff": 1797192000000,
    "home": "Real Madrid",
-   "away": "Osasuna"
+   "away": "CA Osasuna"
   },
   "3114468": {
    "league": "laliga",
    "kickoff": 1797166800000,
-   "home": "Atletico Madrid",
+   "home": "Atlético Madrid",
    "away": "Valencia"
   },
   "3114595": {
    "league": "laliga",
    "kickoff": 1797174900000,
-   "home": "Deportivo La Coruna",
-   "away": "Athletic Club"
+   "home": "Deportivo La Coruña",
+   "away": "Athletic Bilbao"
   },
   "3114784": {
    "league": "laliga",
@@ -743,7 +295,7 @@
   "3114526": {
    "league": "seriea",
    "kickoff": 1797170400000,
-   "home": "Inter",
+   "home": "Inter Milan",
    "away": "Torino"
   },
   "3114289": {
@@ -767,7 +319,7 @@
   "3114522": {
    "league": "epl",
    "kickoff": 1797170400000,
-   "home": "Brighton",
+   "home": "Brighton and Hove Albion",
    "away": "Everton"
   },
   "3114521": {
@@ -779,7 +331,7 @@
   "3114623": {
    "league": "epl",
    "kickoff": 1797179400000,
-   "home": "Coventry",
+   "home": "Coventry City",
    "away": "Aston Villa"
   },
   "3114852": {
@@ -797,14 +349,14 @@
   "3121261": {
    "league": "portugal",
    "kickoff": 1797175800000,
-   "home": "Moreirense",
-   "away": "Famalicao"
+   "home": "Moreirense FC",
+   "away": "Famalicão"
   },
   "3121304": {
    "league": "portugal",
    "kickoff": 1797193800000,
    "home": "FC Porto",
-   "away": "Estrela"
+   "away": "CF Estrela"
   },
   "3121249": {
    "league": "portugal",
@@ -840,19 +392,19 @@
    "league": "eredivisie",
    "kickoff": 1797160500000,
    "home": "PSV Eindhoven",
-   "away": "Telstar"
+   "away": "SC Telstar"
   },
   "3121254": {
    "league": "eredivisie",
    "kickoff": 1797188400000,
    "home": "Ajax",
-   "away": "Cambuur"
+   "away": "SC Cambuur"
   },
   "3114624": {
    "league": "ligue1",
    "kickoff": 1797178500000,
    "home": "Rennes",
-   "away": "Monaco"
+   "away": "AS Monaco"
   },
   "3114524": {
    "league": "ligue1",
@@ -863,20 +415,20 @@
   "3121319": {
    "league": "azerbaijan",
    "kickoff": 1797163200000,
-   "home": "Qarabag",
-   "away": "Zira"
+   "home": "Qarabağ",
+   "away": "Zirə"
   },
   "3121317": {
    "league": "azerbaijan",
    "kickoff": 1797172200000,
-   "home": "Sabah FA",
-   "away": "Safa Baku"
+   "home": "Sabah",
+   "away": "Şəfa"
   },
   "3114625": {
    "league": "bundesliga",
    "kickoff": 1797179400000,
-   "home": "1899 Hoffenheim",
-   "away": "Bayern München"
+   "home": "TSG Hoffenheim",
+   "away": "Bayern Munich"
   },
   "3120654": {
    "league": "championship",
