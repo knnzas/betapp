@@ -15,7 +15,7 @@ import oddsapi  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
 from common import (DATA_DIR, ROOT, STATE_DIR, load_json, local_dt, log, match_events,  # noqa: E402
-                    now_ms, save_json)
+                    now_ms, save_json, utc_date)
 from telegram import Bot, esc  # noqa: E402
 
 FINISHED = {"FT", "AET", "PEN"}
@@ -142,11 +142,20 @@ def run(state):
         for i, j in mp.items():
             sharp_for[ms[i]["id"]] = (evs[j], now - c["fetched_at"])
 
+    # живой счёт матчей купона (с самой misli, без лимита запросов)
+    live = {}
+    if coupon.playing(coupons, now):
+        try:
+            live = misli.fetch_live()
+        except Exception as e:
+            errors.append(f"misli.az, живой счёт: {e}")
+    due = coupon.due(coupons, live, now)
+
     # 3) API-Football: список матчей -> сопоставление
     budget = af.Budget(state, cfg.get("apifootball_daily_budget", 90))
     client = af.Client(os.environ.get("API_FOOTBALL_KEY"), budget)
     league_ids = {lg["apif"] for lg in cfg["leagues"] if lg.get("apif")}
-    errors += [f"API-Football: {e}" for e in af.refresh_fixtures(client, af_cache, league_ids, coupon.live_dates(coupons, now))]
+    errors += [f"API-Football: {e}" for e in af.refresh_fixtures(client, af_cache, league_ids, {utc_date(g["kickoff"]) for g in due})]
     fixtures = af.all_fixtures(af_cache)
     fmap = state.setdefault("fixture_map", {})
     apif_of = {lg["key"]: lg.get("apif") for lg in cfg["leagues"]}
@@ -219,6 +228,36 @@ def run(state):
         if f and (f["status"] in FINISHED or f["status"] in CANCELLED):
             results[mid] = {"gh": f["gh"], "ga": f["ga"], "status": f["status"], "home": e["home"], "away": e["away"],
                             "kickoff": e["kickoff"]}
+    # итоги матчей купона, которых нет у API-Football: спрашиваем The Odds API по лигам
+    known = state.setdefault("known", {})
+    key_of = {lg["apif"]: lg["key"] for lg in cfg["leagues"] if lg.get("apif")}
+    for mid, e in fmap.items():
+        if e["fid"] in fix_by_id:
+            known.setdefault(mid, {"league": key_of.get(fix_by_id[e["fid"]]["league"]), "kickoff": e["kickoff"], "home": e["home"], "away": e["away"]})
+    for m in matches:
+        known[str(m["id"])] = {"league": m["league"], "kickoff": m["kickoff"], "home": m["home"], "away": m["away"]}
+    for k in [k for k, v in known.items() if v["kickoff"] < now - 4 * 24 * H]:
+        del known[k]
+    need = {}
+    for g in due:
+        lk = (known.get(str(g["mid"])) or {}).get("league")
+        if lk and str(g["mid"]) not in results and not coupon.cup_extra(lk, g["kickoff"]):
+            need.setdefault(lk, []).append(g["kickoff"])
+    asked = state.setdefault("scores_asked", {})
+    for lg in cfg["leagues"]:
+        if lg["key"] not in need or not lg.get("odds_api") or now - asked.get(lg["key"], 0) < 25 * 60000:
+            continue
+        asked[lg["key"]] = now
+        try:
+            done = oddsapi.scores(os.environ.get("ODDS_API_KEY"), lg["odds_api"], min(need[lg["key"]]), state)
+        except Exception as e:
+            errors.append(f"итоги {lg['key']}: {e}")
+            continue
+        ours = [(k, v) for k, v in known.items() if v["league"] == lg["key"] and k not in results]
+        mp = match_events(ours, done, lambda x: (x[1]["kickoff"], x[1]["home"], x[1]["away"]), lambda e: (e["kickoff"], e["home"], e["away"]))
+        for i, j in mp.items():
+            k, v = ours[i]
+            results[k] = {"gh": done[j]["gh"], "ga": done[j]["ga"], "status": "FT", "home": v["home"], "away": v["away"], "kickoff": v["kickoff"]}
     results = {k: v for k, v in results.items() if v.get("kickoff", now) > now - 60 * 24 * H}
 
     # 5) история рекомендаций: одна запись на матч (последняя рекомендация до начала)
@@ -271,9 +310,9 @@ def run(state):
     accuracy.settle(forecasts, results, now)
 
     # купон вечера: сначала счёт уже собранных, потом новый (раз в день)
-    coupon.track(coupons, lambda mid: fix_by_id.get((fmap.get(mid) or {}).get("fid")), results, now)
+    coupon.track(coupons, live, results, now)
     if misli_ok:
-        coupon.build(coupons, matches, {k for k, e in fmap.items() if e["fid"] in fix_by_id}, now, tz)
+        coupon.build(coupons, matches, now, tz)
 
     # 6) Telegram
     bot = Bot(os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"), app_url())
@@ -341,6 +380,11 @@ def run(state):
     for k in list(notified):
         if now - notified[k] > 10 * 24 * H:
             del notified[k]
+    if budget.st.get("suspended") and not tg.get("apif_alerted"):
+        if bot.send("⚠️ Сервис API-Football закрыл доступ. Пока не будет составов, травм и формы команд. Цены и купон работают.", button=False):
+            tg["apif_alerted"] = now
+    elif not budget.st.get("suspended"):
+        tg.pop("apif_alerted", None)
     if not misli_ok and not tg.get("misli_alerted"):
         if bot.send("⚠️ Не получилось забрать коэффициенты с misli.az. Новые рекомендации приостановлены до восстановления.",
                     button=False):

@@ -91,3 +91,15 @@ def fetch(leagues, days_ahead):
         })
     out.sort(key=lambda x: x["kickoff"])
     return out
+
+
+def fetch_live():
+    """Живой счёт: {id матча: {"gh", "ga", "min"}}. Дополнительное время не берём: ставки считаются по 90 минутам."""
+    data, _ = http_json(f"{BASE}/event/0?sportType=SOCCER&betType=LIVE", HEADERS, timeout=60)
+    out = {}
+    for ev in (data.get("data") or {}).get("e", []):
+        sc = ev.get("sc") or {}
+        gh, ga = (sc.get("ht") or {}).get("r"), (sc.get("at") or {}).get("r")
+        if type(gh) is int and type(ga) is int and not any(w in str(sc.get("s")).upper() for w in ("EXTRA", "OVER", "PENAL")):
+            out[ev["i"]] = {"gh": gh, "ga": ga, "min": sc.get("min")}
+    return out

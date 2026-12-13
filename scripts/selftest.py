@@ -194,32 +194,51 @@ if __name__ == "__main__":
     def game(i, p, hour=20, **kw):
         outs = [{"key": "1", "odds": round(0.95 / p, 2), "fair_p": p, "ev": -0.05 - i / 1000}, {"key": "X", "odds": 4.0, "fair_p": 0.2, "ev": -0.01},
                 {"key": "2", "odds": 4.0, "fair_p": 0.8 - p, "ev": -0.1}]
-        return {"id": i, "home": f"H{i}", "away": f"A{i}", "kickoff": six + (hour - 16) * 3600 * 1000, "mbs": 1, "has_fair": True, "line_old": False,
+        return {"id": i, "league": "epl", "home": f"H{i}", "away": f"A{i}", "kickoff": six + (hour - 16) * 3600 * 1000, "mbs": 1, "has_fair": True, "line_old": False,
                 "markets": [{"key": "1x2", "outcomes": outs}], **kw}
-    gs = [game(i, 0.55) for i in range(10)] + [game(20, 0.55, line_old=True), game(21, 0.55, 17), game(22, 0.55, mbs=6), game(23, 0.55)]
-    fids = {str(g["id"]) for g in gs} - {"23"}
+    gs = [game(i, 0.55) for i in range(10)] + [game(20, 0.55, line_old=True), game(21, 0.55, 17), game(22, 0.55, mbs=6)]
     cp = {"list": []}
-    assert coupon.build(cp, gs, fids, six - 1, 4) == [] and coupon.build({"list": []}, gs[:7], fids, six, 4) == []  # рано; мало выбора
-    calm, risky = coupon.build(cp, gs, fids, six, 4)
+    assert coupon.build(cp, gs, six - 1, 4) == [] and coupon.build({"list": []}, gs[:7], six, 4) == []  # рано; мало выбора
+    calm, risky = coupon.build(cp, gs, six, 4)
     assert [g["mid"] for g in calm["legs"]] == [0, 1, 2] and [g["mid"] for g in risky["legs"]] == [3, 4, 5, 6, 7]
-    assert calm["odds"] == 5.18 and calm["p"] == 0.1664 and coupon.build(cp, gs, fids, six + 1, 4) == []  # 1.73³; второй раз не собираем
-    (only,) = coupon.build({"list": []}, gs[:3], fids, six + 3 * 3600 * 1000, 4)  # поздно и мало матчей: один купон
+    assert calm["odds"] == 5.18 and calm["p"] == 0.1664 and coupon.build(cp, gs, six + 1, 4) == []  # 1.73³; второй раз не собираем
+    (only,) = coupon.build({"list": []}, gs[:3], six + 3 * 3600 * 1000, 4)  # поздно и мало матчей: один купон
     assert only["kind"] == "calm"
     ko = six + 4 * 3600 * 1000
-    assert coupon.live_dates(cp, ko - 1) == set() and coupon.live_dates(cp, ko) == {"2026-12-12"}
-    fx = {str(i): {"status": "2H", "gh": 1, "ga": 0, "el": 60} for i in range(8)}
-    fx["1"] = {"status": "2H", "gh": 0, "ga": 0, "el": 60}
-    coupon.track(cp, fx.get, {}, ko + 1)
-    assert [g["state"] for g in calm["legs"]] == ["on", "off", "on"] and calm["legs"][0]["min"] == 60 and not calm["result"]
+    over = ko + 111 * 60000
+    assert not coupon.playing(cp, ko - 1) and coupon.playing(cp, ko)
+    lv = {i: {"gh": 1, "ga": 0, "min": 60} for i in range(8)}
+    lv[1] = {"gh": 0, "ga": 0, "min": 60}
+    coupon.track(cp, lv, {}, ko + 1)
+    assert [g["state"] for g in calm["legs"]] == ["on", "off", "on"] and calm["legs"][0]["at"] == ko + 1 and not calm["result"]
+    coupon.track(cp, {}, {}, over)  # счёт пропал: время последнего ответа не подделываем
+    assert calm["legs"][0]["at"] == ko + 1 and len(coupon.due(cp, {0: 1}, over)) == 7 and coupon.due(cp, {}, ko + 1) == []
     fin = {str(i): {"status": "FT", "gh": 2, "ga": 1} for i in range(8)}
     fin["2"] = {"status": "PST", "gh": None, "ga": None}
     fin["5"] = {"status": "FT", "gh": 1, "ga": 1}
-    coupon.track(cp, fx.get, {k: v for k, v in fin.items() if k == "5"}, ko + 2)
+    coupon.track(cp, lv, {"5": fin["5"]}, ko + 2)
     assert risky["result"] == "lost" and not coupon.finished_days(cp)  # проиграл, но матчи ещё идут
-    coupon.track(cp, fx.get, fin, ko + 3)
+    coupon.track(cp, lv, fin, ko + 3)
     assert calm["result"] == "won" and calm["final"] == 2.99 and calm["profit"] == 1.99  # отменённый матч = 1
-    assert list(coupon.finished_days(cp)) == ["2026-12-12"] and coupon.live_dates(cp, ko + 3) == set()
+    assert list(coupon.finished_days(cp)) == ["2026-12-12"] and not coupon.playing(cp, ko + 3) and coupon.due(cp, {}, over) == []
     assert coupon.totals(cp) == {"calm": {"n": 1, "won": 1, "profit": 1.99}, "risky": {"n": 1, "won": 0, "profit": -1.0}}
+    # живой счёт misli и итоги The Odds API
+    misli.http_json = lambda *a, **k: ({"data": {"e": [{"i": 1, "sc": {"s": "SECOND_HALF", "min": 70, "ht": {"r": 2}, "at": {"r": 0}}}, {"i": 2},
+                                                       {"i": 3, "sc": {"s": "EXTRA_TIME", "min": 95, "ht": {"r": 2}, "at": {"r": 2}}}]}}, {})
+    assert misli.fetch_live() == {1: {"gh": 2, "ga": 0, "min": 70}}
+    ev = lambda done, sc: {"home_team": "A", "away_team": "B", "commence_time": "2026-12-12T20:00:00Z", "completed": done, "scores": sc}
+    two = [{"name": "B", "score": "1"}, {"name": "A", "score": "3"}]
+    oddsapi.http_json = lambda *a, **k: ([ev(True, two), ev(False, two), ev(True, None)], {"x-requests-last": "2", "x-requests-remaining": "400"})
+    st = {}
+    got = oddsapi.scores("k", "soccer_epl", 0, st)
+    assert [(g["gh"], g["ga"]) for g in got] == [(3, 1)] and st["oddsapi"]["remaining"] == 400 and st["oddsapi"]["used_today"] == 2
+    for _ in range(9):
+        oddsapi.scores("k", "soccer_epl", 0, st)
+    assert st["oddsapi"]["scores"]["used"] == oddsapi.SCORES_PER_DAY
+    apifootball.http_json = lambda *a, **k: ({"errors": {"access": "Your account is suspended"}}, {})
+    st = {}
+    assert apifootball.refresh_fixtures(apifootball.Client("k", apifootball.Budget(st, 90)), {}, set()) and st["apif"]["used"] == 1
+    assert apifootball.refresh_fixtures(apifootball.Client("k", apifootball.Budget(st, 90)), {}, set()) and st["apif"]["used"] == 1  # второй раз не стучимся
     assert "1 раз из 6" in coupon.text_new([calm], 4, str) and "2.99" in coupon.text_done([calm, risky])
     et = apifootball._fixture({"fixture": {"id": 1, "date": "2026-12-12T16:00:00+00:00", "status": {"short": "ET", "elapsed": 100}}, "league": {"id": 2},
                                "teams": {"home": {"name": "A"}, "away": {"name": "B"}}, "goals": {"home": 2, "away": 1}, "score": {"fulltime": {"home": 1, "away": 1}}})

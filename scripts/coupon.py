@@ -1,6 +1,6 @@
 """«Купон вечера»: два набора матчей на вечер, спокойный и рискованный. Это для интереса, не для заработка.
 Собранный купон больше не меняется, поэтому счёт за всё время честный."""
-from common import local_dt, utc_date
+from common import local_dt
 from model import settle
 
 H = 3600 * 1000
@@ -15,13 +15,26 @@ DONE = {"FT", "AET", "PEN"}
 OFF = {"PST", "CANC", "ABD", "AWD", "WO"}
 
 
-def live_dates(store, now):
-    """Даты (UTC), по которым нужен свежий счёт: матч купона идёт прямо сейчас."""
-    return {utc_date(g["kickoff"]) for c in store.get("list", []) for g in c["legs"]
-            if g["state"] in ("wait", "on", "off") and g["kickoff"] <= now < g["kickoff"] + 3.5 * H}
+def _open(store):
+    return [g for c in store.get("list", []) for g in c["legs"] if g["state"] in ("wait", "on", "off")]
 
 
-def _pool(matches, fids, now, tz):
+def playing(store, now):
+    """Есть ли матч купона, который может идти прямо сейчас."""
+    return any(g["kickoff"] <= now < g["kickoff"] + 3.5 * H for g in _open(store))
+
+
+def due(store, live, now):
+    """Матчи, которые уже должны были закончиться и пропали из живого счёта, а итога нет."""
+    return [g for g in _open(store) if now > g["kickoff"] + 110 * MIN and g["mid"] not in live]
+
+
+def cup_extra(league, ms):
+    """Плей-офф еврокубков (февраль–август): там бывает дополнительное время, а нам нужен счёт за 90 минут."""
+    return league in ("ucl", "uel", "uecl") and 2 <= local_dt(ms, 0).month <= 8
+
+
+def _pool(matches, now, tz):
     """Вечерние матчи со свежей честной ценой, счёт которых мы сможем проверить."""
     loc = local_dt(now, tz)
     midnight = now - (loc.hour * 60 + loc.minute) * MIN - now % MIN
@@ -29,7 +42,7 @@ def _pool(matches, fids, now, tz):
     out = []
     for m in matches:
         mk = next((x for x in m["markets"] if x["key"] == "1x2"), None)
-        if mk and lo <= m["kickoff"] <= hi and m.get("has_fair") and not m.get("line_old") and str(m["id"]) in fids:
+        if mk and lo <= m["kickoff"] <= hi and m.get("has_fair") and not m.get("line_old") and not cup_extra(m["league"], m["kickoff"]):
             out += [(m, o) for o in mk["outcomes"] if o["key"] != "X" and o.get("ev") is not None]
     return out
 
@@ -50,14 +63,14 @@ def _choose(pool, kind, skip):
     return None
 
 
-def build(store, matches, fids, now, tz):
+def build(store, matches, now, tz):
     """Раз в день собирает купоны. Возвращает новые."""
     lst = store.setdefault("list", [])
     loc = local_dt(now, tz)
     day = loc.strftime("%Y-%m-%d")
     if loc.hour < START_HOUR or any(c["day"] == day for c in lst):
         return []
-    pool = _pool(matches, fids, now, tz)
+    pool = _pool(matches, now, tz)
     if loc.hour < LATE_HOUR and len({m["id"] for m, _ in pool}) < ENOUGH:
         return []
     new, skip = [], set()
@@ -72,29 +85,27 @@ def build(store, matches, fids, now, tz):
             p *= o["fair_p"]
         new.append({"id": f"{day}:{kind}", "day": day, "kind": kind, "at": now, "odds": round(odds, 2), "p": round(p, 4),
                     "result": None, "legs": [
-                        {"mid": m["id"], "home": m["home"], "away": m["away"], "kickoff": m["kickoff"], "outcome": o["key"],
+                        {"mid": m["id"], "league": m["league"], "home": m["home"], "away": m["away"], "kickoff": m["kickoff"], "outcome": o["key"],
                          "odds": o["odds"], "p": o["fair_p"], "state": "wait", "score": None, "min": None} for m, o in legs]})
     lst += new
     return new
 
 
-def track(store, fix_of, results, now):
-    """Обновляет счёт и итоги. fix_of(id матча) -> матч API-Football или None."""
+def track(store, live, results, now):
+    """live: живой счёт misli, results: итоги. Без свежего ответа счёт не меняем, приложение видит его возраст по полю at."""
     for c in store.get("list", []):
         for g in c["legs"]:
             if g["state"] not in ("wait", "on", "off"):
                 continue
-            f = results.get(str(g["mid"])) or fix_of(str(g["mid"]))
-            st = f and f["status"]
-            if st in OFF:
+            f, lv = results.get(str(g["mid"])), live.get(g["mid"])
+            if f and f["status"] in OFF:
                 g.update(state="void", min=None)
-            elif f and f["gh"] is not None and f["ga"] is not None and g["kickoff"] <= now:
+            elif f and f["status"] in DONE and f["gh"] is not None and f["ga"] is not None:
                 won = settle("1x2", g["outcome"], None, f["gh"], f["ga"]) == "won"
-                g["score"] = f"{f['gh']}:{f['ga']}"
-                if st in DONE:
-                    g.update(state="won" if won else "lost", min=None)
-                else:
-                    g.update(state="on" if won else "off", min=f.get("el"))
+                g.update(state="won" if won else "lost", score=f"{f['gh']}:{f['ga']}", min=None)
+            elif lv and g["kickoff"] <= now:
+                won = settle("1x2", g["outcome"], None, lv["gh"], lv["ga"]) == "won"
+                g.update(state="on" if won else "off", score=f"{lv['gh']}:{lv['ga']}", min=lv["min"], at=now)
             if g["state"] in ("wait", "on", "off") and now > g["kickoff"] + 3 * 24 * H:
                 g.update(state="none", min=None)  # результат так и не пришёл
         if c["result"]:

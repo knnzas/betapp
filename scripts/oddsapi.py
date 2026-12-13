@@ -1,5 +1,6 @@
 """The Odds API: «честные» линии Pinnacle и рынка. Бесплатно 500 кредитов в месяц — экономим."""
 import calendar
+import math
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 
@@ -137,3 +138,35 @@ def update(api_key, leagues, misli_matches, state, cache, regions="eu", markets=
             del cache[k]
     status["remaining"] = st.get("remaining", remaining)
     return status
+
+
+SCORES_PER_DAY = 14  # не больше стольких кредитов в день на результаты (2 за лигу)
+
+
+def scores(api_key, sport, oldest, state):
+    """Итоги сыгранных матчей лиги. oldest: начало самого раннего нужного матча. Стоит 2 кредита."""
+    st = state.setdefault("oddsapi", {})
+    _, remaining = _daily_allowance(st)
+    day = st.setdefault("scores", {})
+    if day.get("day") != st["day"]:
+        day.update({"day": st["day"], "used": 0})
+    if not api_key or remaining < 2 or day["used"] + 2 > SCORES_PER_DAY:
+        return []
+    qs = urlencode({"apiKey": api_key, "daysFrom": min(3, max(1, math.ceil((now_ms() - oldest) / DAY))), "dateFormat": "iso"})
+    data, headers = http_json(f"{BASE}/{sport}/scores/?{qs}")
+    spent = int(headers.get("x-requests-last", 2) or 2)
+    day["used"] += spent
+    st["used_today"] = st.get("used_today", 0) + spent
+    if headers.get("x-requests-remaining"):
+        st["remaining"] = int(float(headers["x-requests-remaining"]))
+    out = []
+    for ev in data:
+        g = {x.get("name"): x.get("score") for x in ev.get("scores") or []}
+        try:
+            gh, ga = int(g[ev["home_team"]]), int(g[ev["away_team"]])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if ev.get("completed"):
+            out.append({"home": ev["home_team"], "away": ev["away_team"], "kickoff": iso_to_ms(ev["commence_time"]), "gh": gh, "ga": ga})
+    log("odds-api итоги", sport, len(out))
+    return out

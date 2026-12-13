@@ -17,7 +17,8 @@ class Budget:
         self.st = st
         self.limit = daily_limit
         self.last_call = 0.0
-        self.blocked = None
+        # доступ закрыт сервисом: не стучимся каждый запуск, проверяем раз в 12 часов
+        self.blocked = st.get("suspended") if now_ms() - st.get("suspended_at", 0) < 12 * H else None
 
     def ok(self, n=1):
         return self.blocked is None and self.st["used"] + n <= self.limit
@@ -50,7 +51,10 @@ class Client:
             low = msg.lower()
             if any(w in low for w in ("token", "key", "suspended", "request limit", "reached the limit")):
                 self.b.blocked = msg
+                if "suspended" in low:
+                    self.b.st.update({"suspended": msg[:140], "suspended_at": now_ms()})
             raise HttpError(200, msg)
+        self.b.st.pop("suspended", None)
         return data.get("response", [])
 
 
@@ -115,8 +119,8 @@ def _injuries(resp):
              "type": i["player"].get("type"), "reason": i["player"].get("reason")} for i in resp]
 
 
-def refresh_fixtures(client, cache, league_ids, live=()):
-    """Список матчей по датам (1 запрос на дату, все лиги сразу). live: даты, где идёт матч купона, их обновляем чаще."""
+def refresh_fixtures(client, cache, league_ids, due=()):
+    """Список матчей по датам (1 запрос на дату, все лиги сразу). due: даты, где матч купона доиграли, а итога ещё нет."""
     fx = cache.setdefault("fixtures", {})
     now = now_ms()
     today = datetime.now(timezone.utc).date()
@@ -124,6 +128,8 @@ def refresh_fixtures(client, cache, league_ids, live=()):
     # бесплатный тариф даёт только вчера / сегодня / завтра
     plan = [(today - timedelta(days=1), "y"), (today, 3 * H), (today + timedelta(days=1), 3 * H)]
     errors = []
+    if client.b.blocked:
+        return [f"доступ закрыт: {client.b.blocked[:120]}"]
     for d, max_age in plan:
         ds = d.strftime("%Y-%m-%d")
         c = fx.get(ds)
@@ -131,7 +137,7 @@ def refresh_fixtures(client, cache, league_ids, live=()):
             need = not c or c["fetched_at"] < start_today + H
         else:
             need = not c or now - c["fetched_at"] > max_age
-        if c and ds in live and now - c["fetched_at"] > 13 * 60000 and client.b.ok(8):
+        if c and ds in due and now - c["fetched_at"] > 13 * 60000 and client.b.ok(8):
             need = True
         if not need:
             continue

@@ -303,11 +303,12 @@ const cpLive = (g) => ["wait", "on", "off"].includes(g.state);
 const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
 const cpStake = () => (S.loadFailed || S.userLoading || stopState() ? 0 : bankNow() >= 50 ? 2 : bankNow() >= 10 ? 1 : 0);
 function legRow(g) {
-  const started = g.kickoff <= Date.now();
-  const [ic, word] = { won: ["✅", "зашёл"], lost: ["❌", "не зашёл"], void: ["↩", "отменён"], none: ["?", "нет счёта"], on: ["🟢", "пока заходит"], off: ["🟡", "пока не заходит"] }[g.state] || ["⏳", started ? "начался, жду счёт" : "не начался"];
+  const started = g.kickoff <= Date.now(), since = Date.now() - g.kickoff;
+  const old = ["on", "off"].includes(g.state) && Date.now() - (g.at || 0) > 25 * 60e3; // счёт давно не обновлялся: за живой не выдаём
+  const [ic, word] = { won: ["✅", "зашёл"], lost: ["❌", "не зашёл"], void: ["↩", "отменён"], none: ["?", "нет счёта"], on: ["🟢", "пока заходит"], off: ["🟡", "пока не заходит"] }[old ? "" : g.state] || ["⏳", !started ? "не начался" : since > 110 * 60e3 ? "доигран, жду итог" : old ? "счёт устарел" : "начался, жду счёт"];
   return `<div class="leg"><span class="leg-i" aria-hidden="true">${ic}</span><span class="leg-t">${esc(g.home)} — ${esc(g.away)}
     <small>Победа ${esc(g.outcome === "1" ? g.home : g.away)} · ${g.odds.toFixed(2)} · шанс\u00a0${pc(g.p)}</small></span>
-    <span class="leg-s"><b class="num">${g.score && cpLive(g) ? esc(g.score) + (g.min ? ` <i>${esc(g.min)}′</i>` : "") : g.score ? esc(g.score) : hm(g.kickoff)}</b><small>${word}</small></span></div>`;
+    <span class="leg-s"><b class="num">${old ? "—" : g.score && cpLive(g) ? esc(g.score) + (g.min ? ` <i>${esc(g.min)}′</i>` : "") : g.score ? esc(g.score) : hm(g.kickoff)}</b><small>${word}</small></span></div>`;
 }
 function couponBlock() {
   const all = (S.coupons && S.coupons.list) || [], now = Date.now(), today = dayKey(now);
@@ -321,14 +322,15 @@ function couponBlock() {
   const c = list.find((x) => x.kind === S.cp) || list[0], bet = S.bets.find((b) => b.cid === c.id), st = cpStake();
   const n = Math.max(1, Math.round(1 / c.p)), t = ((S.coupons.totals || {})[c.kind]) || { n: 0 }, hit = c.legs.filter((g) => g.state === "won").length;
   const fin = { won: `Купон зашёл, коэффициент ${(c.final || c.odds).toFixed(2)}`, lost: `Купон не зашёл: угадано ${hit} из ${c.legs.length}${c.legs.some(cpLive) ? ", остальные ещё играют" : ""}`, void: "Все матчи отменены, это возврат", none: "Счёт так и не пришёл" }[c.result];
+  const begun = c.legs[0].kickoff <= now;
   let h = head + `<div class="card cpn">`;
   if (list.length > 1) h += `<div class="seg wide">${list.map((x) => `<button class="${x === c ? "on" : ""}" data-cp="${x.kind}" type="button">${CP_NAME[x.kind]}</button>`).join("")}</div>`;
   h += c.legs.map(legRow).join("");
   if (c.result) h += `<div class="cp-sum"><b class="${c.result === "won" ? "pos" : ""}">${fin}</b></div>`;
   else h += `<div class="cp-sum"><b>Все вместе: <span class="num">${c.odds.toFixed(2)}</span></b><span>Заходит примерно 1 раз из ${n}</span></div>
-    <p class="muted">${st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * c.odds)}. ` : ""}В среднем с каждых 100 ${CUR} на таких купонах теряешь около ${Math.round((1 - c.p * c.odds) * 100)}\u00a0${CUR}.</p>`;
+    <p class="muted">${begun ? "Первый матч уже начался, ставить поздно. " : st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * c.odds)}. ` : ""}В среднем с каждых 100 ${CUR} на таких купонах теряешь около ${Math.round((1 - c.p * c.odds) * 100)}\u00a0${CUR}.</p>`;
   if (bet) h += `<p class="muted">В журнале: ${money(bet.stake)} по ${bet.odds.toFixed(2)}.</p>`;
-  else if (!c.result) h += (st ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +
+  else if (!c.result) h += (st || begun ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +
     `<div class="btns"><button class="btn" data-cpbet="${esc(c.id)}" type="button">Я поставил</button><button class="btn" data-misli type="button">Открыть misli.az</button></div>`;
   h += `<p class="muted cp-all">${t.n ? `За всё время: ${t.n} ${plural(t.n, "купон", "купона", "купонов")}, зашло ${t.won}. Если ставить по 1 ${CUR}, итог <b class="${t.profit >= 0 ? "pos" : "negc"}">${t.profit > 0 ? "+" : ""}${money(t.profit)}</b>.` : "Счёт за всё время появится после первого сыгранного купона."}${wait ? " " + wait : ""}</p>`;
   return h + `</div>`;
