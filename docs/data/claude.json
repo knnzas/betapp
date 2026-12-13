@@ -19,6 +19,12 @@
    ],
    "at": 1797138328032,
    "confidence": 1,
+   "against": [],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
    "experts": [
     {
      "site": "squawka.com",
@@ -52,7 +58,13 @@
     }
    ],
    "at": 1797064923908,
-   "confidence": 1
+   "confidence": 1,
+   "against": [],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
   },
   "3114625": {
    "verdict": "skip",
@@ -78,7 +90,13 @@
     }
    ],
    "at": 1797064923908,
-   "confidence": 1
+   "confidence": 1,
+   "against": [],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
   },
   "3114918": {
    "verdict": "skip",
@@ -104,7 +122,13 @@
     }
    ],
    "at": 1797064923908,
-   "confidence": 1
+   "confidence": 1,
+   "against": [],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
   }
  },
  "reviews": {},

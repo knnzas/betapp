@@ -21,7 +21,7 @@
   "menu_url": "https://knnzas.github.io/betapp/",
   "digest_day": "2026-12-13",
   "apif_alerted": 1797150632755,
-  "menu_v": 2
+  "menu_v": 3
  },
  "known": {
   "3119409": {
@@ -827,6 +827,12 @@
    "kickoff": 1797791400000,
    "home": "FC Schalke 04",
    "away": "Borussia Monchengladbach"
+  },
+  "3125873": {
+   "league": "seriea",
+   "kickoff": 1797795900000,
+   "home": "Atalanta BC",
+   "away": "Napoli"
   }
  },
  "scores_asked": {
