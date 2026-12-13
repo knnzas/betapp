@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 405,
-  "used_today": 39,
+  "remaining": 403,
+  "used_today": 41,
   "day": "2026-12-13",
   "far_today": 10,
   "remaining_reset": 500,
@@ -803,6 +803,12 @@
    "kickoff": 1797784200000,
    "home": "Arsenal",
    "away": "Manchester United"
+  },
+  "3125769": {
+   "league": "seriea",
+   "kickoff": 1797786000000,
+   "home": "Genoa",
+   "away": "Udinese"
   }
  },
  "scores_asked": {
