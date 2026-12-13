@@ -385,7 +385,7 @@ function ownCoupon() {
     if (legs.some((l) => !l.exact)) h += `<p class="muted">≈ значит примерно: этот матч подробно ещё не разобран.</p>`;
     if (need > legs.length) h += `<div class="banner warn" style="margin:10px 0 0">misli не примет: матчей в купоне должно быть минимум ${need}.</div>`;
     h += (st ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +
-      `<div class="btns"><button class="btn" data-cpbet="own" type="button">Я поставил</button><button class="btn" data-misli type="button">Открыть misli.az</button></div>`;
+      `<div class="btns"><button class="btn pri" data-build="own" type="button">Собрать на misli</button><button class="btn" data-cpbet="own" type="button">Я поставил</button></div>`;
   }
   return h + `<div class="btns"><button class="btn danger full" data-dclear type="button">Очистить купон</button></div>`;
 }
@@ -450,7 +450,7 @@ function couponBlock() {
     <p class="muted">${begun ? "Первый матч уже начался, ставить поздно. " : st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * c.odds)}. ` : ""}В среднем с каждых 100 ${CUR} на таких купонах теряешь около ${Math.round((1 - c.p * c.odds) * 100)}\u00a0${CUR}.</p>`;
   if (bet) h += `<p class="muted">В журнале: ${money(bet.stake)} по ${bet.odds.toFixed(2)}.</p>`;
   else if (!c.result) h += (st || begun ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +
-    `<div class="btns"><button class="btn" data-cpbet="${esc(c.id)}" type="button">Я поставил</button><button class="btn" data-misli type="button">Открыть misli.az</button></div>`;
+    `<div class="btns">${begun ? "" : `<button class="btn pri" data-build="${esc(c.id)}" type="button">Собрать на misli</button>`}<button class="btn" data-cpbet="${esc(c.id)}" type="button">Я поставил</button></div>`;
   h += `<p class="muted cp-all">${t.n ? `За всё время: ${t.n} ${plural(t.n, "купон", "купона", "купонов")}, зашло ${t.won}. Если ставить по 1 ${CUR}, итог <b class="${t.profit >= 0 ? "pos" : "negc"}">${t.profit > 0 ? "+" : ""}${money(t.profit)}</b>.` : "Счёт за всё время появится после первого сыгранного купона."}${wait ? " " + wait : ""}</p>`;
   return h + `</div>`;
 }
@@ -607,20 +607,66 @@ function sourcesTable(m) {
     ${rows.map(([n, v]) => `<tr><td>${esc(n)}</td>${v.map((x, i) => `<td${pk === ["1", "X", "2"][i] ? ' style="color:var(--val)"' : ""}>${x == null ? "—" : pc(x)}<div class="bar"><i style="width:${x == null ? 0 : x * 100}%;${pk === ["1", "X", "2"][i] ? "background:var(--val)" : ""}"></i></div></td>`).join("")}</tr>`).join("")}
     </table></details>`;
 }
+/* misli.az: ссылка открывает нужный матч, а готовую ставку по ссылке сайт не принимает.
+   Поэтому пишем, что там нажать, теми же словами и в тех же вкладках, что на сайте. */
+const MISLI = "https://www.misli.az/idman-novleri";
+const openUrl = (u) => (tg ? tg.openLink(u) : window.open(u, "_blank", "noopener"));
+const misliUrl = (id, kickoff) => (/^\d+$/.test(String(id)) && kickoff > Date.now() ? `${MISLI}-canli-merc-teferruati/futbol/${id}` : `${MISLI}/futbol`);
+function misliPath(b) {
+  const o = String(b.outcome), ln = b.line ?? null, au = (c) => (c === "O" ? "ÜST" : "ALT"), yn = (c) => (c === "Y" ? "Bəli" : "Xeyr");
+  const side = { 1: "ESK", 2: "QK", X: "Bərabərlik" };
+  const f = {
+    "1x2": () => ["Populyar", "Oyun Nəticəsi 1X2", o],
+    dc: () => ["Populyar", "Cüt Şans", o],
+    dnb: () => ["Populyar", "Bərabərlik Geri Ödəniş", o],
+    btts: () => ["Populyar", "Hər İki Komanda Qol Vuracaq", yn(o)],
+    ou: () => ["Populyar", "Alt/Üst", `${ln} ${au(o)}`],
+    hou: () => ["Qollar", "ESK Alt/Üst", `${ln} ${au(o)}`],
+    aou: () => ["Qollar", "QK Alt/Üst", `${ln} ${au(o)}`],
+    rng: () => ["Qollar", "Ümumi Qollar (qol aralığı)", o === "6-99" ? "6+" : o],
+    hc: () => ["Foralar", `Fora 1X2, строка, где +${Math.abs(ln)} ${ln > 0 ? "слева" : "справа"}`, o],
+    ro: () => ["İkili", `Oyun Nəticəsi 1X2 + Alt/Üst ${ln}`, `${o[0]}+${au(o[1])}`],
+    rb: () => ["İkili", "Oyun Nəticəsi 1X2 + Hər İki Komanda Qol Vuracaq", `${o[0]} + ${yn(o[1])}`],
+    ob: () => ["İkili", `Alt/Üst ${ln} + Hər İki Komanda Qol Vuracaq`, `${o[0] === "O" ? "Üst" : "Alt"} + ${yn(o[1])}`],
+    or: () => ["İkili", `${side[o[0]]} və ya ${o[1] === "O" ? "Üst" : "Alt"} ${ln}`, "Bəli"],
+    hwn: () => ["İkili", "ESK Qol Buraxmadan Qazanacaq", "Bəli"],
+    awn: () => ["İkili", "QK Qol Buraxmadan Qazanacaq", "Bəli"],
+  }[b.market];
+  return f ? f() : null;
+}
+const pathHtml = (b) => { const p = misliPath(b); return p ? `${esc(p[0])} → ${esc(p[1])} → <b>${esc(p[2])}</b>` : ""; };
+/* купон по шагам: корзина misli сама копит ставки, пока матчи открываются в одном браузере */
+function buildStart(cp) {
+  const c = cp === "own" ? null : S.coupons.list.find((x) => x.id === cp);
+  const legs = cp === "own" ? draftLegs().filter((l) => !l.gone).map((l) => ({ id: l.mid, home: l.home, away: l.away, kickoff: l.kickoff, market: l.market, line: l.line, outcome: l.outcome, label: l.label, odds: l.o.odds }))
+    : c ? c.legs.map((g) => ({ id: g.mid, home: g.home, away: g.away, kickoff: g.kickoff, market: g.market || "1x2", line: g.line ?? null, outcome: g.outcome, label: g.label || "Победа " + (g.outcome === "1" ? g.home : g.away), odds: g.odds })) : [];
+  if (!legs.length) return;
+  S.build = { cp, legs, done: [] };
+  buildModal();
+}
+function buildModal() {
+  const { cp, legs, done } = S.build, next = legs.findIndex((l, i) => !done.includes(i) && l.kickoff > Date.now());
+  modal(`<h2>Собрать на misli.az</h2><p class="muted m-sub">Открывай матчи по очереди и нажимай нужный коэффициент. Ставки сами копятся в купоне misli. Сумму и «İndi Oyna» нажимаешь ты.</p>
+    <div class="steps">${legs.map((l, i) => { const late = l.kickoff <= Date.now(); return `<button class="step${i === next ? " now" : ""}" data-step="${i}" ${late ? "disabled" : ""} type="button"><span class="step-n">${done.includes(i) ? ico("won") : i + 1}</span>
+      <span class="step-t">${esc(l.home)} — ${esc(l.away)}<small>${esc(l.label)} · ${l.odds.toFixed(2)}</small><small class="path">${late ? "матч уже начался" : pathHtml(l)}</small></span></button>`; }).join("")}</div>
+    <div class="stack">${next >= 0 ? `<button class="btn pri" data-step="${next}" type="button">Открыть матч ${next + 1} из ${legs.length}</button>` : ""}
+    <button class="btn${next < 0 ? " pri" : ""}" data-cpbet="${esc(cp)}" type="button">Я поставил, записать</button>
+    <button class="btn ghost" data-close type="button">Закрыть</button></div>`);
+}
 const betAttr = (mk, o) => `data-bet="${esc([mk.key, o.key, mk.line ?? ""].join("|"))}"`;
 /* советы по этому матчу: главный крупно, остальные ниже */
 function tipsCard(m) {
   const [main, ...rest] = m.tips || [];
   if (!main) return "";
-  const place = (t) => `<p class="muted az">На misli: ${esc(t.az)}</p>`;
+  const place = (t) => `<p class="muted az">На misli: ${pathHtml({ market: t.m, line: t.l, outcome: t.o })}</p>`;
   return `<div class="card win"><h3>Что ставить</h3>
     <button class="verdict tip1" data-tip="${esc(main.k)}" type="button">${betBox(main.label, main.p, main.odds)}</button>
     ${againstNote(m, main) ? `<p class="note">${esc(againstNote(m, main))}</p>` : ""}<p class="prose" style="margin:10px 0 0">${esc(main.why)}</p>${place(main)}
     ${isGood(m, main) || tipChip(m, main) ? `<div class="chips">${isGood(m, main) ? `<span class="chip v">цена выше обычной</span>` : ""}${tipChip(m, main)}</div>` : ""}
     ${rest.length ? `<div class="alt-h">Ещё подходит</div>` + rest.map((t) => `<button class="alt" data-tip="${esc(t.k)}" type="button"><span>${esc(t.label)}<small>${FAMS[t.fam]} · шанс ${pc(t.p)}</small></span><b class="num">${t.odds.toFixed(2)}</b></button>
       <details class="fold in alt-w" data-k="why-${esc(t.k)}"><summary>Почему</summary>${againstNote(m, t) ? `<p class="note">${esc(againstNote(m, t))}</p>` : ""}<p class="prose" style="margin:0">${esc(t.why)}</p>${place(t)}${tipChip(m, t)}</details>`).join("") : ""}
-    <p class="muted" style="margin:12px 0 0">Нажми на ставку, чтобы добавить её в свой купон или записать.${main.ev < 0 ? ` Если ставить так всегда, в среднем теряешь около ${Math.max(1, Math.round(-main.ev * 100))}\u00a0${CUR} с каждых 100.` : ""}</p>
-    <div class="btns"><button class="btn full" data-misli type="button">Открыть misli.az</button></div></div>`;
+    <p class="muted" style="margin:12px 0 0">Нажми на ставку, чтобы открыть её на misli, добавить в купон или записать.${main.ev < 0 ? ` Если ставить так всегда, в среднем теряешь около ${Math.max(1, Math.round(-main.ev * 100))}\u00a0${CUR} с каждых 100.` : ""}</p>
+    <div class="btns"><button class="btn full" data-misli="${esc(m.id)}" type="button">Открыть матч на misli.az</button></div></div>`;
 }
 function marketsCard(m) {
   const rows = m.more || [];
@@ -662,7 +708,7 @@ function detail(m) {
     const st = stakeFor(p.p, p.odds);
     h += `<div class="card win"><h3>Цена выше обычной</h3>${betBox(p.label, p.p, p.odds)}
       <p class="prose" style="margin:10px 0 0">Шанс примерно ${Math.round(p.p * 100)} из 100, а misli платит так, будто он ${Math.round(100 / p.odds)}. Такое бывает редко. Ставка всё равно может проиграть.${st ? ` По твоим настройкам это ${money(st)}.` : ""}</p>
-      <div class="btns"><button class="btn pri" data-place type="button">Записать ставку</button><button class="btn" data-misli type="button">Открыть misli.az</button></div></div>`;
+      <div class="btns"><button class="btn pri" data-place type="button">Записать ставку</button><button class="btn" data-misli="${esc(m.id)}" type="button">Открыть на misli.az</button></div></div>`;
   }
   h += tipsCard(m) + odds3;
   if (c) h += opinions(m, c);
@@ -811,7 +857,7 @@ function setDraft(next, text) {
 }
 function placeHead({ m, b }) {
   const [main, note] = splitLabel(b.label);
-  return `<h2>${esc(main)}</h2><p class="muted m-sub">${note ? esc(note) + "<br>" : ""}${esc(m.home)} — ${esc(m.away)}${b.az ? `<br>На misli: ${esc(b.az)}` : ""}</p>`;
+  return `<h2>${esc(main)}</h2><p class="muted m-sub">${note ? esc(note) + "<br>" : ""}${esc(m.home)} — ${esc(m.away)}</p>`;
 }
 /* шаг 1: что сделать со ставкой; запись в журнал открывается отдельно */
 function placeModal(m, b) {
@@ -820,7 +866,9 @@ function placeModal(m, b) {
   const was = S.draft.find((d) => String(d.mid) === String(m.id)), same = was && was.market === b.market && was.outcome === b.outcome && (was.line ?? null) === (b.line ?? null);
   modal(`${placeHead(S.placing)}
     <div class="m-nums">${b.fairP ? `<span><b class="num c-${lvl(b.fairP)}">${Math.round(b.fairP * 100)}%</b> шанс</span>` : ""}<span><b class="num">${b.odds.toFixed(2)}</b> коэффициент</span></div>
-    <div class="stack">${same ? `<button class="btn danger" data-drm="${esc(m.id)}" type="button">Убрать из моего купона</button>` : `<button class="btn pri" data-draft type="button">${was ? "Заменить ставку в моём купоне" : "Добавить в мой купон"}</button>`}
+    ${misliPath(b) ? `<p class="note path">На misli нажми: ${pathHtml(b)}</p>` : ""}
+    <div class="stack"><button class="btn pri" data-misli="${esc(m.id)}" type="button">Открыть на misli.az</button>
+    ${same ? `<button class="btn danger" data-drm="${esc(m.id)}" type="button">Убрать из моего купона</button>` : `<button class="btn" data-draft type="button">${was ? "Заменить ставку в моём купоне" : "Добавить в мой купон"}</button>`}
     <button class="btn" data-record type="button">Уже поставил, записать в журнал</button>
     <button class="btn ghost" data-close type="button">Закрыть</button></div>`);
 }
@@ -894,7 +942,7 @@ document.addEventListener("click", async (e) => {
   }
   if (ds.tip) {
     const m = matchById(S.openId), t = m && allTips(m).find((x) => x.k === ds.tip);
-    if (t) placeModal(m, { market: t.m, line: t.l, outcome: t.o, label: t.label, odds: t.odds, fairP: t.p, az: t.az });
+    if (t) placeModal(m, { market: t.m, line: t.l, outcome: t.o, label: t.label, odds: t.odds, fairP: t.p });
     return;
   }
   if (ds.revall !== undefined) { S.revAll = true; render(); return; }
@@ -921,7 +969,15 @@ document.addEventListener("click", async (e) => {
   if (ds.promo !== undefined) { const u = "https://www.misli.az/kampaniyalar"; tg ? tg.openLink(u) : window.open(u, "_blank"); return; }
   if (ds.close !== undefined) { closeModal(); return; }
   if (ds.add !== undefined) { manualModal(); return; }
-  if (ds.misli !== undefined) { const u = "https://www.misli.az/idman-novleri/futbol"; tg ? tg.openLink(u) : window.open(u, "_blank"); return; }
+  if (ds.misli !== undefined) { const m = matchById(ds.misli); openUrl(m ? misliUrl(m.id, m.kickoff) : `${MISLI}/futbol`); return; }
+  if (ds.build) { buildStart(ds.build); return; }
+  if (ds.step) {
+    const i = +ds.step, l = S.build.legs[i];
+    if (l.kickoff <= Date.now()) { toast("Матч уже начался"); buildModal(); return; }
+    openUrl(misliUrl(l.id, l.kickoff));
+    if (!S.build.done.includes(i)) S.build.done.push(i);
+    buildModal(); return;
+  }
   if (ds.link) { e.preventDefault(); const u = safeUrl(ds.link); if (u) { tg ? tg.openLink(u) : window.open(u, "_blank", "noopener"); } return; }
   if (ds.save) {
     const odds = parseFloat($("#fOdds").value), stake = parseFloat($("#fStake").value);

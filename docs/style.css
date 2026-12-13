@@ -399,3 +399,15 @@ input { caret-color: var(--val); }
 .best .odd { padding-bottom: 16px; }
 .top { gap: 12px; }
 @media (max-width: 350px) { .bank-pill { padding: 0 10px; font-size: 13px; } .top-sub { font-size: 12px; } }
+
+/* --- что нажать на misli, купон по шагам --- */
+.path b { color: var(--tx); font-weight: 700; }
+.note.path { margin: 0 0 14px; }
+.steps { display: grid; gap: 8px; margin: 4px 0 16px; }
+.step { display: flex; gap: 12px; align-items: flex-start; width: 100%; min-height: 44px; padding: 12px; text-align: left; background: var(--s2); border: 1px solid var(--line); border-radius: 12px; }
+.step.now { border-color: var(--val); }
+.step:disabled { opacity: .55; }
+.step-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--s3); font-size: 13px; font-weight: 700; }
+.step-n .ico { width: 18px; height: 18px; color: var(--val); }
+.step-t { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.step-t small { display: block; margin-top: 2px; color: var(--mu); font-size: 13px; font-weight: 500; }
