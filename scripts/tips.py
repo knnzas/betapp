@@ -57,6 +57,11 @@ def check(market, outcome, line, gh, ga):
     return False
 
 
+def goals_n(n):
+    """2 гола, 5 голов (для фор: в сколько мячей разница)."""
+    return f"{n:g} " + ("гол" if n == 1 else "гола" if n < 5 else "голов")
+
+
 def label(market, outcome, line, h, a):
     win = {"1": f"победа {h}", "X": "ничья", "2": f"победа {a}"}
     ou = lambda c, ln=line: f"{'больше' if c == 'O' else 'меньше'} {ln:g} голов"
@@ -70,8 +75,8 @@ def label(market, outcome, line, h, a):
     if market == "hc":
         team, need = (h, 1 - line) if outcome == "1" else (a, 1 + line)   # с какой разницей команда должна сыграть
         if need >= 1:
-            return f"{team} победит с разницей {need:g}+"
-        return f"{team} не проиграет" if need == 0 else f"{team} не проиграет с разницей {1 - need:g}+"
+            return f"{team} победит минимум в {goals_n(need)}"
+        return f"{team} не проиграет" if need == 0 else f"{team} не проиграет в {goals_n(1 - need)} и больше"
     if market == "ou":
         return up(ou(outcome)) + (f" (ровно {line:g}: возврат)" if line == int(line) else "")
     if market in ("hou", "aou"):

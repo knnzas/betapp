@@ -238,7 +238,7 @@ if __name__ == "__main__":
     assert ck("dnb", "1", None, 1, 1) is None and ck("ou", "O", 3.0, 2, 1) is None and ck("aou", "O", 1.5, 0, 2) and not ck("hou", "U", 0.5, 1, 0)
     assert ck("ro", "1O", 2.5, 2, 1) and not ck("ro", "1O", 2.5, 2, 0) and ck("or", "XU", 2.5, 2, 0) and not ck("or", "XU", 2.5, 3, 0)
     assert ck("rb", "2N", None, 0, 1) and ck("ob", "UY", 2.5, 1, 1) and ck("rng", "6-99", None, 4, 3) and ck("hwn", "Y", None, 1, 0) and not ck("awn", "Y", None, 1, 2)
-    assert tips.label("hc", "1", -1.0, "H", "A") == "H победит с разницей 2+" and tips.label("hc", "2", -2.0, "H", "A") == "A не проиграет с разницей 2+"
+    assert tips.label("hc", "1", -1.0, "H", "A") == "H победит минимум в 2 гола" and tips.label("hc", "2", -2.0, "H", "A") == "A не проиграет в 2 гола и больше"
     assert tips.label("hc", "2", -1.0, "H", "A") == "A не проиграет" == tips.label("dc", "X2", None, "H", "A") and tips.label("aou", "U", 1.5, "H", "A") == "A забьёт не больше 1"
     g = tips.grid(1.7, 1.1, -0.05)
     assert abs(sum(map(sum, g)) - 1) < 1e-9 and tips.chance(g, "dnb", "1", None)[1] > 0.2

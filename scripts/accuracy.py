@@ -20,7 +20,7 @@ def _value(row):
 TACTICS = {
     "fav": ("Всегда фаворит misli", lambda r: min(OUT, key=lambda k: r["odds"][k])),
     "claude": ("Исход от Claude", lambda r: _top(r["p"]["claude"]) if "claude" in r["p"] else None),
-    "fair": ("Самая честная цена", _value),
+    "fair": ("Где цена лучше", _value),
 }
 
 
