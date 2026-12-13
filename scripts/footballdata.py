@@ -56,6 +56,33 @@ def _facts(rows):
             "goals": round(sum(h + a for h, a in d) / len(d), 2), "over25": share(lambda h, a: h + a > 2), "btts": share(lambda h, a: h > 0 and a > 0)}
 
 
+def pack(rows):
+    """Сыгранные матчи коротко: [начало в секундах, хозяева, гости, голы хозяев, голы гостей]. По ним считаются рейтинги и сравниваются модели."""
+    return sorted([r["k"] // 1000, r["h"], r["a"], r["gh"], r["ga"]] for r in rows if r["st"] == "FT" and r["gh"] is not None and r["ga"] is not None)
+
+
+def backfill(key, leagues, hist, now, per_run=8, seasons=3):
+    """Прошлые сезоны: каждый берём один раз и больше не трогаем. Сбой или отказ сервиса остальным данным не мешает.
+    hist: {"лига:год": {"at", "rows"}}; у недоступного сезона вместо rows стоит off."""
+    if not key or now < hist.get("retry_at", 0):
+        return []
+    d = datetime.fromtimestamp(now / 1000, timezone.utc)
+    year = d.year if d.month >= 7 else d.year - 1
+    todo = [(lg, y) for y in range(year - 1, year - 1 - seasons, -1) for lg in leagues if lg.get("fd") and lg["key"] != "ucl" and f"{lg['key']}:{y}" not in hist]
+    for lg, y in todo[:per_run]:
+        try:
+            rows = pack(_get(key, f"/competitions/{lg['fd']}/matches?season={y}", [1]))
+        except HttpError as e:
+            if e.status in (400, 403, 404):   # этого сезона в бесплатном доступе нет
+                hist[f"{lg['key']}:{y}"] = {"at": now, "off": e.status}
+                continue
+            hist["retry_at"] = now + H
+            return [f"прошлые сезоны: HTTP {e.status}"]
+        hist[f"{lg['key']}:{y}"] = {"at": now, "rows": rows}
+        log("прошлый сезон", lg["key"], y, len(rows))
+    return []
+
+
 def _get(key, path, calls):
     if calls:
         time.sleep(6.5)
@@ -83,10 +110,10 @@ def update(key, leagues, matches, waiting, cache, now):
             for i, j in match_events(ours, rows, lambda x: (x[1]["kickoff"], x[1]["home"], x[1]["away"]), lambda r: (r["k"], r["h"], r["a"])).items():
                 done[ours[i][0]] = {"gh": rows[j]["gh"], "ga": rows[j]["ga"], "status": rows[j]["st"]}
         playing = {m["league"] for m in matches}
-        old = sorted((k for k in codes if k in playing and (now - comps.get(k, {}).get("at", 0) > REFRESH or "facts" not in comps[k])), key=lambda k: comps.get(k, {}).get("at", 0))
+        old = sorted((k for k in codes if k in playing and (now - comps.get(k, {}).get("at", 0) > REFRESH or "rows" not in comps[k])), key=lambda k: comps.get(k, {}).get("at", 0))
         for k in old[:PER_RUN]:
             rows = _get(key, f"/competitions/{codes[k]}/matches", calls)
-            comps[k] = {"at": now_ms(), "teams": _table(rows), "avg": _avg(rows), "facts": _facts(rows),
+            comps[k] = {"at": now_ms(), "teams": _table(rows), "avg": _avg(rows), "facts": _facts(rows), "rows": pack(rows),
                         "next": [{f: r[f] for f in ("id", "k", "h", "a")} for r in rows if now - 3 * H < r["k"] < now + 9 * 24 * H]}
             log("football-data", k, len(rows))
     except HttpError as e:

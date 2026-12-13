@@ -205,6 +205,11 @@ def run(state):
     footballdata.attach(matches, fd_cache)
     if not errs:
         errors += [f"football-data.org: {e}" for e in footballdata.head2head(fd_key, matches, fd_cache, now)]
+        hist = load_json(STATE_DIR / "seasons.json", {})
+        size = len(hist)
+        errors += [f"football-data.org: {e}" for e in footballdata.backfill(fd_key, cfg["leagues"], hist, now)]
+        if len(hist) != size:
+            save_json(STATE_DIR / "seasons.json", hist)
     status["footballdata"] = {"key": bool(fd_key), "ok": bool(fd_key) and not errs, "leagues": len(fd_cache.get("comps", {}))}
 
     for m in matches:
