@@ -52,7 +52,7 @@ h2, h3, h4 { font-weight: 700; }
 .logo i { font-style: normal; color: var(--amb); text-shadow: 2px 2px 0 var(--amb-d); }
 .top-sub { color: var(--mu); font-size: 14px; line-height: 1.15; margin-top: 7px; display: flex; gap: 6px; align-items: center; }
 .dot { flex: none; width: 8px; height: 8px; background: var(--val); animation: blink 1.6s steps(1) infinite; }
-.dot.warn { background: var(--amb); } .dot.bad { background: var(--neg); }
+.dot.warn { background: var(--amb); } .dot.bad { background: var(--neg); } .dot.rest { background: var(--blu); }
 .bank-pill { flex: none; min-height: 46px; padding: 5px 10px; text-align: right; white-space: nowrap; background: var(--bg); border: 2px solid var(--line); color: var(--amb); font: 400 13px/1 var(--big); }
 .bank-pill small { display: block; margin-bottom: 6px; color: var(--mu); font: 500 14px/1 var(--ui); }
 .bank-pill .cur { font: 700 17px/1 var(--ui); }

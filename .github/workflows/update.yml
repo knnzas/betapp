@@ -3,7 +3,12 @@ name: Обновление данных
 on:
   schedule:
     - cron: "4,19,34,49 * * * *"   # каждые 15 минут: GitHub иногда пропускает запуски, так пропуск незаметен
-  workflow_dispatch: {}       # кнопка «Run workflow» для ручного запуска
+  workflow_dispatch:          # кнопка «Run workflow»; её же раз в 15 минут нажимает cron-job.org
+    inputs:
+      full:
+        description: "Обновить всё, даже если сегодня день отдыха"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -41,6 +46,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           APP_URL: ${{ vars.APP_URL }}
+          MAY_REST: ${{ inputs.full && '0' || '1' }}
         run: python scripts/run.py
 
       - name: Сохранить результат

@@ -51,6 +51,19 @@ class Bot:
         except HttpError as e:
             log("telegram menu error", e.status)
 
+    def asked(self, state):
+        """Есть ли непрочитанная команда владельца. Сообщения не помечает прочитанными: это сделает полный запуск."""
+        if not (self.token and self.chat_id):
+            return False
+        qs = urlencode({"offset": state.get("offset", 0), "timeout": 0, "allowed_updates": '["message"]'})
+        try:
+            data, _ = http_json(API.format(token=self.token, method="getUpdates") + "?" + qs)
+        except Exception as e:
+            log("telegram getUpdates error", type(e).__name__)
+            return False
+        msgs = [u.get("message") or {} for u in data.get("result", [])]
+        return any(str((m.get("chat") or {}).get("id", "")) == self.chat_id and (m.get("text") or "").strip().startswith("/") for m in msgs)
+
     def process_updates(self, state):
         """Читает новые сообщения боту. Возвращает набор команд владельца."""
         if not self.token:

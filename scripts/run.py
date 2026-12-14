@@ -13,6 +13,7 @@ import misli  # noqa: E402
 import model  # noqa: E402
 import oddsapi  # noqa: E402
 import opinions  # noqa: E402
+import rest  # noqa: E402
 import review  # noqa: E402
 import sources  # noqa: E402
 import stats as day_stats  # noqa: E402
@@ -121,10 +122,25 @@ def main():
         if os.environ.get(k):
             os.environ[k] = os.environ[k].strip()
     state = load_json(STATE_DIR / "state.json", {})
+    if os.environ.get("MAY_REST") == "1" and sleeping(state):
+        return
     try:
         run(state)
     finally:  # отметки «уже отправлено» и счётчики лимитов сохраняем даже при сбое
         save_json(STATE_DIR / "state.json", state, pretty=True)
+
+
+def sleeping(state):
+    """День отдыха: ничего не скачиваем и не сохраняем. Команда боту или сбой проверки будят."""
+    cfg, now = load_json(ROOT / "config.json", {}), now_ms()
+    prev = load_json(DATA_DIR / "matches.json", {})
+    if not rest.asleep(prev, state.get("known", {}), load_json(DATA_DIR / "results.json", {}), now, cfg):
+        return False
+    if Bot(os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"), None).asked(state.get("tg", {})):
+        log("день отдыха, но пришла команда: обновляю данные")
+        return False
+    log("день отдыха: матчей", prev["rest"]["n"], "- следующая проверка", local_dt(prev["rest"]["next"], cfg.get("timezone_offset_hours", 4)).strftime("%d.%m %H:%M"))
+    return True
 
 
 def run(state):
@@ -418,6 +434,7 @@ def run(state):
         "settings": {k: cfg[k] for k in ("min_ev", "min_prob", "max_odds")},
         "source_names": {**accuracy.NAMES, **sources.NAMES},
         "daily": [[m["id"], t["k"]] for m, t in today],
+        "rest": rest.plan(known, results, bool(((ai or {}).get("scan") or {}).get("found")), now, cfg) if misli_ok else None,
         "matches": matches,
     }
     save_json(DATA_DIR / "matches.json", out)

@@ -8,6 +8,8 @@
   "max_line_age_hours": 3,
   "odds_move_alert": 0.07,
   "digest_hour_local": 10,
+  "rest_min_matches": 2,
+  "rest_every_hours": 6,
   "odds_api_regions": "eu",
   "odds_api_markets": "h2h",
   "leagues": [

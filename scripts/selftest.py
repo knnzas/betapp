@@ -498,6 +498,34 @@ if __name__ == "__main__":
         assert footballdata.update("k", CFG["leagues"], [], wait, fc2, ko1 + 1) == ({}, ["HTTP 403"])
     assert len(tries) == 1 and footballdata.update(None, CFG["leagues"], [], wait, {}, ko1) == ({}, [])
     assert "1 раз из 6" in coupon.text_new([calm], 4, str) and "2.99" in coupon.text_done([calm, risky])
+    # день отдыха: сутки с 06:00 до 06:00 по Баку, меньше двух матчей
+    import rest
+    HH, rc = 3600 * 1000, {**CFG, "rest_min_matches": 2, "rest_every_hours": 6}
+    six = rest.day_start(1797300000000, 4)      # 06:00 по Баку
+    kn = lambda *hs: {str(i): {"kickoff": six + int(h * HH)} for i, h in enumerate(hs)}
+    assert common.local_dt(six, 4).strftime("%H:%M") == "06:00" and rest.day_start(six, 4) == six and rest.day_start(six - 1, 4) == six - 24 * HH
+    at8 = six + 2 * HH
+    assert rest.plan(kn(14, 18.75), {}, False, at8, rc) is None                    # два матча, второй в 00:45: обычный день
+    z = rest.plan(kn(14, 26), {}, False, at8, rc)
+    assert z["n"] == 1 and z["next"] == six + 4 * HH                               # сначала утренняя подборка в 10:00
+    assert rest.plan(kn(14), {}, False, six + 12.5 * HH, rc)["next"] == six + 13 * HH   # потом за час до матча
+    assert rest.plan(kn(14), {}, False, six + 13 * HH, rc)["next"] == six + 16.5 * HH   # и после него
+    assert rest.plan(kn(30, 31), {}, False, six + 20 * HH, rc)["next"] == six + 24 * HH # завтра матчи: встаём в 06:00
+    assert rest.plan(kn(), {}, False, six + 5 * HH, rc)["next"] == six + 11 * HH and rest.plan(kn(), {}, True, at8, rc) is None
+    assert rest.plan(kn(-2), {}, False, six + HH, rc) is None and rest.plan(kn(-2), {"0": {}}, False, six + HH, rc)["n"] == 0
+    assert rest.plan(kn(), {}, False, at8, {**rc, "rest_min_matches": 0}) is None  # выключено
+    pv = {"rest": z, "status": {"misli": {"ok": True}}}
+    assert rest.asleep(pv, kn(14), {}, at8 + HH, rc) and not rest.asleep(pv, kn(14), {}, z["next"], rc)
+    assert not rest.asleep(pv, kn(14, 15), {}, at8 + HH, rc) and not rest.asleep({**pv, "status": {"misli": {"ok": False}}}, kn(14), {}, at8 + HH, rc)
+    assert not rest.asleep({}, kn(), {}, at8, rc) and not rest.asleep({**pv, "rest": {**z, "day": "2020-01-01"}}, kn(14), {}, at8 + HH, rc)
+    import telegram
+    keep_http, tb = telegram.http_json, telegram.Bot("t", "7", None)
+    inbox = [{"update_id": 5, "message": {"chat": {"id": 9}, "text": "/today"}}]
+    telegram.http_json = lambda u: ({"result": inbox}, {})
+    assert not tb.asked({})                       # чужая команда не будит
+    inbox.append({"update_id": 6, "message": {"chat": {"id": 7}, "text": "/today"}})
+    assert tb.asked({}) and not telegram.Bot(None, "7", None).asked({})
+    telegram.http_json = keep_http
     import analyst
     from validate_claude import clean
     noon = data["generated_at"] // 86400000 * 86400000 + 12 * 3600 * 1000  # 16:00 по Баку
@@ -506,6 +534,7 @@ if __name__ == "__main__":
     d = {"tz": 4, "generated_at": noon, "matches": pm + [quiet]}
     assert [m["id"] for m in analyst.todo(d, {}, noon)] == [m["id"] for m in pm]  # днём только ставки
     assert len(analyst.todo({**d, "generated_at": noon - 5 * 3600 * 1000}, {}, noon - 5 * 3600 * 1000)) == 3  # утром и громкие
+    assert analyst.todo({**d, "matches": [quiet], "generated_at": noon - 5 * 3600 * 1000, "rest": {"n": 0}}, {}, noon - 5 * 3600 * 1000) == []  # в день отдыха Claude тоже отдыхает
     assert analyst.todo(d, {}, noon + 7 * 3600 * 1000) == []  # старые данные
     a, b = str(pm[0]["id"]), str(pm[1]["id"])
     one = analyst.merge({"matches": {a: {"verdict": "skip"}}}, {}, d, noon)

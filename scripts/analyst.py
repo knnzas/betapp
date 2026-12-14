@@ -51,6 +51,8 @@ def todo(data, prev, now):
              or not m.get("pick") and m["kickoff"] - now < 24 * H and candidates(m) and now - (old(m).get("at") or 0) > 12 * H]
     picks.sort(key=lambda m: m["kickoff"])
     loud = []
+    if data.get("rest"):    # день отдыха: завтрашние матчи разберём завтра, сейчас только найденная выгода
+        return picks[:12]
     if local_dt(now, data["tz"]).hour < 14:
         today = {mid for mid, _ in data.get("daily", [])}
         taken = {m["id"] for m in picks}

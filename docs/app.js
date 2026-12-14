@@ -390,9 +390,13 @@ function statusLine() {
   if (!d) { $("#updated").textContent = S.tried ? "нет связи" : "загрузка…"; $(".dot").className = "dot " + (S.tried ? "bad" : "warn"); return; }
   const age = Date.now() - d.generated_at;
   const dot = $(".dot");
-  dot.className = "dot" + (S.offline || !d.status.misli.ok || age > 3 * H ? " bad" : age > 75 * 60e3 ? " warn" : "");
-  $("#updated").textContent = (S.offline ? "нет связи, данные " : "обновлено ") + ago(d.generated_at);
+  dot.className = "dot" + (S.offline || !d.status.misli.ok ? " bad" : restNow() ? " rest" : age > 3 * H ? " bad" : age > 75 * 60e3 ? " warn" : "");
+  $("#updated").textContent = !S.offline && restNow() ? "отдых до " + hm(restNow().next) : (S.offline ? "нет связи, данные " : "обновлено ") + ago(d.generated_at);
 }
+
+/* день отдыха: матчей почти нет, бот проверяет цены реже. Опоздал больше чем на час: значит, это уже не отдых, а сбой */
+const restNow = () => { const r = S.data && S.data.rest; return r && Date.now() < r.next + H ? r : null; };
+const restWhen = (r) => (dayKey(r.next) === dayKey(Date.now()) ? "в " : "завтра в ") + hm(r.next);
 
 /* ---------- верх экрана: ответ на вопрос «есть ли что ставить» ---------- */
 function banners() {
@@ -411,6 +415,7 @@ function answer() {
   const scan = (S.ai || {}).scan, bets = betNow(), ids = new Set(bets.map(([m]) => m.id));
   let h = "";
   if (scan && scan.matches) h += bets.length ? `<div class="h"><b>Выгодные сейчас</b><span>проверено ставок: ${scan.bets}</span></div>` + bets.map(([m, t]) => (t ? tipCard([m, t]) : pickCard(m))).join("")
+    : restNow() ? say("oni-sleep", "Сегодня отдых", `${restNow().n ? "Сегодня всего один матч" : "Сегодня матчей нет"}, поэтому цены проверяю реже. Следующая проверка ${restWhen(restNow())}.`)
     : say("oni-sleep", "Выгодных ставок сейчас нет", `Проверил ${scan.bets} ${plural(scan.bets, "ставку", "ставки", "ставок")} в ${scan.matches} ${plural(scan.matches, "матче", "матчах", "матчах")}. Ниже самые подходящие, но по цене они в минусе.`);
   const watch = ((scan || {}).watch || []).filter((b) => { const m = matchById(b.mid); return m && m.kickoff > Date.now(); }).slice(0, 5);
   if (watch.length) h += `<details class="card fold" data-k="watch"><summary><h3>Под наблюдением: ${watch.length}</h3></summary><p class="muted" style="margin:0 0 6px">Похоже на выгоду, но чего-то не хватает. Ставить пока рано.</p>${watch.map((b) => `<button class="alt" data-open="${esc(b.mid)}" type="button"><span>${esc(b.label)}<small>${esc(b.home)} — ${esc(b.away)}, ${dmy(b.kickoff)} ${hm(b.kickoff)}. ${esc(b.why)}</small></span><b class="num">${b.odds.toFixed(2)}</b></button>`).join("")}</details>`;
@@ -945,6 +950,7 @@ function viewMore() {
     <p><b>Работа над ошибками.</b> После матча сравниваю совет со счётом и понемногу меняю расчёт. Это делает шансы точнее, но не гарантирует плюс.</p>
     <p><b>Сумма.</b> Не больше ${st.maxPct}% банка за раз.</p>
     <p><b>Купон вечера.</b> Беру советы разных видов, где misli забирает меньше. Чем больше матчей в купоне, тем больше общая наценка, поэтому в среднем он в минусе. Счёт обновляется примерно раз в 15 минут.</p>
+    <p><b>День отдыха.</b> Если за сутки (с 06:00 до 06:00) меньше двух матчей, бот проверяет цены раз в 6 часов, а не каждые 15 минут. Единственный матч проверит за час до начала и после игры.</p>
     <p><b>Мой купон.</b> Нажми на коэффициент в матче и выбери «Добавить в мой купон». Итоги по Азербайджану, Турции, Лиге Европы и Лиге конференций могут не прийти, тогда отметь результат в журнале сам.</p>
     <p><b>MBS 2.</b> Матч можно поставить только в экспрессе, минимум два события.</p>
     <p><b>Честно.</b> Гарантий прибыли нет. Ставь только то, что готов потерять.</p></div></details>`;
