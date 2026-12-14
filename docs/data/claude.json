@@ -1,28 +1,42 @@
 {
- "generated_at": 1797138328032,
+ "generated_at": 1797224742255,
  "model": "Claude",
  "matches": {
-  "3114521": {
+  "3115958": {
    "verdict": "skip",
-   "pick": "Без ставки: подробных превью пока нет",
-   "summary": "Свежих превью по матчу почти нет, подтверждённых составов и травм не нашёл. Squawka ждёт, что класс Arsenal пересилит организованный Bournemouth, но матч видят закрытым и малорезультативным. Оснований что-то менять нет.",
+   "pick": "Победа Atalanta BC",
+   "summary": "Подробных превью с составами пока нет, нашёлся только прогноз Squawka: 2:1 в пользу Atalanta. Гости слабо играют на выезде, но данных о травмах нет, поэтому уверенности мало.",
    "points": [
-    "Squawka: ожидаемые схемы обеих команд — 4-2-3-1",
-    "Squawka: игра выглядит плотной, с малым числом голов",
-    "Подтверждённых травм и дисквалификаций не найдено — это только предполагаемые составы"
+    "Squawka: Genoa выиграла 2 из 6 выездных игр, 4 проиграла",
+    "Atalanta пропускает почти в каждом недавнем матче лиги",
+    "Прошлая встреча 02.05.2026 закончилась 0:0"
    ],
    "sources": [
     {
-     "title": "Arsenal vs Bournemouth: превью, 13.12.26 — Squawka",
-     "url": "https://www.squawka.com/us/news/premier-league/match-preview-arsenal-vs-bournemouth-13-12-26-premier-league/"
+     "title": "Atalanta vs Genoa: прогноз — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/atalanta-vs-genoa-predictions-betting-tips-14-12-26/"
     }
    ],
-   "at": 1797138328032,
+   "at": 1797224742255,
+   "best": "1x2:1:",
    "confidence": 1,
-   "against": [],
+   "p": {
+    "1": 0.5,
+    "X": 0.27,
+    "2": 0.23
+   },
+   "against": [
+    "Atalanta пропускает почти в каждом недавнем матче лиги",
+    "Прошлая встреча закончилась 0:0"
+   ],
    "reject": {},
-   "factors": {},
-   "missing": [],
+   "factors": {
+    "tactics": "Squawka ждёт гол Krstovic и опасность от Osmajic у гостей."
+   },
+   "missing": [
+    "травмы и составы обеих команд",
+    "второй независимый прогноз"
+   ],
    "checked": {
     "injuries": false,
     "lineups": false,
@@ -33,114 +47,171 @@
      "site": "squawka.com",
      "name": "Squawka",
      "pick": "1",
-     "url": "https://www.squawka.com/us/news/premier-league/match-preview-arsenal-vs-bournemouth-13-12-26-premier-league/"
+     "url": "https://www.squawka.com/en/news/previews/atalanta-vs-genoa-predictions-betting-tips-14-12-26/"
     }
    ]
   },
-  "3114289": {
+  "3116097": {
    "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Дерби за первое место (Lazio 36 очков, Roma 33). У Roma нет Mancini (связки голеностопа), Wesley и Rensch; у Lazio дисквалифицирован Dele-Bashiru. Дерби непредсказуемы, перевеса не видно.",
+   "pick": "Juventus победит минимум в 2 гола",
+   "summary": "Модели сходятся: Juventus сильный фаворит. Squawka ждёт 3:1, BetClan даёт хозяевам 67%. Свежих данных о травмах нет, поэтому разбор неполный.",
    "points": [
-    "Lazio 36 очков, Roma 33",
-    "Mancini выбыл из-за травмы связок",
-    "Dele-Bashiru у Lazio дисквалифицирован"
+    "Squawka: Monza проиграла 6 из 7 выездных игр",
+    "Varela забил 12 из 22 голов Monza в лиге",
+    "BetClan: победа Juventus 67%, ничья 20%, Monza 13%; вероятнее всего счёт 3:1"
    ],
    "sources": [
     {
-     "title": "Lazio Roma, probabili formazioni — Sky Sport",
-     "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/lazio-roma-probabili-formazioni-15-giornata"
+     "title": "Juventus vs Monza: прогноз — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/juventus-vs-monza-predictions-betting-tips-14-12-26/"
     },
     {
-     "title": "Infortunio Mancini, salta il derby — Sky Sport",
-     "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/infortunio-mancini-roma-lazio-news"
-    },
-    {
-     "title": "Lazio-Roma probabili formazioni — RomaToday",
-     "url": "https://www.romatoday.it/sport/calcio/derby-lazio-roma-13-dicembre-probabili-formazioni.html"
+     "title": "Juventus vs Monza: прогноз — BetClan",
+     "url": "https://www.betclan.com/predictionsdetails/football/1550231/juventus-v-monza-prediction-h2h-tip-and-match-preview/"
     }
    ],
-   "at": 1797064923908,
+   "at": 1797224742255,
+   "best": "hc:1:-1",
    "confidence": 1,
-   "against": [],
+   "p": {
+    "1": 0.64,
+    "X": 0.22,
+    "2": 0.14
+   },
+   "against": [
+    "Monza пока забивает: Varela уже 12 голов",
+    "Фора -1 не заходит при победе 1:0 или 2:1"
+   ],
    "reject": {},
-   "factors": {},
-   "missing": [],
+   "factors": {
+    "tactics": "Monza сильно зависит от одного бомбардира — Varela."
+   },
+   "missing": [
+    "травмы и составы обеих команд"
+   ],
    "checked": {
     "injuries": false,
     "lineups": false,
     "news": false
-   }
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "1",
+     "url": "https://www.squawka.com/en/news/previews/juventus-vs-monza-predictions-betting-tips-14-12-26/"
+    },
+    {
+     "site": "betclan.com",
+     "name": "BetClan",
+     "pick": "1",
+     "url": "https://www.betclan.com/predictionsdetails/football/1550231/juventus-v-monza-prediction-h2h-tip-and-match-preview/"
+    }
+   ]
   },
-  "3114625": {
+  "3116102": {
    "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Bayern фаворит (около 1.70 у bet365), но Kimmich дисквалифицирован, а команда после поражения 5-3 от Slavia Praha. Hoffenheim тоже без нескольких игроков. Value не очевидно.",
+   "pick": "Хотя бы одна не забьёт",
+   "summary": "Матч выглядит равным и малоголевым: Squawka ждёт 1:0 в пользу Espanyol, Foresportia даёт почти равные шансы. Свежих новостей о составах нет.",
    "points": [
-    "Kimmich пропускает матч — дисквалификация",
-    "Bayern проиграл Slavia Praha 5-3 в середине недели",
-    "Hoffenheim 15-й, 13 очков; Bayern 2-й, 26 очков"
+    "Squawka: Espanyol 14-й, Celta 16-я, ждёт узкую победу хозяев 1:0",
+    "Foresportia: Espanyol 32%, ничья 32%, Celta 36%",
+    "Прошлая очная игра в феврале 2026 закончилась 2:2"
    ],
    "sources": [
     {
-     "title": "Hoffenheim vs Bayern — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/hoffenheim-vs-bayern-munich-predictions-sunday-13-12-2026/"
+     "title": "Espanyol vs Celta Vigo: прогноз — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/espanyol-vs-celta-vigo-predictions-betting-tips-14-12-26/"
     },
     {
-     "title": "Hoffenheim vs Bayern preview — KhelNow",
-     "url": "https://khelnow.com/football/hoffenheim-vs-bayern-munich-preview-bundesliga-202612"
-    },
-    {
-     "title": "Hoffenheim-Bayern Statistical Preview — WhoScored",
-     "url": "https://www.whoscored.com/matches/1995530/preview/germany-bundesliga-2026-2027-hoffenheim-bayern-munich"
+     "title": "Espanyol — Celta Vigo, 16-й тур — Foresportia",
+     "url": "https://www.foresportia.com/en/prediction/laliga/espanyol-barcelona-celta-vigo-2026-12-13/"
     }
    ],
-   "at": 1797064923908,
+   "at": 1797224742255,
+   "best": "btts:N:",
    "confidence": 1,
-   "against": [],
+   "p": {
+    "1": 0.32,
+    "X": 0.32,
+    "2": 0.36
+   },
+   "against": [
+    "Прошлая встреча в феврале 2026 закончилась 2:2, обе забили"
+   ],
    "reject": {},
    "factors": {},
-   "missing": [],
+   "missing": [
+    "травмы и составы обеих команд",
+    "второй прогноз"
+   ],
    "checked": {
     "injuries": false,
     "lineups": false,
     "news": false
-   }
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "1",
+     "url": "https://www.squawka.com/en/news/previews/espanyol-vs-celta-vigo-predictions-betting-tips-14-12-26/"
+    }
+   ]
   },
-  "3114918": {
+  "3116061": {
    "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Milan на серии из 5 побед, Napoli 9-й и нестабилен, но превью расходятся (1-1…2-1), а данные о составах противоречивы. Уверенного вывода нет.",
+   "pick": "Победа Hull City или меньше 2.5 голов",
+   "summary": "У Hull выбыл лучший бомбардир McBurnie (дисквалификация) и несколько игроков травмированы, но Squawka всё равно ждёт 1:0 в пользу хозяев и тотал меньше 2.5. Состав ещё не объявлен.",
    "points": [
-    "Milan — 4-й, 33 очка; Napoli — 9-й, 19 очков",
-    "Milan выиграл 5 матчей подряд",
-    "Составы в превью противоречат друг другу"
+    "Squawka: McBurnie дисквалифицирован, не играют Iroegbunam, Matazo, Stroud, Morita, Targett, Vaz",
+    "Squawka: Hull 49%, ничья 28%, Tottenham 23%",
+    "Очков: Hull 21, Tottenham 20; форма LWWDW против LWWDD"
    ],
    "sources": [
     {
-     "title": "Napoli vs AC Milan — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/napoli-vs-ac-milan-predictions-sunday-13-12-2026/"
+     "title": "Hull City vs Tottenham: превью — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-tottenham-14-12-26-premier-league/"
     },
     {
-     "title": "Napoli vs AC Milan prediction — Football Whispers",
-     "url": "https://footballwhispers.com/blog/napoli-vs-ac-milan-prediction-13-12-2026/"
-    },
-    {
-     "title": "Napoli vs AC Milan preview — The Stats Zone",
-     "url": "https://www.thestatszone.com/napoli-vs-ac-milan-preview-team-news-prediction-248265"
+     "title": "Hull vs Tottenham: прогноз — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/hull-vs-tottenham-predictions-betting-tips-14-12-26/"
     }
    ],
-   "at": 1797064923908,
+   "at": 1797224742255,
+   "best": "or:1U:2.5",
    "confidence": 1,
-   "against": [],
+   "p": {
+    "1": 0.45,
+    "X": 0.28,
+    "2": 0.27
+   },
+   "against": [
+    "Hull без лучшего бомбардира McBurnie и ещё шести игроков",
+    "Squawka-тип: тотал меньше 2.5 — 65%, но другая статья ждёт 2:1"
+   ],
    "reject": {},
-   "factors": {},
-   "missing": [],
+   "factors": {
+    "injuries": "Hull без McBurnie (дисквалификация) и ещё шестерых игроков.",
+    "tactics": "Squawka: ждёт тесный матч с малым числом голов."
+   },
+   "missing": [
+    "травмы Tottenham",
+    "официальные составы"
+   ],
    "checked": {
-    "injuries": false,
+    "injuries": true,
     "lineups": false,
-    "news": false
-   }
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "1",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-tottenham-14-12-26-premier-league/"
+    }
+   ]
   }
  },
  "reviews": {},
