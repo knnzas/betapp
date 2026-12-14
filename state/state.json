@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 385,
-  "used_today": 11,
+  "remaining": 384,
+  "used_today": 12,
   "day": "2026-12-14",
   "far_today": 10,
   "remaining_reset": 500,
@@ -841,6 +841,18 @@
    "kickoff": 1797796800000,
    "home": "Deportivo La Coruña",
    "away": "Real Madrid"
+  },
+  "3130124": {
+   "league": "turkey",
+   "kickoff": 1797613200000,
+   "home": "Amed SK",
+   "away": "Goztepe"
+  },
+  "3130122": {
+   "league": "turkey",
+   "kickoff": 1797613200000,
+   "home": "Kasimpasa SK",
+   "away": "Fenerbahce"
   }
  },
  "scores_asked": {
