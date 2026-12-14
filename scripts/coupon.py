@@ -109,7 +109,7 @@ def track(store, live, results, now):
                 continue
             f, lv = results.get(str(g["mid"])), live.get(g["mid"])
             if f and f["status"] in OFF:
-                g.update(state="void", min=None)
+                g.update(state="void", score=None, min=None)   # счёта нет: значит матч отменён, а не возврат по счёту
             elif f and f["status"] in DONE and f["gh"] is not None and f["ga"] is not None:
                 g.update(state=_state(g, f["gh"], f["ga"]), score=f"{f['gh']}:{f['ga']}", min=None)
             elif lv and g["kickoff"] <= now:
@@ -155,9 +155,9 @@ def text_news(items, esc):
     for c, legs in items:
         lines = [f"<b>{KINDS[c['kind']]['name']} купон</b>"]
         for g in legs:
-            icon, word = {"won": ("✅", "зашёл"), "lost": ("❌", "не зашёл"), "void": ("↩", "возврат"),
+            icon, word = {"won": ("✅", "зашёл"), "lost": ("❌", "не зашёл"), "void": ("↩", "возврат" if g["score"] else "матч отменён"),
                           "on": ("🟢", "пока заходит"), "off": ("🟡", "пока не заходит")}[g["state"]]
-            score = f" {g['score']}" if g["score"] and g["state"] != "void" else ""
+            score = f" {g['score']}" if g["score"] else ""
             lines.append(f"{icon} {esc(g['home'])} — {esc(g['away'])}{score}{' (' + str(g['min']) + '′)' if g['min'] else ''}: {word}\n     {esc(leg_label(g))}")
         n = len(c["legs"])
         hit = sum(g["state"] == "won" for g in c["legs"])

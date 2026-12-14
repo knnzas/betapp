@@ -479,7 +479,7 @@ function ownCoupon() {
 /* матчи своего купона в журнале */
 function legState(l) {
   const r = S.results[String(l.m)], started = l.t <= Date.now();
-  if (r) { const s = ["PST", "CANC", "ABD", "AWD", "WO"].includes(r.status) ? "void" : settle(l.k, l.o, l.l, r.gh, r.ga); if (s) return { s, score: s === "void" ? "" : `${r.gh}:${r.ga}` }; }
+  if (r) { const off = ["PST", "CANC", "ABD", "AWD", "WO"].includes(r.status), s = off ? "void" : settle(l.k, l.o, l.l, r.gh, r.ga); if (s) return { s, score: off ? "" : `${r.gh}:${r.ga}` }; }
   const lv = started && Date.now() - (S.live.at || 0) < 25 * 60e3 && (S.live.m || {})[String(l.m)];
   if (lv) return { s: settle(l.k, l.o, l.l, lv.gh, lv.ga) === "won" ? "on" : "off", score: `${lv.gh}:${lv.ga}`, min: lv.min };
   return { s: "wait", started };
@@ -487,7 +487,7 @@ function legState(l) {
 function betLegs(b) {
   return b.legs.map((l) => {
     const x = legState(l), late = x.started && Date.now() - l.t > 110 * 60e3;
-    const [ic, word] = { won: ["won", "зашёл"], lost: ["lost", "не зашёл"], void: ["void", "отменён"], on: ["on", "пока заходит"], off: ["off", "пока не заходит"] }[x.s] || ["wait", !x.started ? "не начался" : late ? "жду итог" : "идёт"];
+    const [ic, word] = { won: ["won", "зашёл"], lost: ["lost", "не зашёл"], void: ["void", x.score ? "возврат" : "отменён"], on: ["on", "пока заходит"], off: ["off", "пока не заходит"] }[x.s] || ["wait", !x.started ? "не начался" : late ? "жду итог" : "идёт"];
     return `<div class="leg"><span class="leg-i">${ico(ic)}</span><span class="leg-t">${esc(l.h)} — ${esc(l.a)}<small>${esc(l.n)} · ${l.x.toFixed(2)}</small></span>
       <span class="leg-s"><b class="num">${x.score ? esc(x.score) + (x.min ? ` <i>${esc(x.min)}′</i>` : "") : x.started ? "—" : `${dmy(l.t)} ${hm(l.t)}`}</b><small>${word}</small></span></div>`;
   }).join("");
@@ -509,7 +509,7 @@ const cpStake = () => (S.loadFailed || S.userLoading || stopState() ? 0 : bankNo
 function legRow(g) {
   const started = g.kickoff <= Date.now(), since = Date.now() - g.kickoff;
   const old = ["on", "off"].includes(g.state) && Date.now() - (g.at || 0) > 25 * 60e3; // счёт давно не обновлялся: за живой не выдаём
-  const [ic, word] = { won: ["won", "зашёл"], lost: ["lost", "не зашёл"], void: ["void", "отменён"], none: ["none", "нет счёта"], on: ["on", "пока заходит"], off: ["off", "пока не заходит"] }[old ? "" : g.state] || ["wait", !started ? "не начался" : since > 110 * 60e3 ? "доигран, жду итог" : old ? "счёт устарел" : "начался, жду счёт"];
+  const [ic, word] = { won: ["won", "зашёл"], lost: ["lost", "не зашёл"], void: ["void", g.score ? "возврат" : "отменён"], none: ["none", "нет счёта"], on: ["on", "пока заходит"], off: ["off", "пока не заходит"] }[old ? "" : g.state] || ["wait", !started ? "не начался" : since > 110 * 60e3 ? "доигран, жду итог" : old ? "счёт устарел" : "начался, жду счёт"];
   return `<div class="leg"><span class="leg-i">${ico(ic)}</span><span class="leg-t">${esc(g.home)} — ${esc(g.away)}
     <small>${esc(g.label || "Победа " + (g.outcome === "1" ? g.home : g.away))} · ${g.odds.toFixed(2)} · шанс\u00a0${pc(g.p)}</small></span>
     <span class="leg-s"><b class="num">${old ? "—" : g.score && cpLive(g) ? esc(g.score) + (g.min ? ` <i>${esc(g.min)}′</i>` : "") : g.score ? esc(g.score) : hm(g.kickoff)}</b><small>${word}</small></span></div>`;
@@ -531,9 +531,10 @@ function couponBlock() {
   const n = Math.max(1, Math.round(1 / c.p)), t = ((S.coupons.totals || {})[c.kind]) || { n: 0 }, hit = c.legs.filter((g) => g.state === "won").length;
   const fin = { won: `Купон зашёл, коэффициент ${(c.final || c.odds).toFixed(2)}`, lost: `Купон не зашёл: угадано ${hit} из ${c.legs.length}${c.legs.some(cpLive) ? ", остальные ещё играют" : ""}`, void: "Это возврат", none: "Счёт так и не пришёл" }[c.result];
   const begun = c.legs[0].kickoff <= now;
+  const left = c.legs.some((g) => g.state === "void") ? c.legs.reduce((a, g) => a * (g.state === "void" ? 1 : g.odds), 1) : c.odds; // возврат убирает свой коэффициент из купона
   let h = head + c.legs.map(legRow).join("");
   if (c.result) h += `<div class="cp-sum"><b class="${c.result === "won" ? "pos" : ""}">${fin}</b></div>`;
-  else h += `<div class="cp-sum"><b>Все вместе: <span class="num">${c.odds.toFixed(2)}</span></b><span>Заходит примерно 1 раз из ${n}</span></div>${begun ? "" : couponVd(c.p, c.odds)}
+  else h += `<div class="cp-sum"><b>Все вместе: <span class="num">${left.toFixed(2)}</span></b><span>Заходит примерно 1 раз из ${n}</span></div>${left < c.odds - 0.01 ? `<p class="muted">Возврат: эта ставка не выиграла и не проиграла, её коэффициент считается как 1. Было ${c.odds.toFixed(2)}, стало ${left.toFixed(2)}.</p>` : ""}${begun ? "" : couponVd(c.p, c.odds)}
     <p class="muted">${begun ? "Первый матч уже начался, ставить поздно. " : st ? `Ставишь ${st} ${CUR}, можешь забрать ${money(st * c.odds)}. ` : ""}В среднем с каждых 100 ${CUR} на таких купонах теряешь около ${Math.round((1 - c.p * c.odds) * 100)}\u00a0${CUR}.</p>`;
   if (bet) h += `<p class="muted">В журнале: ${money(bet.stake)} по ${bet.odds.toFixed(2)}.</p>`;
   else if (!c.result) h += (st || begun ? "" : `<p class="muted">Сейчас пауза: сегодня лучше не ставить.</p>`) +

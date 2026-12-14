@@ -242,6 +242,13 @@ if __name__ == "__main__":
     assert len(was) == 1  # о сгоревшем купоне больше не пишем
     assert risky["result"] == "lost" and not coupon.finished_days(cp)  # проиграл, но матчи ещё идут
     coupon.track(cp, lv, fin, ko + 3)
+    # ровно 3 гола при «меньше 3»: это возврат со счётом, а не отменённый матч
+    for st, word in (("FT", "X — Y 3:0: возврат"), ("CANC", "X — Y: матч отменён")):
+        leg = {"mid": 1, "home": "X", "away": "Y", "kickoff": 0, "market": "ou", "line": 3, "outcome": "U", "label": "м3", "odds": 1.65, "state": "on", "score": "2:0", "min": 80}
+        vs = {"list": [{"id": "v", "kind": "calm", "odds": 3, "result": None, "legs": [leg, {**leg, "mid": 2, "state": "wait", "score": None}]}]}
+        wv = coupon.snapshot(vs)
+        coupon.track(vs, {}, {"1": {"status": st, "gh": 3, "ga": 0}}, 1)
+        assert word in coupon.text_news(coupon.news(vs, wv), str)
     assert "Купон зашёл! Коэф. 2.99" in coupon.text_news(coupon.news(cp, was), str)
     assert calm["result"] == "won" and calm["final"] == 2.99 and calm["profit"] == 1.99  # отменённый матч = 1
     assert list(coupon.finished_days(cp)) == ["2026-12-12"] and not coupon.playing(cp, ko + 3) and coupon.due(cp, {}, over) == []
