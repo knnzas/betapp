@@ -1,7 +1,109 @@
 {
- "generated_at": 1797253533903,
+ "generated_at": 1797257118956,
  "model": "Claude",
  "matches": {
+  "3115958": {
+   "verdict": "skip",
+   "pick": "Победа Atalanta BC",
+   "summary": "Atalanta дома фаворит, большинство превью ждут 2:1 или 3:1. У хозяев нет Carnesecchi, Raspadori и Hien, у Genoa нет Colombo, Nuredini и Baldanzi. Точный выбор «меньше 3 голов» слабее: эксперты чаще называют 3:1 и «обе забьют». Составы официально не подтверждены.",
+   "points": [
+    "Atalanta: вне игры Carnesecchi (мениск), Raspadori, Hien; в воротах Sportiello",
+    "Genoa: нет Colombo (крестообразные), Nuredini, Baldanzi; Østigård под вопросом (болезнь)",
+    "Коэффициент на победу Atalanta около 1.88, гости около 4.00-4.50",
+    "Atalanta не проигрывает Genoa в 14 последних встречах (Sportskeeda)"
+   ],
+   "sources": [
+    {
+     "title": "Atalanta vs Genoa preview — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-genoa-prediction-team-news-lineups_611064.html"
+    },
+    {
+     "title": "Probabili formazioni Atalanta-Genoa — Virgilio",
+     "url": "https://www.virgilio.it/sport/atalanta-genoa-probabili-formazioni-sarri-col-dubbio-rowe-zalewski-de-rossi-punta-tutto-su-osmaijc-983911"
+    },
+    {
+     "title": "Atalanta vs Genoa prediction — Sportskeeda",
+     "url": "https://www.sportskeeda.com/football/atalanta-vs-genoa-prediction-betting-tips-december-14th-2026"
+    }
+   ],
+   "at": 1797257118956,
+   "best": "1x2:1",
+   "confidence": 1,
+   "p": {
+    "1": 0.52,
+    "X": 0.25,
+    "2": 0.23
+   },
+   "against": [
+    "Эксперты чаще называют 3:1 и «обе забьют», что ломает «меньше 3 голов»",
+    "Genoa в атаке с Osmajic, Messias и Traoré; на выезде забивал и в ничьей 2:2 с Torino"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "У Atalanta нет Carnesecchi, Raspadori, Hien; у Genoa нет Colombo, Nuredini, Baldanzi, Østigård под вопросом.",
+    "lineups": "Ожидаемо: Atalanta 4-2-3-1 с Krstovic, Genoa 3-4-2-1 с Osmajic; официальных составов нет.",
+    "motivation": "Победа Genoa (17 очков) вывела бы его выше Atalanta в таблице."
+   },
+   "missing": [
+    "официальные составы",
+    "Kessie: источники расходятся, играет ли он"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportskeeda.com",
+     "name": "Sportskeeda",
+     "pick": "1",
+     "url": "https://www.sportskeeda.com/football/atalanta-vs-genoa-prediction-betting-tips-december-14th-2026"
+    },
+    {
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "1",
+     "url": "https://thefootballfaithful.com/atalanta-vs-genoa-prediction-odds-14-12-2026/"
+    },
+    {
+     "site": "footballwhispers.com",
+     "name": "Football Whispers",
+     "pick": "1",
+     "url": "https://footballwhispers.com/blog/atalanta-vs-genoa-prediction-14-12-2026/"
+    },
+    {
+     "site": "whoscored.com",
+     "name": "WhoScored",
+     "pick": "1",
+     "url": "https://www.whoscored.com/articles/nqZYJOwNxEGoDx2sajL1LA/show/cng111-20261214-atalanta-vs-genoa-prediction-1797240957"
+    },
+    {
+     "site": "soccerpunter.com",
+     "name": "SoccerPunter",
+     "pick": "1",
+     "url": "https://www.soccerpunter.com/news/atalanta-vs-genoa-match-preview-head-to-head-analysis-predictions/"
+    },
+    {
+     "site": "bleachernation.com",
+     "name": "Bleacher Nation",
+     "pick": "1",
+     "url": "https://www.bleachernation.com/picks/2026/12/14/atalanta-vs-genoa-cfc-prediction-picks-live-odds-dec-14/"
+    },
+    {
+     "site": "goal.mu",
+     "name": "Goal.mu",
+     "pick": "1",
+     "url": "https://www.goal.mu/predictions/21990/atalanta-vs-genoa-prediction-14-december-2026.html"
+    },
+    {
+     "site": "statz.ai",
+     "name": "Statz.ai",
+     "pick": "X",
+     "url": "https://statz.ai/news/19713477-atalanta-vs-genoa-predictions-betting-tips"
+    }
+   ]
+  },
   "3121484": {
    "verdict": "bet",
    "pick": "Победа Besiktas JK",
@@ -101,55 +203,6 @@
      "name": "The Goalpost",
      "pick": "2",
      "url": "https://the-goalpost.com/matches/gaziantep-fk-vs-besiktas-2026-12-14"
-    }
-   ]
-  },
-  "3115958": {
-   "verdict": "skip",
-   "pick": "Победа Atalanta BC",
-   "summary": "Подробных превью с составами пока нет, нашёлся только прогноз Squawka: 2:1 в пользу Atalanta. Гости слабо играют на выезде, но данных о травмах нет, поэтому уверенности мало.",
-   "points": [
-    "Squawka: Genoa выиграла 2 из 6 выездных игр, 4 проиграла",
-    "Atalanta пропускает почти в каждом недавнем матче лиги",
-    "Прошлая встреча 02.05.2026 закончилась 0:0"
-   ],
-   "sources": [
-    {
-     "title": "Atalanta vs Genoa: прогноз — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/atalanta-vs-genoa-predictions-betting-tips-14-12-26/"
-    }
-   ],
-   "at": 1797224742255,
-   "best": "1x2:1:",
-   "confidence": 1,
-   "p": {
-    "1": 0.5,
-    "X": 0.27,
-    "2": 0.23
-   },
-   "against": [
-    "Atalanta пропускает почти в каждом недавнем матче лиги",
-    "Прошлая встреча закончилась 0:0"
-   ],
-   "reject": {},
-   "factors": {
-    "tactics": "Squawka ждёт гол Krstovic и опасность от Osmajic у гостей."
-   },
-   "missing": [
-    "травмы и составы обеих команд",
-    "второй независимый прогноз"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "1",
-     "url": "https://www.squawka.com/en/news/previews/atalanta-vs-genoa-predictions-betting-tips-14-12-26/"
     }
    ]
   },
