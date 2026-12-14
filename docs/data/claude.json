@@ -1,7 +1,178 @@
 {
- "generated_at": 1797257118956,
+ "generated_at": 1797264316269,
  "model": "Claude",
  "matches": {
+  "3116102": {
+   "verdict": "skip",
+   "pick": "Меньше 2.5 голов",
+   "summary": "Приложение ставку по матчу не советует. Из трёх советов лучше всех подходит «меньше 2.5 голов»: у обеих команд мало голов, у Espanyol нет Омара Эль-Хилали, у Celta нет Аспаса. Свежих официальных составов пока нет.",
+   "points": [
+    "Эксперты ждут мало голов: 1:0, 0:0 и 1:1 в большинстве прогнозов",
+    "Espanyol без Эль-Хилали (дисквалификация), Москардо и Калатравы (долгие травмы)",
+    "Celta без Аспаса и Альваро Нуньеса, Касерес с травмой бедра"
+   ],
+   "sources": [
+    {
+     "title": "Preview: Espanyol vs Celta Vigo — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/espanyol/preview/espanyol-vs-celta-vigo-prediction-team-news-lineups_611082.html"
+    },
+    {
+     "title": "Espanyol vs Celta Vigo prediction 14 December 2026 — Dailysports",
+     "url": "https://dailysports.net/predictions/espanyol-have-not-won-at-home-since-august-espanyol-vs-celta-prediction"
+    }
+   ],
+   "at": 1797264316269,
+   "best": "ou:U:2.5",
+   "confidence": 1,
+   "against": [
+    "Espanyol давно не побеждал дома, победа с возвратом при ничьей может не зайти",
+    "Часть источников ждёт победу Celta (WhoScored 1:2)"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Espanyol: Эль-Хилали дисквалифицирован, Москардо и Калатрава выбыли до конца сезона, Кике Гарсия травмирован. Celta: Аспас до нового года, Нуньес до января, Касерес травмирован.",
+    "tactics": "Оба прогноза-превью ждут осторожную игру с небольшим числом голов.",
+    "home_away": "Espanyol давно не выигрывал дома (по данным dailysports)."
+   },
+   "missing": [
+    "официальные составы",
+    "свежая цена Pinnacle"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "1",
+     "url": "https://www.squawka.com/en/news/previews/espanyol-vs-celta-vigo-predictions-betting-tips-14-12-26/"
+    },
+    {
+     "site": "sportskeeda.com",
+     "name": "Sportskeeda",
+     "pick": "1",
+     "url": "https://www.sportskeeda.com/football/espanyol-vs-celta-vigo-prediction-betting-tips-december-14th-2026"
+    },
+    {
+     "site": "toffeeweb.com",
+     "name": "ToffeeWeb",
+     "pick": "1",
+     "url": "https://www.toffeeweb.com/espanyol-v-celta-de-vigo-betting-tips-la-liga-14-12-2026/"
+    },
+    {
+     "site": "whoscored.com",
+     "name": "WhoScored",
+     "pick": "2",
+     "url": "https://www.whoscored.com/articles/bMXZ97EOq0--VrtkKOyuBQ/show/cng111-20261214-espanyol-vs-celta-vigo-prediction-1797249990"
+    },
+    {
+     "site": "footballwhispers.com",
+     "name": "Football Whispers",
+     "pick": "X",
+     "url": "https://footballwhispers.com/blog/espanyol-vs-celta-vigo-prediction-14-12-2026/"
+    },
+    {
+     "site": "statz.ai",
+     "name": "Statz",
+     "pick": "X",
+     "url": "https://statz.ai/news/19732588-espanyol-vs-celta-predictions-betting-tips"
+    },
+    {
+     "site": "bleachernation.com",
+     "name": "Bleacher Nation",
+     "pick": "1",
+     "url": "https://www.bleachernation.com/picks/2026/12/14/espanyol-vs-rc-celta-de-vigo-prediction-picks-live-odds-dec-14/"
+    }
+   ]
+  },
+  "3116061": {
+   "verdict": "skip",
+   "pick": "Победа Hull City или меньше 2.5 голов",
+   "summary": "Приложение ставку не советует. Эксперты ждут мало голов и часто ничью, а Hull не проигрывал дома. Из трёх советов лучше подходит «победа Hull или меньше 2.5 голов». У Hull много травм, у Tottenham тоже не хватает нападающих.",
+   "points": [
+    "Большинство прогнозов: меньше 2.5 голов, 1:1 у четырёх источников",
+    "Hull без пяти игроков, Гельхардт под вопросом",
+    "У Tottenham нет Симонса, Одоберта, Савио и Мудрика"
+   ],
+   "sources": [
+    {
+     "title": "Preview: Hull City vs Tottenham — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/spurs/preview/hull-city-vs-spurs-prediction-team-news-lineups_611074.html"
+    },
+    {
+     "title": "Hull vs Tottenham prediction — Football365",
+     "url": "https://www.football365.com/match-preview/hull-vs-tottenham-prediction-the-tigers-to-maintain-their-unbeaten-home-record"
+    }
+   ],
+   "at": 1797264316269,
+   "best": "or:1U:2.5",
+   "confidence": 1,
+   "against": [
+    "Букмекеры считают Tottenham фаворитом, гости сильнее по классу",
+    "Три прогноза дают победу Tottenham (0:1, 0:2)"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Hull: Ироегбунам, Таргетт, Матазо, Морита, Строуд out; Гельхардт под вопросом. Tottenham: Симонс, Одоберт, Савио, Мудрик out; Тель вернулся.",
+    "home_away": "Hull не проигрывал дома в этом сезоне (по Football365)."
+   },
+   "missing": [
+    "официальные составы",
+    "свежая цена Pinnacle"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportskeeda.com",
+     "name": "Sportskeeda",
+     "pick": "2",
+     "url": "https://www.sportskeeda.com/football/hull-city-vs-tottenham-hotspur-prediction-betting-tips-december-14th-2026"
+    },
+    {
+     "site": "footballwhispers.com",
+     "name": "Football Whispers",
+     "pick": "X",
+     "url": "https://footballwhispers.com/blog/hull-city-vs-tottenham-prediction-14-12-2026/"
+    },
+    {
+     "site": "sportsgambler.com",
+     "name": "SportsGambler",
+     "pick": "X",
+     "url": "https://www.sportsgambler.com/betting-tips/football/hull-vs-tottenham-prediction-lineups-odds-2026-12-14/"
+    },
+    {
+     "site": "football.com",
+     "name": "Football.com",
+     "pick": "X",
+     "url": "https://www.football.com/gh/news/174194"
+    },
+    {
+     "site": "toffeeweb.com",
+     "name": "ToffeeWeb",
+     "pick": "X",
+     "url": "https://www.toffeeweb.com/hull-city-v-tottenham-hotspur-betting-tips-premier-league-14-12-2026/"
+    },
+    {
+     "site": "bleachernation.com",
+     "name": "Bleacher Nation",
+     "pick": "1",
+     "url": "https://bleachernation.com/picks/2026/12/14/tottenham-hotspur-vs-hull-city-prediction-picks-live-odds-dec-14"
+    },
+    {
+     "site": "footballmeister.com",
+     "name": "FootballMeister",
+     "pick": "2",
+     "url": "https://footballmeister.com/premier-league/hull-city-tottenham-2026-12-14/"
+    }
+   ]
+  },
   "3115958": {
    "verdict": "skip",
    "pick": "Победа Atalanta BC",
@@ -261,110 +432,6 @@
      "name": "BetClan",
      "pick": "1",
      "url": "https://www.betclan.com/predictionsdetails/football/1550231/juventus-v-monza-prediction-h2h-tip-and-match-preview/"
-    }
-   ]
-  },
-  "3116102": {
-   "verdict": "skip",
-   "pick": "Хотя бы одна не забьёт",
-   "summary": "Матч выглядит равным и малоголевым: Squawka ждёт 1:0 в пользу Espanyol, Foresportia даёт почти равные шансы. Свежих новостей о составах нет.",
-   "points": [
-    "Squawka: Espanyol 14-й, Celta 16-я, ждёт узкую победу хозяев 1:0",
-    "Foresportia: Espanyol 32%, ничья 32%, Celta 36%",
-    "Прошлая очная игра в феврале 2026 закончилась 2:2"
-   ],
-   "sources": [
-    {
-     "title": "Espanyol vs Celta Vigo: прогноз — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/espanyol-vs-celta-vigo-predictions-betting-tips-14-12-26/"
-    },
-    {
-     "title": "Espanyol — Celta Vigo, 16-й тур — Foresportia",
-     "url": "https://www.foresportia.com/en/prediction/laliga/espanyol-barcelona-celta-vigo-2026-12-13/"
-    }
-   ],
-   "at": 1797224742255,
-   "best": "btts:N:",
-   "confidence": 1,
-   "p": {
-    "1": 0.32,
-    "X": 0.32,
-    "2": 0.36
-   },
-   "against": [
-    "Прошлая встреча в феврале 2026 закончилась 2:2, обе забили"
-   ],
-   "reject": {},
-   "factors": {},
-   "missing": [
-    "травмы и составы обеих команд",
-    "второй прогноз"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "1",
-     "url": "https://www.squawka.com/en/news/previews/espanyol-vs-celta-vigo-predictions-betting-tips-14-12-26/"
-    }
-   ]
-  },
-  "3116061": {
-   "verdict": "skip",
-   "pick": "Победа Hull City или меньше 2.5 голов",
-   "summary": "У Hull выбыл лучший бомбардир McBurnie (дисквалификация) и несколько игроков травмированы, но Squawka всё равно ждёт 1:0 в пользу хозяев и тотал меньше 2.5. Состав ещё не объявлен.",
-   "points": [
-    "Squawka: McBurnie дисквалифицирован, не играют Iroegbunam, Matazo, Stroud, Morita, Targett, Vaz",
-    "Squawka: Hull 49%, ничья 28%, Tottenham 23%",
-    "Очков: Hull 21, Tottenham 20; форма LWWDW против LWWDD"
-   ],
-   "sources": [
-    {
-     "title": "Hull City vs Tottenham: превью — Squawka",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-tottenham-14-12-26-premier-league/"
-    },
-    {
-     "title": "Hull vs Tottenham: прогноз — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/hull-vs-tottenham-predictions-betting-tips-14-12-26/"
-    }
-   ],
-   "at": 1797224742255,
-   "best": "or:1U:2.5",
-   "confidence": 1,
-   "p": {
-    "1": 0.45,
-    "X": 0.28,
-    "2": 0.27
-   },
-   "against": [
-    "Hull без лучшего бомбардира McBurnie и ещё шести игроков",
-    "Squawka-тип: тотал меньше 2.5 — 65%, но другая статья ждёт 2:1"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Hull без McBurnie (дисквалификация) и ещё шестерых игроков.",
-    "tactics": "Squawka: ждёт тесный матч с малым числом голов."
-   },
-   "missing": [
-    "травмы Tottenham",
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "1",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-tottenham-14-12-26-premier-league/"
     }
    ]
   }
