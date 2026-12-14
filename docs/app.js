@@ -5,7 +5,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const H = 3600e3;
 const CUR = "₼";
-const DEFAULTS = { bank: 100, kellyFrac: 0.25, maxPct: 3, minEv: 2, dayLossLimit: 0, stopAfter: 3 };
+const DEFAULTS = { bank: 100, kellyFrac: 0.25, maxPct: 3, minEv: 2, dayLossLimit: 0, stopAfter: 3, sound: 0.5 };
 const S = { data: null, claude: { matches: {} }, results: {}, history: { picks: [] }, stats: { days: {} }, accuracy: {}, coupons: { list: [] }, sec: "tips", cp: "calm", draft: [], live: { m: {} }, reviews: { list: [] }, ai: {}, know: null, guess: {}, tab: "matches", day: null, league: "all",
   settings: { ...DEFAULTS }, bets: [], openId: null, placing: null };
 
@@ -447,10 +447,10 @@ function saveDraft() { Store.set("draft", JSON.stringify(S.draft)).catch(() => {
 function addDraft(m, b) {
   if (S.userLoading) { toast("Ещё загружаюсь, попробуй через секунду"); return; }
   const i = S.draft.findIndex((d) => String(d.mid) === String(m.id)), d = { mid: m.id, home: m.home, away: m.away, kickoff: m.kickoff, market: b.market, line: b.line ?? null, outcome: b.outcome, label: b.label };
-  if (i < 0 && S.draft.length >= MAX_LEGS) { toast(`В купоне уже ${MAX_LEGS} матчей`); return; }
+  if (i < 0 && S.draft.length >= MAX_LEGS) { sfx("error"); toast(`В купоне уже ${MAX_LEGS} матчей`); return; }
   if (i >= 0) S.draft[i] = d; else S.draft.push(d);
   saveDraft(); closeModal(); render();
-  toast(i >= 0 ? "Ставка на этот матч заменена" : "Добавлено в купон");
+  sfx("coin"); toast(i >= 0 ? "Ставка на этот матч заменена" : "Добавлено в купон");
 }
 function ownCoupon() {
   const all = draftLegs(), legs = all.filter((l) => !l.gone), st = cpStake();
@@ -934,6 +934,7 @@ function viewMore() {
     <div class="set-row"><label>Не больше за раз<small>часть банка</small></label>${seg("maxPct", [[1, "1%"], [2, "2%"], [3, "3%"]], st.maxPct)}</div>
     <div class="set-row"><label>Сколько можно проиграть за день<small>0 значит без лимита</small></label><input type="number" inputmode="decimal" data-num="dayLossLimit" value="${st.dayLossLimit}"></div>
     <div class="set-row"><label>Пауза после проигрышей подряд</label>${seg("stopAfter", [[0, "выкл"], [3, "3"], [5, "5"]], st.stopAfter)}</div></div>
+    <div class="h"><b>Звук</b></div><div class="set"><div class="set-row"><label>Звуки игры</label>${seg("sound", [[0, "выкл"], [0.5, "тихо"], [1, "громче"]], st.sound)}</div></div>
     <details class="card fold" data-k="how"><summary><h3>Как это работает</h3></summary><div class="prose">
     <p><b>Советы.</b> Беру все ставки misli на матч, которые можно проверить по счёту: победы, форы, тоталы, голы команд, обе забьют, комбо. Считаю, сколько голов ждать от каждой команды, и выбираю ставки, где шанс хороший, а misli забирает меньше.</p>
     <p><b>Откуда шанс.</b> В основном из цен букмекеров, немного из результатов команд в этом сезоне. Обычно букмекеры точнее, поэтому их вес больше.</p>
@@ -987,7 +988,7 @@ function closeModal() {
   if (tg && !S.openId) tg.BackButton.hide();
 }
 /* «Назад» закрывает то, что сверху: сначала окно, потом матч */
-function goBack() { if (modalOpen()) closeModal(); else if (S.openId) closeSheet(); }
+function goBack() { if (modalOpen() || S.openId) sfx("back"); if (modalOpen()) closeModal(); else if (S.openId) closeSheet(); }
 let toastT = 0, undoFn = null;
 function toast(t, undo) {
   const el = $("#toast");
@@ -998,7 +999,7 @@ function toast(t, undo) {
 }
 function setDraft(next, text) {
   const was = S.draft;
-  S.draft = next; saveDraft(); render();
+  sfx("remove"); S.draft = next; saveDraft(); render();
   toast(text, () => { S.draft = was; saveDraft(); render(); });
 }
 function placeHead({ m, b }) {
@@ -1099,7 +1100,7 @@ document.addEventListener("click", async (e) => {
   if (ds.revall !== undefined) { S.revAll = true; render(); return; }
   if (ds.cp) { S.cp = ds.cp; render(); return; }
   if (ds.draft !== undefined) { addDraft(S.placing.m, S.placing.b); return; }
-  if (ds.undo !== undefined) { const f = undoFn; undoFn = null; $("#toast").classList.remove("on"); if (f) f(); return; }
+  if (ds.undo !== undefined) { const f = undoFn; undoFn = null; $("#toast").classList.remove("on"); if (f) { sfx("coin"); f(); } return; }
   if (ds.drm) { closeModal(); setDraft(S.draft.filter((d) => String(d.mid) !== ds.drm), "Матч убран из купона"); return; }
   if (ds.dclear !== undefined) { setDraft([], "Купон очищен"); return; }
   if (ds.goown !== undefined) { closeSheet(); S.tab = "matches"; S.sec = "coupon"; S.cp = "own"; render(); window.scrollTo(0, 0); return; }
@@ -1132,7 +1133,7 @@ document.addEventListener("click", async (e) => {
   if (ds.link) { e.preventDefault(); const u = safeUrl(ds.link); if (u) { tg ? tg.openLink(u) : window.open(u, "_blank", "noopener"); } return; }
   if (ds.save) {
     const odds = parseFloat($("#fOdds").value), stake = parseFloat($("#fStake").value);
-    if (!(odds > 1) || !(stake > 0)) { toast("Проверь коэффициент и сумму"); return; }
+    if (!(odds > 1) || !(stake > 0)) { sfx("error"); toast("Проверь коэффициент и сумму"); return; }
     const id = Date.now().toString(36);
     if (ds.save === "manual") {
       const label = $("#fLabel").value.trim() || "Своя ставка";
@@ -1153,24 +1154,24 @@ document.addEventListener("click", async (e) => {
     }
     closeModal(); render();
     const own = ds.save === "coupon" && S.placing.c.own;
-    if (await saveBets()) { if (own) { S.draft = []; saveDraft(); render(); } toast("Ставка записана"); tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("success"); }
+    if (await saveBets()) { if (own) { S.draft = []; saveDraft(); render(); } sfx("save"); toast("Ставка записана"); tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred("success"); }
     else { S.bets = S.bets.filter((x) => x.id !== id); render(); }
     return;
   }
   if (ds.res) {
     const b = S.bets.find((x) => x.id === ds.id);
-    if (b) { b.status = ds.res; b.settledAt = ds.res === "open" ? null : Date.now(); b.auto = false; await saveBets(); render(); }
+    if (b) { b.status = ds.res; b.settledAt = ds.res === "open" ? null : Date.now(); b.auto = false; sfx({ won: "win", lost: "lose" }[ds.res] || "tap"); await saveBets(); render(); }
     return;
   }
   if (ds.del) {
     const ok = await confirmAsk("Удалить эту ставку из журнала?");
-    if (ok) { S.bets = S.bets.filter((x) => x.id !== ds.del); await saveBets(); render(); }
+    if (ok) { sfx("remove"); S.bets = S.bets.filter((x) => x.id !== ds.del); await saveBets(); render(); }
     return;
   }
   if (ds.set) { S.settings[ds.set] = parseFloat(ds.val); render(); if (await saveSettings()) toast("Сохранено"); return; }
   if (ds.reset !== undefined) {
     const ok = await confirmAsk("Удалить все ставки из журнала? Это нельзя отменить.");
-    if (ok) { S.bets = []; await saveBets(); render(); toast("Журнал очищен"); }
+    if (ok) { sfx("remove"); S.bets = []; await saveBets(); render(); toast("Журнал очищен"); }
   }
 });
 document.addEventListener("change", async (e) => {
@@ -1183,7 +1184,8 @@ document.addEventListener("change", async (e) => {
   if (await saveSettings()) toast("Сохранено");
 });
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
-$("#sheetBack").addEventListener("click", closeSheet);
+$("#sheetBack").addEventListener("click", () => { sfx("back"); closeSheet(); });
+document.addEventListener("click", clickSound);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") goBack(); });
 $("#bankPill").addEventListener("click", () => { S.tab = S.settings.bankSet ? "bets" : "more"; $("#view").innerHTML = ""; render(); window.scrollTo(0, 0); });
 function confirmAsk(text) {
