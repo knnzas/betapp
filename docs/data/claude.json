@@ -1,7 +1,109 @@
 {
- "generated_at": 1797224742255,
+ "generated_at": 1797253533903,
  "model": "Claude",
  "matches": {
+  "3121484": {
+   "verdict": "bet",
+   "pick": "Победа Besiktas JK",
+   "summary": "Gaziantep на 17-м месте с 8 очками, проиграли пять матчей лиги подряд и ни разу не выиграли дома в этом сезоне. У Besiktas нет Trossard (дисквалификация), Ndidi и Agbadou (травмы), но состав всё равно сильнее. Почти все эксперты ставят на гостей.",
+   "points": [
+    "Gaziantep: 14 матчей, 2 победы, 2 ничьи, 10 поражений, 17-е место, дома побед нет",
+    "Besiktas: 29 очков, 3–4 место; прошлая встреча в мае 2026 — 2:0 в гостях",
+    "Не сыграют у гостей: Trossard (карточки), Ndidi, Agbadou; Vlahovic и Murillo — источники расходятся",
+    "У хозяев вне игры Bavuk, Stewart, Tobiasz, Camara"
+   ],
+   "sources": [
+    {
+     "title": "Preview: Gaziantep vs Besiktas — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/gfk/preview/gaziantep-vs-besiktas-prediction-team-news-lineups_611108.html"
+    },
+    {
+     "title": "Beşiktaş are missing three players for the away game at Gaziantep FK",
+     "url": "https://gundembesiktas.com/en/besiktas-gaziantep-fk-deplasmaninda-uc-oyuncudan-yoksun-1818"
+    },
+    {
+     "title": "Gaziantep FK Beşiktaş maç kadroları ve eksikler — CNN Türk",
+     "url": "https://www.cnnturk.com/spor/futbol/gaziantep-fk-besiktas-mac-kadrolari-ve-eksikler-gfk-bjk-mac-kadrosunda-kimler-eksik-gaziantep-besiktas-mac-kadrolari-nasil-super-3506789"
+    },
+    {
+     "title": "Gaziantep FK - Beşiktaş muhtemel 11'ler — Ajans Spor",
+     "url": "https://ajansspor.com/haber/gaziantep-fk-besiktas-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740649"
+    }
+   ],
+   "at": 1797253533903,
+   "best": "1x2:2:",
+   "confidence": 2,
+   "p": {
+    "1": 0.18,
+    "X": 0.22,
+    "2": 0.6
+   },
+   "against": [
+    "Besiktas без Trossard, Ndidi и Agbadou — потеряна глубина состава",
+    "Vlahovic и Murillo только вернулись после травм бедра, форма неизвестна",
+    "Часть экспертов ждёт, что Gaziantep забьёт (BTTS), счёт может быть тесным"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Besiktas: Trossard дисквалифицирован, Ndidi и Agbadou травмированы; Vlahovic и Murillo вернулись в заявку, но выйдут ли в старте, неясно. Gaziantep: Bavuk, Stewart, Tobiasz, Camara вне игры.",
+    "lineups": "Официальных составов ещё нет, только вероятные: у Gaziantep Ataberk, Sorescu, Arda, Abena, Efe, Ogün, Meleke, Kozlowski, Gidado, Hansen, Halil.",
+    "motivation": "Gaziantep борется за выживание, Besiktas — за верхнюю часть таблицы.",
+    "home_away": "Gaziantep не выигрывали дома в этом сезоне."
+   },
+   "missing": [
+    "официальные составы",
+    "сыграют ли Vlahovic и Murillo"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportskeeda.com",
+     "name": "Sportskeeda (1-3)",
+     "pick": "2",
+     "url": "https://www.sportskeeda.com/football/gaziantep-vs-besiktas-prediction-betting-tips-december-14th-2026"
+    },
+    {
+     "site": "football.com",
+     "name": "Football.com (1-2)",
+     "pick": "2",
+     "url": "https://www.football.com/gh/news/174250"
+    },
+    {
+     "site": "scoregpt.app",
+     "name": "ScoreGPT (0-2)",
+     "pick": "2",
+     "url": "https://scoregpt.app/ai-football-predictions/super-lig/gaziantep-fk-vs-besiktas-2026-12-14"
+    },
+    {
+     "site": "scores24.live",
+     "name": "Scores24 (1-2)",
+     "pick": "2",
+     "url": "https://scores24.live/en/soccer/m-13-12-2026-gaziantep-besiktas-istanbul-prediction"
+    },
+    {
+     "site": "windrawwin.com",
+     "name": "WinDrawWin",
+     "pick": "2",
+     "url": "https://www.windrawwin.com/tips/turkey-super-lig/gaziantep-bb-v-besiktas/885660/"
+    },
+    {
+     "site": "gainblers.com",
+     "name": "Gainblers",
+     "pick": "2",
+     "url": "https://gainblers.com/us/picks/football/turkey/superliga/prediction-gaziantep-bb-besiktas-14-12-2026/"
+    },
+    {
+     "site": "the-goalpost.com",
+     "name": "The Goalpost",
+     "pick": "2",
+     "url": "https://the-goalpost.com/matches/gaziantep-fk-vs-besiktas-2026-12-14"
+    }
+   ]
+  },
   "3115958": {
    "verdict": "skip",
    "pick": "Победа Atalanta BC",
