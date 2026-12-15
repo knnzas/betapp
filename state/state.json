@@ -17,11 +17,12 @@
    "cpr:2026-12-12": 1797150632755,
    "cp:2026-12-13": 1797163237998,
    "cpr:2026-12-13": 1797224433837,
-   "cp:2026-12-14": 1797260438734
+   "cp:2026-12-14": 1797260438734,
+   "cpr:2026-12-14": 1797314436385
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
-  "digest_day": "2026-12-14",
+  "digest_day": "2026-12-15",
   "apif_alerted": 1797150632755,
   "menu_v": 3
  },
@@ -853,6 +854,72 @@
    "kickoff": 1797613200000,
    "home": "Kasimpasa SK",
    "away": "Fenerbahce"
+  },
+  "3127790": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "Bavariya (Q)",
+   "away": "Barselona (Q)"
+  },
+  "3127789": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "Oud-Heverlee Leuven (Q)",
+   "away": "Çelsi (Q)"
+  },
+  "3127788": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "FK Servette (Q)",
+   "away": "FC Paris (Q)"
+  },
+  "3127787": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "Inter (Q)",
+   "away": "Arsenal (Q)"
+  },
+  "3127786": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "Mançester Siti (Q)",
+   "away": "FK Austria Wien (Q)"
+  },
+  "3127785": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "Olimpik Lion (Q)",
+   "away": "Haken (Q)"
+  },
+  "3127784": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "HB Koege (Q)",
+   "away": "Benfika (Q)"
+  },
+  "3127783": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "PSJ (Q)",
+   "away": "Yuventus (Q)"
+  },
+  "3127782": {
+   "league": "ucl",
+   "kickoff": 1797451200000,
+   "home": "Roma (Q)",
+   "away": "Real Madrid (Q)"
+  },
+  "3127072": {
+   "league": "laliga",
+   "kickoff": 1797883200000,
+   "home": "Athletic Bilbao",
+   "away": "Real Betis"
+  },
+  "3127052": {
+   "league": "epl",
+   "kickoff": 1797883200000,
+   "home": "Chelsea",
+   "away": "Aston Villa"
   }
  },
  "scores_asked": {
