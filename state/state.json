@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 373,
-  "used_today": 6,
+  "remaining": 372,
+  "used_today": 7,
   "day": "2026-12-16",
   "far_today": 10,
   "remaining_reset": 500,
@@ -27,23 +27,11 @@
   "menu_v": 3
  },
  "known": {
-  "3113167": {
-   "league": "laliga",
-   "kickoff": 1797105600000,
-   "home": "Real Betis",
-   "away": "Rasinq Santander"
-  },
   "3120813": {
    "league": "portugal",
    "kickoff": 1797107400000,
    "home": "Jil Visente",
    "away": "Sportinq"
-  },
-  "3120801": {
-   "league": "eredivisie",
-   "kickoff": 1797105600000,
-   "home": "PEK Zvolle",
-   "away": "Ekselsior"
   },
   "3120512": {
    "league": "turkey",
@@ -306,110 +294,110 @@
   "3124433": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Borats Banya-Luka",
-   "away": "Riqa"
+   "home": "FK Borac Banja Luka",
+   "away": "Riga FC"
   },
   "3124432": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Tvente",
-   "away": "Kayrat Almatı"
+   "home": "FC Twente Enschede",
+   "away": "FC Kairat"
   },
   "3122994": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Ayaks",
-   "away": "Xetafe"
+   "home": "Ajax",
+   "away": "Getafe"
   },
   "3122993": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Monako",
-   "away": "Linkoln Red İmps"
+   "home": "AS Monaco",
+   "away": "Lincoln Red Imps FC"
   },
   "3122992": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Srvena Zvezda",
+   "home": "Red Star Belgrade",
    "away": "Trabzonspor"
   },
   "3122991": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Atalanta",
-   "away": "Myelbü"
+   "home": "Atalanta BC",
+   "away": "Mjällby AIF"
   },
   "3122973": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Yablonets",
-   "away": "İberiya 1999"
+   "home": "FK Jablonec",
+   "away": "FC Iberia 1999"
   },
   "3122972": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Luqano",
-   "away": "Sent-Trüyden"
+   "home": "FC Lugano",
+   "away": "Sint Truiden"
   },
   "3122971": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Universitatya Krayova",
-   "away": "Kopenhagen"
+   "home": "Universitatea Craiova",
+   "away": "FC Copenhagen"
   },
   "3122970": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Kauno Jalqiris",
-   "away": "Frayburq"
+   "home": "FK Kauno Žalgiris",
+   "away": "SC Freiburg"
   },
   "3122969": {
    "league": "uecl",
    "kickoff": 1797537600000,
    "home": "Gent",
-   "away": "Brann"
+   "away": "SK Brann"
   },
   "3122968": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Braqa",
-   "away": "Eqnatiya"
+   "home": "SC Braga",
+   "away": "KF Egnatia"
   },
   "3122967": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Midtyullann",
-   "away": "Hayduk Split"
+   "home": "FC Midtjylland",
+   "away": "Hajduk Split"
   },
   "3122966": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Pafos",
-   "away": "Harts"
+   "home": "Pafos FC",
+   "away": "Hearts"
   },
   "3122965": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "İnter Eskaldes",
-   "away": "Orxus"
+   "home": "Inter Club d'Escaldes",
+   "away": "AGF Aarhus"
   },
   "3122964": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "ÇSKA Sofiya",
-   "away": "Tun"
+   "home": "PFC CSKA Sofia",
+   "away": "FC Thun"
   },
   "3122963": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Norşellann",
-   "away": "KuPS"
+   "home": "FC Nordsjaelland",
+   "away": "KuPS Kuopio"
   },
   "3122567": {
    "league": "uecl",
    "kickoff": 1797537600000,
-   "home": "Panatinaykos",
-   "away": "Brayton"
+   "home": "Panathinaikos FC",
+   "away": "Brighton and Hove Albion"
   },
   "3122359": {
    "league": "seriea",
