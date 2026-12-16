@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 378,
-  "used_today": 1,
+  "remaining": 377,
+  "used_today": 2,
   "day": "2026-12-16",
   "far_today": 10,
   "remaining_reset": 500,
@@ -950,6 +950,36 @@
    "kickoff": 1797762600000,
    "home": "Genclerbirligi SK",
    "away": "Çorum FK"
+  },
+  "3129610": {
+   "league": "championship",
+   "kickoff": 1797683400000,
+   "home": "Swansea City",
+   "away": "Preston North End"
+  },
+  "3129607": {
+   "league": "championship",
+   "kickoff": 1797683400000,
+   "home": "Birmingham City",
+   "away": "West Ham United"
+  },
+  "3129606": {
+   "league": "championship",
+   "kickoff": 1797683400000,
+   "home": "Watford",
+   "away": "Bolton Wanderers"
+  },
+  "3129604": {
+   "league": "championship",
+   "kickoff": 1797683400000,
+   "home": "Millwall",
+   "away": "Charlton Athletic"
+  },
+  "3129600": {
+   "league": "championship",
+   "kickoff": 1797683400000,
+   "home": "Bristol City",
+   "away": "Cardiff City"
   }
  },
  "scores_asked": {
