@@ -33,12 +33,6 @@
    "home": "Eyüpspor",
    "away": "Qalatasaray"
   },
-  "3119125": {
-   "league": "turkey",
-   "kickoff": 1797080400000,
-   "home": "Alanyaspor",
-   "away": "Samsunspor"
-  },
   "3120658": {
    "league": "championship",
    "kickoff": 1797087600000,
@@ -62,12 +56,6 @@
    "kickoff": 1797087600000,
    "home": "Şeffild Yunayted",
    "away": "Börnli"
-  },
-  "3112693": {
-   "league": "laliga",
-   "kickoff": 1797080400000,
-   "home": "Levante",
-   "away": "Alaves"
   },
   "3112952": {
    "league": "laliga",
