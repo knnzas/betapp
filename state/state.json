@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 377,
-  "used_today": 2,
+  "remaining": 375,
+  "used_today": 4,
   "day": "2026-12-16",
   "far_today": 10,
   "remaining_reset": 500,
@@ -38,12 +38,6 @@
    "kickoff": 1797104700000,
    "home": "Komo",
    "away": "Bolonya"
-  },
-  "3120717": {
-   "league": "portugal",
-   "kickoff": 1797098400000,
-   "home": "Maritimu",
-   "away": "Riu Ave"
   },
   "3120813": {
    "league": "portugal",
