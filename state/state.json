@@ -872,6 +872,18 @@
    "kickoff": 1797782400000,
    "home": "Besiktas JK",
    "away": "Çaykur Rizespor"
+  },
+  "3129805": {
+   "league": "eredivisie",
+   "kickoff": 1797702300000,
+   "home": "Fortuna Sittard",
+   "away": "Sparta Rotterdam"
+  },
+  "3129989": {
+   "league": "portugal",
+   "kickoff": 1797703200000,
+   "home": "Alverca",
+   "away": "Gil Vicente"
   }
  },
  "scores_asked": {
