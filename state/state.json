@@ -57,12 +57,6 @@
    "home": "PEK Zvolle",
    "away": "Ekselsior"
   },
-  "3120716": {
-   "league": "eredivisie",
-   "kickoff": 1797097500000,
-   "home": "Herenven",
-   "away": "Qou Ehed İqlz"
-  },
   "3113159": {
    "league": "ligue1",
    "kickoff": 1797104700000,
@@ -878,6 +872,12 @@
    "kickoff": 1797694200000,
    "home": "Excelsior",
    "away": "AZ Alkmaar"
+  },
+  "3133851": {
+   "league": "turkey",
+   "kickoff": 1797782400000,
+   "home": "Besiktas JK",
+   "away": "Çaykur Rizespor"
   }
  },
  "scores_asked": {
