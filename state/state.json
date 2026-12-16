@@ -1,9 +1,9 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 379,
-  "used_today": 0,
-  "day": "2026-12-15",
+  "remaining": 378,
+  "used_today": 1,
+  "day": "2026-12-16",
   "far_today": 10,
   "remaining_reset": 500,
   "scores": {
@@ -932,6 +932,24 @@
    "kickoff": 1797676200000,
    "home": "Torku Konyaspor",
    "away": "Eyüpspor"
+  },
+  "3127703": {
+   "league": "azerbaijan",
+   "kickoff": 1797517800000,
+   "home": "Qarabağ",
+   "away": "Kəpəz"
+  },
+  "3130123": {
+   "league": "turkey",
+   "kickoff": 1797685200000,
+   "home": "Basaksehir",
+   "away": "Erzurum BB"
+  },
+  "3130121": {
+   "league": "turkey",
+   "kickoff": 1797696000000,
+   "home": "Galatasaray",
+   "away": "Alanyaspor"
   }
  },
  "scores_asked": {
