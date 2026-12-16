@@ -33,30 +33,6 @@
    "home": "Eyüpspor",
    "away": "Qalatasaray"
   },
-  "3120658": {
-   "league": "championship",
-   "kickoff": 1797087600000,
-   "home": "Portsmut",
-   "away": "Birminqem Siti"
-  },
-  "3120660": {
-   "league": "championship",
-   "kickoff": 1797087600000,
-   "home": "Vest Hem",
-   "away": "Bristol Siti"
-  },
-  "3120657": {
-   "league": "championship",
-   "kickoff": 1797087600000,
-   "home": "Kardiff Siti",
-   "away": "Sauthempton"
-  },
-  "3120659": {
-   "league": "championship",
-   "kickoff": 1797087600000,
-   "home": "Şeffild Yunayted",
-   "away": "Börnli"
-  },
   "3112952": {
    "league": "laliga",
    "kickoff": 1797088500000,
@@ -93,29 +69,11 @@
    "home": "B.Münhenqladbax",
    "away": "Ayntraxt Frankfurt"
   },
-  "3112901": {
-   "league": "epl",
-   "kickoff": 1797087600000,
-   "home": "Liverpul",
-   "away": "Lids Yunayted"
-  },
-  "3112902": {
-   "league": "epl",
-   "kickoff": 1797087600000,
-   "home": "Fulhem",
-   "away": "Brentford"
-  },
   "3113061": {
    "league": "epl",
    "kickoff": 1797096600000,
    "home": "Mançester Siti",
    "away": "Çelsi"
-  },
-  "3112900": {
-   "league": "epl",
-   "kickoff": 1797087600000,
-   "home": "İpsviç Taun",
-   "away": "Nyukasl Yunayted"
   },
   "3120670": {
    "league": "portugal",
@@ -374,18 +332,6 @@
    "kickoff": 1797179400000,
    "home": "TSG Hoffenheim",
    "away": "Bayern Munich"
-  },
-  "3120654": {
-   "league": "championship",
-   "kickoff": 1797087600000,
-   "home": "Çarlton Atletik",
-   "away": "Suonsi Siti"
-  },
-  "3120655": {
-   "league": "championship",
-   "kickoff": 1797087600000,
-   "home": "Vulverhempton",
-   "away": "Milluoll"
   },
   "3114917": {
    "league": "ligue1",
@@ -938,6 +884,12 @@
    "kickoff": 1797683400000,
    "home": "Bristol City",
    "away": "Cardiff City"
+  },
+  "3133767": {
+   "league": "turkey",
+   "kickoff": 1797771600000,
+   "home": "Samsunspor",
+   "away": "Gazişehir Gaziantep"
   }
  },
  "scores_asked": {
