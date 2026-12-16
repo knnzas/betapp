@@ -33,29 +33,11 @@
    "home": "Real Betis",
    "away": "Rasinq Santander"
   },
-  "3113065": {
-   "league": "laliga",
-   "kickoff": 1797096600000,
-   "home": "Malaqa",
-   "away": "Barselona"
-  },
   "3113160": {
    "league": "seriea",
    "kickoff": 1797104700000,
    "home": "Komo",
    "away": "Bolonya"
-  },
-  "3113062": {
-   "league": "bundesliga",
-   "kickoff": 1797096600000,
-   "home": "B.Münhenqladbax",
-   "away": "Ayntraxt Frankfurt"
-  },
-  "3113061": {
-   "league": "epl",
-   "kickoff": 1797096600000,
-   "home": "Mançester Siti",
-   "away": "Çelsi"
   },
   "3120717": {
    "league": "portugal",
@@ -854,6 +836,42 @@
    "kickoff": 1797771600000,
    "home": "Samsunspor",
    "away": "Gazişehir Gaziantep"
+  },
+  "3129609": {
+   "league": "championship",
+   "kickoff": 1797692400000,
+   "home": "Southampton",
+   "away": "Blackburn Rovers"
+  },
+  "3129608": {
+   "league": "championship",
+   "kickoff": 1797692400000,
+   "home": "Wrexham AFC",
+   "away": "Queens Park Rangers"
+  },
+  "3129605": {
+   "league": "championship",
+   "kickoff": 1797692400000,
+   "home": "Burnley",
+   "away": "Stoke City"
+  },
+  "3129603": {
+   "league": "championship",
+   "kickoff": 1797692400000,
+   "home": "Norwich City",
+   "away": "Wolverhampton Wanderers"
+  },
+  "3129602": {
+   "league": "championship",
+   "kickoff": 1797692400000,
+   "home": "Derby County",
+   "away": "Lincoln City"
+  },
+  "3129599": {
+   "league": "championship",
+   "kickoff": 1797692400000,
+   "home": "Middlesbrough",
+   "away": "Portsmouth"
   }
  },
  "scores_asked": {
