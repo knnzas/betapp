@@ -1,7 +1,89 @@
 {
- "generated_at": 1797311310192,
+ "generated_at": 1797397826749,
  "model": "Claude",
- "matches": {},
+ "matches": {
+  "3127704": {
+   "verdict": "skip",
+   "pick": "Хотя бы одна не забьёт",
+   "summary": "Свежих превью матча нет, есть только старые сообщения о травмах Сумгаита. Данных мало, поэтому пропускаем.",
+   "points": [
+    "Отложенный матч 2-го тура Sabah — Sumqayıt назначен на 17 декабря",
+    "У Сумгаита по сезону много травм, зимняя пауза ожидается тяжёлой",
+    "В прошлых очных играх Sabah выигрывал с крупным счётом (3:1 в декабре 2025)"
+   ],
+   "sources": [
+    {
+     "title": "Dates announced for postponed Qarabag and Sabah matches — report.az",
+     "url": "https://report.az/en/football/dates-announced-for-postponed-qarabag-and-sabah-matches"
+    },
+    {
+     "title": "Sumgait Faces Injury Crisis — offsideplus.az",
+     "url": "https://offsideplus.az/en/category/exclusive/33987/sumgait-faces-injury-crisis-can-the-team-overcome"
+    }
+   ],
+   "at": 1797397826749,
+   "best": "btts:N:",
+   "confidence": 1,
+   "against": [
+    "Sabah часто забивает много, а Сумгаит пропускает: «хотя бы одна не забьёт» может не зайти"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Сумгаит весь сезон страдает от травм; свежего списка на этот матч не нашла.",
+    "motivation": "Матч отложенный, играется в рамках 2-го тура."
+   },
+   "missing": [
+    "свежий список травм обеих команд",
+    "ожидаемые составы",
+    "независимые прогнозы на этот матч"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
+  },
+  "3127703": {
+   "verdict": "skip",
+   "pick": "Хотя бы одна не забьёт",
+   "summary": "Qarabağ — фаворит (4-е место против 7-го), но у хозяев четыре травмированных. Подробных превью и прогнозов пока нет, поэтому пропускаем.",
+   "points": [
+    "Матч 2-го тура отложен на 17 декабря, начало 18:30, Azersun Arena",
+    "Qarabağ: 29 очков, 4-е место; Kapaz: 18 очков, 7-е место",
+    "У Qarabağ вне игры Хадра, Макреккис, Саво и Монтиэль; дисквалифицированных нет"
+   ],
+   "sources": [
+    {
+     "title": "Qarabag to be without four players for postponed match — fanat.az",
+     "url": "https://www.fanat.az/en/qarabag-to-be-without-four-players-for-postponed-match"
+    },
+    {
+     "title": "Dates announced for postponed Qarabag and Sabah matches — report.az",
+     "url": "https://report.az/en/football/dates-announced-for-postponed-qarabag-and-sabah-matches"
+    }
+   ],
+   "at": 1797397826749,
+   "best": "btts:N:",
+   "confidence": 1,
+   "against": [
+    "У Qarabağ четыре игрока не сыграют, нападение может быть слабее обычного"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Qarabağ без Reda Khadra, Cebrail Makreckis, Zakaria Sawo, Joni Montiel; Kapaz на 10 декабря терял только Vadim Abdullayev.",
+    "motivation": "Отложенный матч; Qarabağ догоняет верх таблицы."
+   },
+   "missing": [
+    "состав Kapaz после матча с Габалой",
+    "независимые прогнозы"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   }
+  }
+ },
  "reviews": {
   "3116097": {
    "why": "Juventus вели 1:0 (Woltemade, 35'), но пропустили дважды в концовке (77' и автогол Гатти на 87'). Ставка требовала победы в 2 гола — хватило и одного пропущенного. Скорее не повезло, заранее это не видно.",
