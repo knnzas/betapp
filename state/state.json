@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 375,
-  "used_today": 4,
+  "remaining": 373,
+  "used_today": 6,
   "day": "2026-12-16",
   "far_today": 10,
   "remaining_reset": 500,
@@ -33,12 +33,6 @@
    "home": "Real Betis",
    "away": "Rasinq Santander"
   },
-  "3113160": {
-   "league": "seriea",
-   "kickoff": 1797104700000,
-   "home": "Komo",
-   "away": "Bolonya"
-  },
   "3120813": {
    "league": "portugal",
    "kickoff": 1797107400000,
@@ -50,24 +44,6 @@
    "kickoff": 1797105600000,
    "home": "PEK Zvolle",
    "away": "Ekselsior"
-  },
-  "3113159": {
-   "league": "ligue1",
-   "kickoff": 1797104700000,
-   "home": "Havr",
-   "away": "Le-Man"
-  },
-  "3113156": {
-   "league": "ligue1",
-   "kickoff": 1797104700000,
-   "home": "Anje",
-   "away": "Strasbur"
-  },
-  "3113158": {
-   "league": "ligue1",
-   "kickoff": 1797104700000,
-   "home": "Nitsa",
-   "away": "Lans"
   },
   "3120512": {
    "league": "turkey",
@@ -278,12 +254,6 @@
    "kickoff": 1797191100000,
    "home": "Lyon",
    "away": "Marseille"
-  },
-  "3113157": {
-   "league": "ligue1",
-   "kickoff": 1797104700000,
-   "home": "Brest",
-   "away": "Trua"
   },
   "3121320": {
    "league": "azerbaijan",
