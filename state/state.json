@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 368,
-  "used_today": 4,
+  "remaining": 366,
+  "used_today": 6,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
@@ -57,12 +57,6 @@
    "kickoff": 1797193800000,
    "home": "FC Porto",
    "away": "CF Estrela"
-  },
-  "3121246": {
-   "league": "portugal",
-   "kickoff": 1797184800000,
-   "home": "Vitória SC",
-   "away": "Alverca"
   },
   "3121254": {
    "league": "eredivisie",
