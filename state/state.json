@@ -837,6 +837,18 @@
    "kickoff": 1797765300000,
    "home": "NEC Nijmegen",
    "away": "ADO Den Haag"
+  },
+  "3129835": {
+   "league": "ucl",
+   "kickoff": 1797609600000,
+   "home": "Pyramids FC",
+   "away": "AL Hilal"
+  },
+  "3129840": {
+   "league": "ucl",
+   "kickoff": 1797620400000,
+   "home": "Esperanse Psorive de Tuni",
+   "away": "Atletiko Petroleos de Luanda"
   }
  },
  "scores_asked": {
