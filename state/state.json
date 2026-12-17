@@ -836,6 +836,18 @@
    "kickoff": 1797703200000,
    "home": "Alverca",
    "away": "Gil Vicente"
+  },
+  "3133885": {
+   "league": "eredivisie",
+   "kickoff": 1797710400000,
+   "home": "FC Utrecht",
+   "away": "Heerenveen"
+  },
+  "3133888": {
+   "league": "portugal",
+   "kickoff": 1797712200000,
+   "home": "Arouca",
+   "away": "Casa Pia"
   }
  },
  "scores_asked": {
