@@ -58,12 +58,6 @@
    "home": "Werder Bremen",
    "away": "Bayer Leverkusen"
   },
-  "3114623": {
-   "league": "epl",
-   "kickoff": 1797179400000,
-   "home": "Coventry City",
-   "away": "Aston Villa"
-  },
   "3114852": {
    "league": "epl",
    "kickoff": 1797188400000,
@@ -87,12 +81,6 @@
    "kickoff": 1797188400000,
    "home": "Ajax",
    "away": "SC Cambuur"
-  },
-  "3114625": {
-   "league": "bundesliga",
-   "kickoff": 1797179400000,
-   "home": "TSG Hoffenheim",
-   "away": "Bayern Munich"
   },
   "3114917": {
    "league": "ligue1",
