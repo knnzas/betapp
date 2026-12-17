@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 365,
-  "used_today": 7,
+  "remaining": 364,
+  "used_today": 8,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
