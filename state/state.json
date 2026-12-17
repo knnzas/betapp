@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 371,
-  "used_today": 1,
+  "remaining": 370,
+  "used_today": 2,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
@@ -28,12 +28,6 @@
   "menu_v": 3
  },
  "known": {
-  "3120675": {
-   "league": "turkey",
-   "kickoff": 1797177600000,
-   "home": "Fenerbahce",
-   "away": "Trabzonspor"
-  },
   "3114919": {
    "league": "laliga",
    "kickoff": 1797192000000,
