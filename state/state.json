@@ -34,12 +34,6 @@
    "home": "Fenerbahce",
    "away": "Trabzonspor"
   },
-  "3121236": {
-   "league": "championship",
-   "kickoff": 1797170400000,
-   "home": "Lincoln City",
-   "away": "Norwich City"
-  },
   "3114919": {
    "league": "laliga",
    "kickoff": 1797192000000,
@@ -70,12 +64,6 @@
    "home": "Parma",
    "away": "Fiorentina"
   },
-  "3114526": {
-   "league": "seriea",
-   "kickoff": 1797170400000,
-   "home": "Inter Milan",
-   "away": "Torino"
-  },
   "3114827": {
    "league": "bundesliga",
    "kickoff": 1797186600000,
@@ -88,18 +76,6 @@
    "home": "FSV Mainz 05",
    "away": "SC Freiburg"
   },
-  "3114522": {
-   "league": "epl",
-   "kickoff": 1797170400000,
-   "home": "Brighton and Hove Albion",
-   "away": "Everton"
-  },
-  "3114521": {
-   "league": "epl",
-   "kickoff": 1797170400000,
-   "home": "Arsenal",
-   "away": "Bournemouth"
-  },
   "3114623": {
    "league": "epl",
    "kickoff": 1797179400000,
@@ -111,12 +87,6 @@
    "kickoff": 1797188400000,
    "home": "Crystal Palace",
    "away": "Manchester United"
-  },
-  "3114523": {
-   "league": "epl",
-   "kickoff": 1797170400000,
-   "home": "Sunderland",
-   "away": "Nottingham Forest"
   },
   "3121261": {
    "league": "portugal",
@@ -159,12 +129,6 @@
    "kickoff": 1797178500000,
    "home": "Rennes",
    "away": "AS Monaco"
-  },
-  "3114524": {
-   "league": "ligue1",
-   "kickoff": 1797170400000,
-   "home": "Lorient",
-   "away": "Lille"
   },
   "3121317": {
    "league": "azerbaijan",
