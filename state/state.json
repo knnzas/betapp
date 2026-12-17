@@ -29,12 +29,6 @@
   "menu_v": 3
  },
  "known": {
-  "3121304": {
-   "league": "portugal",
-   "kickoff": 1797193800000,
-   "home": "FC Porto",
-   "away": "CF Estrela"
-  },
   "3121320": {
    "league": "azerbaijan",
    "kickoff": 1797253200000,
@@ -700,6 +694,30 @@
    "kickoff": 1797872400000,
    "home": "Trabzonspor",
    "away": "Kocaelispor"
+  },
+  "3129833": {
+   "league": "ucl",
+   "kickoff": 1797696000000,
+   "home": "Afrikain",
+   "away": "MC Alger"
+  },
+  "3134998": {
+   "league": "ucl",
+   "kickoff": 1797706800000,
+   "home": "Rsb Berkane",
+   "away": "SC Simba"
+  },
+  "3134533": {
+   "league": "portugal",
+   "kickoff": 1797789600000,
+   "home": "CF Estrela",
+   "away": "CS Maritimo"
+  },
+  "3134534": {
+   "league": "eredivisie",
+   "kickoff": 1797793200000,
+   "home": "PSV Eindhoven",
+   "away": "FC Zwolle"
   }
  },
  "scores_asked": {
