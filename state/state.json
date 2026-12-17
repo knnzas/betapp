@@ -717,6 +717,24 @@
    "kickoff": 1797773400000,
    "home": "SC Cambuur",
    "away": "Groningen"
+  },
+  "3134543": {
+   "league": "portugal",
+   "kickoff": 1797780600000,
+   "home": "Nacional",
+   "away": "Moreirense FC"
+  },
+  "3134552": {
+   "league": "eredivisie",
+   "kickoff": 1797781500000,
+   "home": "Go Ahead Eagles",
+   "away": "Ajax"
+  },
+  "3134970": {
+   "league": "turkey",
+   "kickoff": 1797872400000,
+   "home": "Trabzonspor",
+   "away": "Kocaelispor"
   }
  },
  "scores_asked": {
