@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 366,
-  "used_today": 6,
+  "remaining": 365,
+  "used_today": 7,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
@@ -19,7 +19,8 @@
    "cpr:2026-12-13": 1797224433837,
    "cp:2026-12-14": 1797260438734,
    "cpr:2026-12-14": 1797314436385,
-   "cp:2026-12-17": 1797508842154
+   "cp:2026-12-17": 1797508842154,
+   "mv:3122992:1": 1797534037635
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
@@ -40,23 +41,11 @@
    "home": "Napoli",
    "away": "AC Milan"
   },
-  "3114852": {
-   "league": "epl",
-   "kickoff": 1797188400000,
-   "home": "Crystal Palace",
-   "away": "Manchester United"
-  },
   "3121304": {
    "league": "portugal",
    "kickoff": 1797193800000,
    "home": "FC Porto",
    "away": "CF Estrela"
-  },
-  "3121254": {
-   "league": "eredivisie",
-   "kickoff": 1797188400000,
-   "home": "Ajax",
-   "away": "SC Cambuur"
   },
   "3114917": {
    "league": "ligue1",
