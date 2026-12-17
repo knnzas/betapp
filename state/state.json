@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 370,
-  "used_today": 2,
+  "remaining": 369,
+  "used_today": 3,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
@@ -45,12 +45,6 @@
    "kickoff": 1797191100000,
    "home": "Napoli",
    "away": "AC Milan"
-  },
-  "3114733": {
-   "league": "seriea",
-   "kickoff": 1797181200000,
-   "home": "Parma",
-   "away": "Fiorentina"
   },
   "3114827": {
    "league": "bundesliga",
