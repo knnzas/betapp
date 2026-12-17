@@ -18,7 +18,8 @@
    "cp:2026-12-13": 1797163237998,
    "cpr:2026-12-13": 1797224433837,
    "cp:2026-12-14": 1797260438734,
-   "cpr:2026-12-14": 1797314436385
+   "cpr:2026-12-14": 1797314436385,
+   "cp:2026-12-17": 1797508842154
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
@@ -194,12 +195,6 @@
    "kickoff": 1797170400000,
    "home": "Lorient",
    "away": "Lille"
-  },
-  "3121319": {
-   "league": "azerbaijan",
-   "kickoff": 1797163200000,
-   "home": "Qarabağ",
-   "away": "Zirə"
   },
   "3121317": {
    "league": "azerbaijan",
@@ -836,6 +831,12 @@
    "kickoff": 1797674400000,
    "home": "Araz-Naxçıvan",
    "away": "Şamaxı"
+  },
+  "3134558": {
+   "league": "eredivisie",
+   "kickoff": 1797765300000,
+   "home": "NEC Nijmegen",
+   "away": "ADO Den Haag"
   }
  },
  "scores_asked": {
