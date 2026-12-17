@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 364,
-  "used_today": 8,
+  "remaining": 362,
+  "used_today": 10,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
@@ -35,23 +35,11 @@
    "home": "Real Madrid",
    "away": "CA Osasuna"
   },
-  "3114918": {
-   "league": "seriea",
-   "kickoff": 1797191100000,
-   "home": "Napoli",
-   "away": "AC Milan"
-  },
   "3121304": {
    "league": "portugal",
    "kickoff": 1797193800000,
    "home": "FC Porto",
    "away": "CF Estrela"
-  },
-  "3114917": {
-   "league": "ligue1",
-   "kickoff": 1797191100000,
-   "home": "Lyon",
-   "away": "Marseille"
   },
   "3121320": {
    "league": "azerbaijan",
