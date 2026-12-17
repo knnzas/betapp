@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 362,
-  "used_today": 10,
+  "remaining": 361,
+  "used_today": 11,
   "day": "2026-12-17",
   "far_today": 10,
   "remaining_reset": 500,
@@ -29,12 +29,6 @@
   "menu_v": 3
  },
  "known": {
-  "3114919": {
-   "league": "laliga",
-   "kickoff": 1797192000000,
-   "home": "Real Madrid",
-   "away": "CA Osasuna"
-  },
   "3121304": {
    "league": "portugal",
    "kickoff": 1797193800000,
