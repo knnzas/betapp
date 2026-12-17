@@ -28,23 +28,11 @@
   "menu_v": 3
  },
  "known": {
-  "3120512": {
-   "league": "turkey",
-   "kickoff": 1797166800000,
-   "home": "Goztepe",
-   "away": "Torku Konyaspor"
-  },
   "3120675": {
    "league": "turkey",
    "kickoff": 1797177600000,
    "home": "Fenerbahce",
    "away": "Trabzonspor"
-  },
-  "3120511": {
-   "league": "turkey",
-   "kickoff": 1797166800000,
-   "home": "Çaykur Rizespor",
-   "away": "Basaksehir"
   },
   "3121236": {
    "league": "championship",
@@ -57,12 +45,6 @@
    "kickoff": 1797192000000,
    "home": "Real Madrid",
    "away": "CA Osasuna"
-  },
-  "3114468": {
-   "league": "laliga",
-   "kickoff": 1797166800000,
-   "home": "Atlético Madrid",
-   "away": "Valencia"
   },
   "3114595": {
    "league": "laliga",
