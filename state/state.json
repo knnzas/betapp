@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 354,
-  "used_today": 3,
+  "remaining": 353,
+  "used_today": 4,
   "day": "2026-12-18",
   "far_today": 10,
   "remaining_reset": 500,
@@ -731,6 +731,12 @@
    "kickoff": 1797696000000,
    "home": "Zamalek",
    "away": "SC Yanq Afrikans"
+  },
+  "3129836": {
+   "league": "ucl",
+   "kickoff": 1797706800000,
+   "home": "Mağreb AS De Fes",
+   "away": "Horoya AC"
   }
  },
  "scores_asked": {
