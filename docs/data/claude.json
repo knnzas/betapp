@@ -1,7 +1,191 @@
 {
- "generated_at": 1797599430391,
+ "generated_at": 1797610230515,
  "model": "Claude",
  "matches": {
+  "3122359": {
+   "verdict": "skip",
+   "pick": "",
+   "summary": "Превью Sports Mole и прогноз Football Faithful ждут победу Lazio 2:1. У Lazio сомнения по Zaccagni и Nuno Tavares, составов и травм Frosinone не нашёл. Совет «Frosinone не проиграет» подтвердить нечем.",
+   "points": [
+    "Sports Mole: прогноз Frosinone 1-2 Lazio",
+    "Football Faithful: шансы Lazio 43,5%, Frosinone 33,6%, ничья 25%",
+    "Corriere dello Sport (16.12): Zaccagni и Nuno Tavares под вопросом"
+   ],
+   "sources": [
+    {
+     "title": "Sports Mole: Frosinone vs Lazio, Serie A Gameweek 16",
+     "url": "https://www.sportsmole.co.uk/football/lazio/preview/frosinone-vs-lazio-prediction-team-news-lineups_611296.html"
+    },
+    {
+     "title": "Corriere dello Sport: Lazio, Nuno Tavares e Zaccagni da valutare",
+     "url": "https://www.corrieredellosport.it/news/calcio/serie-a/lazio/2026/12/16-153344841/lazio_nuno_tavares_e_zaccagni_da_valutare"
+    },
+    {
+     "title": "The Football Faithful: Frosinone vs Lazio 18.12.2026",
+     "url": "https://thefootballfaithful.com/frosinone-vs-lazio-prediction-odds-18-12-2026/"
+    }
+   ],
+   "at": 1797610230515,
+   "best": "none",
+   "confidence": 1,
+   "against": [
+    "Оба превью дают победу Lazio, а не Frosinone",
+    "Lazio в гостях без поражений в 6 матчах этого года (SoccerNews, дата не подтверждена)"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Zaccagni и Nuno Tavares (Lazio) под вопросом.",
+    "lineups": "Sports Mole называет вероятный состав Lazio, у Frosinone составов нет."
+   },
+   "missing": [
+    "травмы и состав Frosinone",
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "2",
+     "url": "https://www.sportsmole.co.uk/football/lazio/preview/frosinone-vs-lazio-prediction-team-news-lineups_611296.html"
+    },
+    {
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "2",
+     "url": "https://thefootballfaithful.com/frosinone-vs-lazio-prediction-odds-18-12-2026/"
+    }
+   ]
+  },
+  "3129804": {
+   "verdict": "skip",
+   "pick": "",
+   "summary": "Свежих превью почти нет. Sports Mole по модели даёт Telstar около 54%, самый вероятный счёт 1-1. Данных о травмах нет, поэтому пропускаем.",
+   "points": [
+    "Sports Mole: Telstar ~54%, ничья 23%, Willem II 23%",
+    "Willem II сыграл два последних матча лиги без пропущенных",
+    "Livetipsportal: Telstar не выигрывал 5 матчей подряд"
+   ],
+   "sources": [
+    {
+     "title": "Sports Mole: Telstar vs Willem II, Eredivisie Gameweek 17",
+     "url": "https://www.sportsmole.co.uk/football/telstar/preview/telstar-vs-willem-ii-prediction-team-news-lineups_611282.html"
+    }
+   ],
+   "at": 1797610230515,
+   "best": "none",
+   "confidence": 1,
+   "against": [
+    "Telstar без побед в последних пяти матчах (Livetipsportal)"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Заголовок NH Nieuws намекает на отсутствие Owusu у Telstar, дата и детали не видны."
+   },
+   "missing": [
+    "травмы и составы обеих команд"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "1",
+     "url": "https://www.sportsmole.co.uk/football/telstar/preview/telstar-vs-willem-ii-prediction-team-news-lineups_611282.html"
+    }
+   ]
+  },
+  "3122445": {
+   "verdict": "skip",
+   "pick": "",
+   "summary": "Buli-Tipphilfe от 15.12 ждёт 3:1 в пользу Bayern, это поддерживает победу минимум в 2 гола. Но Bayern выиграл лишь один из трёх последних домашних матчей, а у Werder второй бомбардир лиги. Списка травм не нашёл.",
+   "points": [
+    "Buli-Tipphilfe (15.12): прогноз 3:1, обе забьют",
+    "Bayern дома не проигрывал, но выиграл только 1 из 3 последних",
+    "Werder: 19 очков, 7-е место, Füllkrug — второй бомбардир лиги"
+   ],
+   "sources": [
+    {
+     "title": "Buli-Tipphilfe: Bayern – Bremen Tipp, 14. Spieltag",
+     "url": "https://www.buli-tipphilfe.de/sportwetten-tipps/bayern-bremen-wett-tipp-prognose-bundesliga-2026-27"
+    }
+   ],
+   "at": 1797610230515,
+   "best": "hc:1:-1",
+   "confidence": 1,
+   "against": [
+    "Bayern выиграл лишь 1 из последних 3 домашних матчей",
+    "Werder забивает: Füllkrug второй в списке бомбардиров"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Njinmah (Werder) вернулся после мышечной травмы.",
+    "motivation": "Werder в верхней половине таблицы."
+   },
+   "missing": [
+    "травмы Bayern",
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "buli-tipphilfe.de",
+     "name": "Buli-Tipphilfe",
+     "pick": "1",
+     "url": "https://www.buli-tipphilfe.de/sportwetten-tipps/bayern-bremen-wett-tipp-prognose-bundesliga-2026-27"
+    }
+   ]
+  },
+  "3129601": {
+   "verdict": "skip",
+   "pick": "",
+   "summary": "Подробных данных нет. LiveScore: West Brom может остаться без нескольких травмированных, Sheffield United в форме после 3:0 над Burnley. Прогнозов и составов не нашёл.",
+   "points": [
+    "Sheffield United разгромил Burnley 3:0 в прошлом матче",
+    "West Brom без нескольких травмированных (LiveScore, имён нет)",
+    "Sports Mole: Sheffield United выигрывает с шансом 24%"
+   ],
+   "sources": [
+    {
+     "title": "Sports Mole: West Brom vs Sheff Utd, Championship Gameweek 22",
+     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-sheff-utd-prediction-team-news-lineups_611311.html"
+    },
+    {
+     "title": "LiveScore: West Brom vs Sheffield United preview",
+     "url": "https://www.livescore.com/en/news/football/england-championship/west-bromwich-albion-vs-sheffield-united-preview-sheff-united-way/"
+    }
+   ],
+   "at": 1797610230515,
+   "best": "none",
+   "confidence": 1,
+   "against": [],
+   "reject": {},
+   "factors": {
+    "injuries": "У West Brom несколько травмированных, имена неизвестны."
+   },
+   "missing": [
+    "список травм",
+    "составы",
+    "прогнозы экспертов"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
+  },
   "3130124": {
    "verdict": "skip",
    "pick": "Обе забьют",
