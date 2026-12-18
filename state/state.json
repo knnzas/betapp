@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 348,
-  "used_today": 9,
+  "remaining": 347,
+  "used_today": 10,
   "day": "2026-12-18",
   "far_today": 10,
   "remaining_reset": 500,
@@ -21,7 +21,8 @@
    "cpr:2026-12-14": 1797314436385,
    "cp:2026-12-17": 1797508842154,
    "mv:3122992:1": 1797534037635,
-   "cpr:2026-12-17": 1797570034297
+   "cpr:2026-12-17": 1797570034297,
+   "cp:2026-12-18": 1797606041405
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
@@ -737,6 +738,12 @@
    "kickoff": 1797764400000,
    "home": "Zirə",
    "away": "Turan Tovuz"
+  },
+  "3134515": {
+   "league": "azerbaijan",
+   "kickoff": 1797772500000,
+   "home": "Neftçi",
+   "away": "Qəbələ"
   }
  },
  "scores_asked": {
