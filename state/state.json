@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 344,
-  "used_today": 13,
+  "remaining": 343,
+  "used_today": 14,
   "day": "2026-12-18",
   "far_today": 10,
   "remaining_reset": 500,
@@ -31,12 +31,6 @@
   "menu_v": 3
  },
  "known": {
-  "3115958": {
-   "league": "seriea",
-   "kickoff": 1797269400000,
-   "home": "Atalanta BC",
-   "away": "Genoa"
-  },
   "3116097": {
    "league": "seriea",
    "kickoff": 1797277500000,
