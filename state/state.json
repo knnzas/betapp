@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 350,
-  "used_today": 7,
+  "remaining": 349,
+  "used_today": 8,
   "day": "2026-12-18",
   "far_today": 10,
   "remaining_reset": 500,
@@ -30,12 +30,6 @@
   "menu_v": 3
  },
  "known": {
-  "3121320": {
-   "league": "azerbaijan",
-   "kickoff": 1797253200000,
-   "home": "Turan Tovuz",
-   "away": "Araz-Naxçıvan"
-  },
   "3121316": {
    "league": "azerbaijan",
    "kickoff": 1797261300000,
