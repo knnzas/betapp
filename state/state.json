@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 346,
-  "used_today": 11,
+  "remaining": 344,
+  "used_today": 13,
   "day": "2026-12-18",
   "far_today": 10,
   "remaining_reset": 500,
@@ -31,12 +31,6 @@
   "menu_v": 3
  },
  "known": {
-  "3121484": {
-   "league": "turkey",
-   "kickoff": 1797267600000,
-   "home": "Gazişehir Gaziantep",
-   "away": "Besiktas JK"
-  },
   "3115958": {
    "league": "seriea",
    "kickoff": 1797269400000,
