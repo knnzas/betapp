@@ -25,7 +25,7 @@
   },
   "offset": 602469447,
   "menu_url": "https://knnzas.github.io/betapp/",
-  "digest_day": "2026-12-17",
+  "digest_day": "2026-12-18",
   "apif_alerted": 1797150632755,
   "menu_v": 3
  },
@@ -725,6 +725,12 @@
    "kickoff": 1797798600000,
    "home": "Santa Clara",
    "away": "Vitória SC"
+  },
+  "3129834": {
+   "league": "ucl",
+   "kickoff": 1797696000000,
+   "home": "Zamalek",
+   "away": "SC Yanq Afrikans"
   }
  },
  "scores_asked": {
