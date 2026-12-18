@@ -1,286 +1,178 @@
 {
- "generated_at": 1797523839690,
+ "generated_at": 1797599430391,
  "model": "Claude",
  "matches": {
-  "3122993": {
+  "3130124": {
    "verdict": "skip",
-   "pick": "",
-   "summary": "Monaco — явный фаворит, эксперты ждут победу с крупным счётом, но оба совета приложения упираются в 4 гола: на 4-0 первый совет проигрывает, второй возвращается. Свежих данных о составах нет, поэтому пропускаем.",
+   "pick": "Обе забьют",
+   "summary": "Хозяева сильны дома, у Goztepe много выбывших, поэтому победа гостей с возвратом при ничьей выглядит хуже расчёта. Лучше подходит «обе забьют»: у обеих есть кому забивать, прогнозы чаще дают 2-1. Свежих составов ещё нет.",
    "points": [
-    "Sports Mole прогнозирует 4-0 в пользу Monaco",
-    "Lincoln проиграл 4 из 5 игр Лиги конференций, форма LLWLL",
-    "Stats Zone ждёт победу Monaco с форой -2"
+    "Amed не проигрывал в 24 из 25 домашних игр (Scores24)",
+    "У Goztepe выбыли Furkan Bayir, Anjorin, Bayrakdar, у Miroshi и Bekiroglu сомнения (Sports Mole)",
+    "У Amed не сыграет Ballet (дисквалификация), сомнение по Krasniqi"
    ],
    "sources": [
     {
-     "title": "Monaco vs Lincoln — Sports Mole",
-     "url": "https://sportsmole.co.uk/football/as-monaco/europa-conference-league/preview/monaco-vs-lincoln-prediction-team-news-lineups_611213.html"
+     "title": "Preview: Amed SK vs Goztepe SK — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/amed-sk/preview/amed-sk-vs-goztepe-sk-prediction-team-news-lineups_611290.html"
     },
     {
-     "title": "Monaco vs Lincoln Red Imps — The Stats Zone",
-     "url": "https://www.thestatszone.com/monaco-vs-lincoln-red-imps-preview-prediction-2026-27-uefa-conference-league-league-phase-251106"
+     "title": "Amed vs Goztepe prediction — Scores24",
+     "url": "https://scores24.live/en/soccer/m-20-12-2026-amed-sportif-faaliyetler-goztepespor-prediction"
+    },
+    {
+     "title": "Amed Sportif-Goztepe statistical preview — WhoScored",
+     "url": "https://www.whoscored.com/matches/1999712/preview/turkey-super-lig-2026-2027-amed-sportif-goztepe"
     }
    ],
-   "at": 1797523839690,
-   "best": "none",
+   "at": 1797599430391,
+   "best": "btts:Y",
    "confidence": 1,
    "p": {
-    "1": 0.82,
-    "X": 0.12,
-    "2": 0.06
+    "1": 0.45,
+    "X": 0.25,
+    "2": 0.3
    },
    "against": [
-    "Эксперты ждут 4-0: на таком счёте совет «Lincoln не проиграет в 4 гола и больше» проигрывает",
-    "Monaco может не забивать до конца при уверенном счёте"
-   ],
-   "reject": {},
-   "factors": {
-    "fatigue": "Monaco ещё борется за прямой выход в 1/8 финала, у Lincoln шансов на плей-офф почти нет."
-   },
-   "missing": [
-    "официальные составы",
-    "травмы Monaco подтверждены только общими списками"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "1",
-     "url": "https://sportsmole.co.uk/football/as-monaco/europa-conference-league/preview/monaco-vs-lincoln-prediction-team-news-lineups_611213.html"
-    },
-    {
-     "site": "thestatszone.com",
-     "name": "The Stats Zone",
-     "pick": "1",
-     "url": "https://www.thestatszone.com/monaco-vs-lincoln-red-imps-preview-prediction-2026-27-uefa-conference-league-league-phase-251106"
-    }
-   ]
-  },
-  "3122970": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Freiburg заметно сильнее: 11 матчей без поражений, у Kaunas недавно 1-3 в Албании. Подробных превью с составами нет, поэтому только пропуск; из советов лучше всего подходит «победит и не пропустит».",
-   "points": [
-    "Freiburg 11 матчей подряд без поражений, недавно 4-1 в Майнце",
-    "Kaunas проиграл 1-3 Egnatia, долго играл в меньшинстве",
-    "Эксперты ждут 3-0 и 2-1 в пользу Freiburg"
-   ],
-   "sources": [
-    {
-     "title": "Kaunas — Freiburg Tipp — buli-tipphilfe",
-     "url": "https://www.buli-tipphilfe.de/sportwetten-tipps/kaunas-freiburg-wett-tipp-prognose-conference-league-2026-27"
-    },
-    {
-     "title": "Kauno Žalgiris vs Freiburg — 22bet",
-     "url": "https://news.22bet.com/predictions/kauno-zalgiris-vs-sc-freiburg-prediction-booking-code-17-12-2026/"
-    }
-   ],
-   "at": 1797523839690,
-   "best": "awn:Y:",
-   "confidence": 1,
-   "p": {
-    "1": 0.1,
-    "X": 0.14,
-    "2": 0.76
-   },
-   "against": [
-    "Разброс прогнозов от 1:2 до 0:3, чистый лист не гарантирован"
-   ],
-   "reject": {},
-   "factors": {
-    "fatigue": "Freiburg в серии без поражений."
-   },
-   "missing": [
-    "составы и травмы обеих команд"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "buli-tipphilfe.de",
-     "name": "buli-tipphilfe.de",
-     "pick": "2",
-     "url": "https://www.buli-tipphilfe.de/sportwetten-tipps/kaunas-freiburg-wett-tipp-prognose-conference-league-2026-27"
-    },
-    {
-     "site": "news.22bet.com",
-     "name": "22bet",
-     "pick": "2",
-     "url": "https://news.22bet.com/predictions/kauno-zalgiris-vs-sc-freiburg-prediction-booking-code-17-12-2026/"
-    }
-   ]
-  },
-  "3122968": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Braga дома заметно сильнее Egnatia, прогнозы — 2-0 и 3-0, что подходит под «победа минимум в 2 гола». Составов и травм нет, подробных данных мало.",
-   "points": [
-    "Sports Mole: Braga 2-0 Egnatia",
-    "BetClan: победа Braga 78%, счёт 3-0 вероятнее всего",
-    "Braga 10-я в таблице, Egnatia 21-я"
-   ],
-   "sources": [
-    {
-     "title": "Braga vs Egnatia — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/braga/europa-conference-league/preview/braga-vs-egnatia-rrogozhine-prediction-team-news-lineups_611244.html"
-    },
-    {
-     "title": "Braga vs Egnatia — BetClan",
-     "url": "https://www.betclan.com/predictionsdetails/football/1636390/sc-braga-v-egnatia-rrogozhinë-prediction-h2h-tip-and-match-preview/"
-    }
-   ],
-   "at": 1797523839690,
-   "best": "hc:1:-1",
-   "confidence": 1,
-   "p": {
-    "1": 0.75,
-    "X": 0.17,
-    "2": 0.08
-   },
-   "against": [
-    "Победа ровно в 1 гол сломает совет про разницу в 2 гола"
-   ],
-   "reject": {},
-   "factors": {},
-   "missing": [
-    "составы и травмы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/braga/europa-conference-league/preview/braga-vs-egnatia-rrogozhine-prediction-team-news-lineups_611244.html"
-    },
-    {
-     "site": "betclan.com",
-     "name": "BetClan",
-     "pick": "1",
-     "url": "https://www.betclan.com/predictionsdetails/football/1636390/sc-braga-v-egnatia-rrogozhinë-prediction-h2h-tip-and-match-preview/"
-    }
-   ]
-  },
-  "3122967": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Midtjylland — фаворит дома, но эксперты ждут результативную игру (3-2, 3-1), так что «меньше 3 голов» и «хотя бы одна не забьёт» выглядят слабо. Лучший совет — победа хозяев.",
-   "points": [
-    "BetMines: победа Midtjylland 43% при коэффициенте 1.57",
-    "BetClan: больше 2.5 голов 61%, счёт 3-1",
-    "Hajduk играет в чемпионате через 2 дня после матча — возможна ротация"
-   ],
-   "sources": [
-    {
-     "title": "Midtjylland vs Hajduk Split — BetClan",
-     "url": "https://www.betclan.com/predictionsdetails/football/1636450/fc-midtjylland-v-hnk-hajduk-split-prediction-h2h-tip-and-match-preview/"
-    },
-    {
-     "title": "Midtjylland vs Hajduk Split — BetMines",
-     "url": "https://betmines.com/match-preview/fc-midtjylland-vs-hajduk-split-prediction-match-preview-and-analysis-europa-conference-league-17-12-2026"
-    }
-   ],
-   "at": 1797523839690,
-   "best": "1x2:1:",
-   "confidence": 1,
-   "p": {
-    "1": 0.6,
-    "X": 0.22,
-    "2": 0.18
-   },
-   "against": [
-    "Прогнозы на 3-2 и 3-1 противоречат «меньше 3 голов» и «хотя бы одна не забьёт»"
+    "Amed не проигрывал в 24 из 25 домашних матчей",
+    "У Goztepe 5–7 выбывших по разным источникам"
    ],
    "reject": {
-    "ou:U:3": "Прогнозы ждут 3-2 и 3-1, это 4–5 голов"
+    "dnb:2:": "Goztepe теряют несколько игроков, а хозяева почти не проигрывают дома."
    },
    "factors": {
-    "fatigue": "У Hajduk матч чемпионата через два дня, возможна ротация."
-   },
-   "missing": [
-    "составы и травмы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "betclan.com",
-     "name": "BetClan",
-     "pick": "1",
-     "url": "https://www.betclan.com/predictionsdetails/football/1636450/fc-midtjylland-v-hnk-hajduk-split-prediction-h2h-tip-and-match-preview/"
-    },
-    {
-     "site": "betmines.com",
-     "name": "BetMines",
-     "pick": "1",
-     "url": "https://betmines.com/match-preview/fc-midtjylland-vs-hajduk-split-prediction-match-preview-and-analysis-europa-conference-league-17-12-2026"
-    },
-    {
-     "site": "thestatszone.com",
-     "name": "The Stats Zone",
-     "pick": "1",
-     "url": "https://www.thestatszone.com/midtjylland-vs-hajduk-split-preview-prediction-2026-27-uefa-conference-league-league-phase-251097"
-    }
-   ]
-  },
-  "3122963": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Nordsjaelland — фаворит против KuPS, который уже выбыл и не выигрывает давно, но свежих превью почти нет. Прогнозы ждут 3-1 и 4-0, поэтому «хотя бы одна не забьёт» сомнительно.",
-   "points": [
-    "KuPS без побед в последних 5 матчах (LLDLL)",
-    "Nordsjaelland выиграл 4-0 у Hajduk в предыдущем матче Лиги конференций",
-    "Из хозяев пропускает нападающий Alio"
-   ],
-   "sources": [
-    {
-     "title": "Nordsjaelland vs KuPS — The Stats Zone",
-     "url": "https://www.thestatszone.com/nordsjaelland-vs-kups-preview-prediction-2026-27-uefa-conference-league-league-phase-251117"
-    },
-    {
-     "title": "Nordsjaelland vs KuPS — Scores24",
-     "url": "https://scores24.live/en/soccer/m-15-10-2026-nordsjaelland-kuopion-palloseura-prediction"
-    }
-   ],
-   "at": 1797523839690,
-   "best": "none",
-   "confidence": 1,
-   "p": {
-    "1": 0.7,
-    "X": 0.17,
-    "2": 0.13
-   },
-   "against": [
-    "Один из прогнозов — 3-1, тогда «хотя бы одна не забьёт» не зайдёт"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Хозяева без нападающего Souleymane Alio; у KuPS не сыграют Kabue, Sallinen, Voutilainen."
+    "injuries": "Goztepe: Bayir, Anjorin, Bayrakdar out, Miroshi и Bekiroglu под вопросом; Amed: Ballet дисквалифицирован, Krasniqi под вопросом.",
+    "home_away": "Amed очень сильны дома, Goztepe не проигрывали в 6 гостевых матчах лиги."
    },
    "missing": [
     "официальные составы",
-    "экспертные прогнозы известных сайтов"
+    "свежая цена Pinnacle"
    ],
    "checked": {
     "injuries": true,
     "lineups": false,
-    "news": false
-   }
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "whoscored.com",
+     "name": "WhoScored",
+     "pick": "1",
+     "url": "https://www.whoscored.com/matches/1999712/preview/turkey-super-lig-2026-2027-amed-sportif-goztepe"
+    },
+    {
+     "site": "football.com",
+     "name": "Football.com",
+     "pick": "1",
+     "url": "https://www.football.com/gh/news/178928"
+    },
+    {
+     "site": "scores24.live",
+     "name": "Scores24",
+     "pick": "1",
+     "url": "https://scores24.live/en/soccer/m-20-12-2026-amed-sportif-faaliyetler-goztepespor-prediction"
+    },
+    {
+     "site": "scoregpt.app",
+     "name": "ScoreGPT",
+     "pick": "1",
+     "url": "https://scoregpt.app/ai-football-predictions/super-lig/amed-vs-goztepe-2026-12-18"
+    },
+    {
+     "site": "m.dongqiudi.com",
+     "name": "Dongqiudi",
+     "pick": "1",
+     "url": "https://m.dongqiudi.com/en/prediction/54511228"
+    }
+   ]
+  },
+  "3130122": {
+   "verdict": "skip",
+   "pick": "Больше 3 голов (ровно 3: возврат)",
+   "summary": "Fenerbahce фаворит, но без Lukaku и Asensio, а прогнозы разошлись: часть за победу гостей, часть за 2-2. Победу гостей по 1.40 не советую, а тотал больше 3 подходит лучше: у гостей лучшая атака лиги, хозяева тоже забивают. Составов ещё нет.",
+   "points": [
+    "Fenerbahce забили 39 мяча, лучшая атака лиги (Sportskeeda)",
+    "У Fenerbahce не сыграют Lukaku, Asensio, Yandas, Diouf под вопросом",
+    "У Kasimpasa нет Demirbay (дисквалификация) и ещё нескольких игроков"
+   ],
+   "sources": [
+    {
+     "title": "Preview: Kasimpasa vs Fenerbahce — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/kasimpasa/preview/kasimpasa-vs-fenerbahce-prediction-team-news-lineups_611288.html"
+    },
+    {
+     "title": "Kasimpasa vs Fenerbahce prediction — Sportskeeda",
+     "url": "https://www.sportskeeda.com/football/kasimpasa-vs-fenerbahce-prediction-betting-tips-december-18th-2026"
+    },
+    {
+     "title": "Kasimpasa-Fenerbahce statistical preview — WhoScored",
+     "url": "https://www.whoscored.com/matches/1999710/preview/turkey-super-lig-2026-2027-kasimpasa-fenerbahce"
+    }
+   ],
+   "at": 1797599430391,
+   "best": "ou:O:3",
+   "confidence": 1,
+   "p": {
+    "1": 0.15,
+    "X": 0.25,
+    "2": 0.6
+   },
+   "against": [
+    "Без Lukaku и Asensio атака Fenerbahce слабее",
+    "WinDrawWin ждёт меньше 2.5 голов и «хотя бы одна не забьёт»"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Fenerbahce: Lukaku, Asensio, Yandas out, Diouf под вопросом; Kasimpasa: Demirbay дисквалифицирован, Ben Ouanes и Corekci out.",
+    "tactics": "Fenerbahce будут владеть мячом (WhoScored)."
+   },
+   "missing": [
+    "официальные составы",
+    "свежая цена Pinnacle"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportskeeda.com",
+     "name": "Sportskeeda",
+     "pick": "2",
+     "url": "https://www.sportskeeda.com/football/kasimpasa-vs-fenerbahce-prediction-betting-tips-december-18th-2026"
+    },
+    {
+     "site": "windrawwin.com",
+     "name": "WinDrawWin",
+     "pick": "2",
+     "url": "https://www.windrawwin.com/tips/turkey-super-lig/kasimpasa-v-fenerbahce/885670/"
+    },
+    {
+     "site": "football.com",
+     "name": "Football.com",
+     "pick": "2",
+     "url": "https://www.football.com/gh/news/178737"
+    },
+    {
+     "site": "forebet.com",
+     "name": "Forebet",
+     "pick": "X",
+     "url": "https://www.forebet.com/en/football/matches/kas%C4%B1mpasa-sk-fenerbah%C3%A7e-2495002"
+    },
+    {
+     "site": "predictz.com",
+     "name": "Predictz",
+     "pick": "X",
+     "url": "https://www.predictz.com/predictions/turkey/super-lig/1208114/"
+    },
+    {
+     "site": "scores24.live",
+     "name": "Scores24",
+     "pick": "X",
+     "url": "https://scores24.live/en/soccer/m-20-12-2026-kasimpasa-istanbul-fenerbahce-istanbul-prediction"
+    }
+   ]
   }
  },
  "reviews": {
