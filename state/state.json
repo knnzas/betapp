@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 333,
-  "used_today": 6,
+  "remaining": 332,
+  "used_today": 7,
   "day": "2026-12-19",
   "far_today": 10,
   "remaining_reset": 500,
@@ -709,6 +709,24 @@
    "kickoff": 1797878700000,
    "home": "Rio Ave FC",
    "away": "Benfica"
+  },
+  "3136748": {
+   "league": "ucl",
+   "kickoff": 1797782400000,
+   "home": "Wiliete Sc",
+   "away": "FC Nouadhibou"
+  },
+  "3136747": {
+   "league": "ucl",
+   "kickoff": 1797782400000,
+   "home": "Colombe FC",
+   "away": "Orlando Pireyts"
+  },
+  "3136353": {
+   "league": "portugal",
+   "kickoff": 1797885900000,
+   "home": "Famalicão",
+   "away": "FC Porto"
   }
  },
  "scores_asked": {
