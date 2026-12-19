@@ -1,93 +1,35 @@
 {
- "generated_at": 1797610230515,
+ "generated_at": 1797657046002,
  "model": "Claude",
  "matches": {
-  "3122359": {
+  "3124222": {
    "verdict": "skip",
-   "pick": "",
-   "summary": "Превью Sports Mole и прогноз Football Faithful ждут победу Lazio 2:1. У Lazio сомнения по Zaccagni и Nuno Tavares, составов и травм Frosinone не нашёл. Совет «Frosinone не проиграет» подтвердить нечем.",
+   "pick": "Меньше 3 голов (ровно 3: возврат)",
+   "summary": "Подробных превью с травмами пока нет, есть только модельный прогноз Squawka: 1:0 в пользу Manchester City. Такой счёт согласуется с советом «меньше 3 голов», но данных мало.",
    "points": [
-    "Sports Mole: прогноз Frosinone 1-2 Lazio",
-    "Football Faithful: шансы Lazio 43,5%, Frosinone 33,6%, ничья 25%",
-    "Corriere dello Sport (16.12): Zaccagni и Nuno Tavares под вопросом"
+    "Squawka: Manchester City 1:0, победа City 50%, ничья 25%, Hull 25%",
+    "Форма City DDWDD, Hull WWDWW (в среднем у Hull 0,6 пропущенных за 5 игр)",
+    "Рынок ждёт около 3,5 гола в сумме, расчёт приложения около 2,6"
    ],
    "sources": [
     {
-     "title": "Sports Mole: Frosinone vs Lazio, Serie A Gameweek 16",
-     "url": "https://www.sportsmole.co.uk/football/lazio/preview/frosinone-vs-lazio-prediction-team-news-lineups_611296.html"
-    },
-    {
-     "title": "Corriere dello Sport: Lazio, Nuno Tavares e Zaccagni da valutare",
-     "url": "https://www.corrieredellosport.it/news/calcio/serie-a/lazio/2026/12/16-153344841/lazio_nuno_tavares_e_zaccagni_da_valutare"
-    },
-    {
-     "title": "The Football Faithful: Frosinone vs Lazio 18.12.2026",
-     "url": "https://thefootballfaithful.com/frosinone-vs-lazio-prediction-odds-18-12-2026/"
+     "title": "Match preview Manchester City vs Hull City — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-manchester-city-vs-hull-city-19-12-26-premier-league/"
     }
    ],
-   "at": 1797610230515,
-   "best": "none",
+   "at": 1797657046002,
+   "best": "ou:U:3",
    "confidence": 1,
    "against": [
-    "Оба превью дают победу Lazio, а не Frosinone",
-    "Lazio в гостях без поражений в 6 матчах этого года (SoccerNews, дата не подтверждена)"
+    "Рынок ждёт заметно больше голов, чем расчёт приложения"
    ],
    "reject": {},
    "factors": {
-    "injuries": "Zaccagni и Nuno Tavares (Lazio) под вопросом.",
-    "lineups": "Sports Mole называет вероятный состав Lazio, у Frosinone составов нет."
+    "tactics": "Hull по прогнозу играет 5-3-2 и будет обороняться."
    },
    "missing": [
-    "травмы и состав Frosinone",
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "2",
-     "url": "https://www.sportsmole.co.uk/football/lazio/preview/frosinone-vs-lazio-prediction-team-news-lineups_611296.html"
-    },
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "2",
-     "url": "https://thefootballfaithful.com/frosinone-vs-lazio-prediction-odds-18-12-2026/"
-    }
-   ]
-  },
-  "3129804": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Свежих превью почти нет. Sports Mole по модели даёт Telstar около 54%, самый вероятный счёт 1-1. Данных о травмах нет, поэтому пропускаем.",
-   "points": [
-    "Sports Mole: Telstar ~54%, ничья 23%, Willem II 23%",
-    "Willem II сыграл два последних матча лиги без пропущенных",
-    "Livetipsportal: Telstar не выигрывал 5 матчей подряд"
-   ],
-   "sources": [
-    {
-     "title": "Sports Mole: Telstar vs Willem II, Eredivisie Gameweek 17",
-     "url": "https://www.sportsmole.co.uk/football/telstar/preview/telstar-vs-willem-ii-prediction-team-news-lineups_611282.html"
-    }
-   ],
-   "at": 1797610230515,
-   "best": "none",
-   "confidence": 1,
-   "against": [
-    "Telstar без побед в последних пяти матчах (Livetipsportal)"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Заголовок NH Nieuws намекает на отсутствие Owusu у Telstar, дата и детали не видны."
-   },
-   "missing": [
-    "травмы и составы обеих команд"
+    "официальные составы",
+    "свежий список травм обеих команд"
    ],
    "checked": {
     "injuries": false,
@@ -96,265 +38,10 @@
    },
    "experts": [
     {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
+     "site": "squawka.com",
+     "name": "Squawka (модель)",
      "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/telstar/preview/telstar-vs-willem-ii-prediction-team-news-lineups_611282.html"
-    }
-   ]
-  },
-  "3122445": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Buli-Tipphilfe от 15.12 ждёт 3:1 в пользу Bayern, это поддерживает победу минимум в 2 гола. Но Bayern выиграл лишь один из трёх последних домашних матчей, а у Werder второй бомбардир лиги. Списка травм не нашёл.",
-   "points": [
-    "Buli-Tipphilfe (15.12): прогноз 3:1, обе забьют",
-    "Bayern дома не проигрывал, но выиграл только 1 из 3 последних",
-    "Werder: 19 очков, 7-е место, Füllkrug — второй бомбардир лиги"
-   ],
-   "sources": [
-    {
-     "title": "Buli-Tipphilfe: Bayern – Bremen Tipp, 14. Spieltag",
-     "url": "https://www.buli-tipphilfe.de/sportwetten-tipps/bayern-bremen-wett-tipp-prognose-bundesliga-2026-27"
-    }
-   ],
-   "at": 1797610230515,
-   "best": "hc:1:-1",
-   "confidence": 1,
-   "against": [
-    "Bayern выиграл лишь 1 из последних 3 домашних матчей",
-    "Werder забивает: Füllkrug второй в списке бомбардиров"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Njinmah (Werder) вернулся после мышечной травмы.",
-    "motivation": "Werder в верхней половине таблицы."
-   },
-   "missing": [
-    "травмы Bayern",
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "buli-tipphilfe.de",
-     "name": "Buli-Tipphilfe",
-     "pick": "1",
-     "url": "https://www.buli-tipphilfe.de/sportwetten-tipps/bayern-bremen-wett-tipp-prognose-bundesliga-2026-27"
-    }
-   ]
-  },
-  "3129601": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Подробных данных нет. LiveScore: West Brom может остаться без нескольких травмированных, Sheffield United в форме после 3:0 над Burnley. Прогнозов и составов не нашёл.",
-   "points": [
-    "Sheffield United разгромил Burnley 3:0 в прошлом матче",
-    "West Brom без нескольких травмированных (LiveScore, имён нет)",
-    "Sports Mole: Sheffield United выигрывает с шансом 24%"
-   ],
-   "sources": [
-    {
-     "title": "Sports Mole: West Brom vs Sheff Utd, Championship Gameweek 22",
-     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-sheff-utd-prediction-team-news-lineups_611311.html"
-    },
-    {
-     "title": "LiveScore: West Brom vs Sheffield United preview",
-     "url": "https://www.livescore.com/en/news/football/england-championship/west-bromwich-albion-vs-sheffield-united-preview-sheff-united-way/"
-    }
-   ],
-   "at": 1797610230515,
-   "best": "none",
-   "confidence": 1,
-   "against": [],
-   "reject": {},
-   "factors": {
-    "injuries": "У West Brom несколько травмированных, имена неизвестны."
-   },
-   "missing": [
-    "список травм",
-    "составы",
-    "прогнозы экспертов"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   }
-  },
-  "3130124": {
-   "verdict": "skip",
-   "pick": "Обе забьют",
-   "summary": "Хозяева сильны дома, у Goztepe много выбывших, поэтому победа гостей с возвратом при ничьей выглядит хуже расчёта. Лучше подходит «обе забьют»: у обеих есть кому забивать, прогнозы чаще дают 2-1. Свежих составов ещё нет.",
-   "points": [
-    "Amed не проигрывал в 24 из 25 домашних игр (Scores24)",
-    "У Goztepe выбыли Furkan Bayir, Anjorin, Bayrakdar, у Miroshi и Bekiroglu сомнения (Sports Mole)",
-    "У Amed не сыграет Ballet (дисквалификация), сомнение по Krasniqi"
-   ],
-   "sources": [
-    {
-     "title": "Preview: Amed SK vs Goztepe SK — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/amed-sk/preview/amed-sk-vs-goztepe-sk-prediction-team-news-lineups_611290.html"
-    },
-    {
-     "title": "Amed vs Goztepe prediction — Scores24",
-     "url": "https://scores24.live/en/soccer/m-20-12-2026-amed-sportif-faaliyetler-goztepespor-prediction"
-    },
-    {
-     "title": "Amed Sportif-Goztepe statistical preview — WhoScored",
-     "url": "https://www.whoscored.com/matches/1999712/preview/turkey-super-lig-2026-2027-amed-sportif-goztepe"
-    }
-   ],
-   "at": 1797599430391,
-   "best": "btts:Y",
-   "confidence": 1,
-   "p": {
-    "1": 0.45,
-    "X": 0.25,
-    "2": 0.3
-   },
-   "against": [
-    "Amed не проигрывал в 24 из 25 домашних матчей",
-    "У Goztepe 5–7 выбывших по разным источникам"
-   ],
-   "reject": {
-    "dnb:2:": "Goztepe теряют несколько игроков, а хозяева почти не проигрывают дома."
-   },
-   "factors": {
-    "injuries": "Goztepe: Bayir, Anjorin, Bayrakdar out, Miroshi и Bekiroglu под вопросом; Amed: Ballet дисквалифицирован, Krasniqi под вопросом.",
-    "home_away": "Amed очень сильны дома, Goztepe не проигрывали в 6 гостевых матчах лиги."
-   },
-   "missing": [
-    "официальные составы",
-    "свежая цена Pinnacle"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "whoscored.com",
-     "name": "WhoScored",
-     "pick": "1",
-     "url": "https://www.whoscored.com/matches/1999712/preview/turkey-super-lig-2026-2027-amed-sportif-goztepe"
-    },
-    {
-     "site": "football.com",
-     "name": "Football.com",
-     "pick": "1",
-     "url": "https://www.football.com/gh/news/178928"
-    },
-    {
-     "site": "scores24.live",
-     "name": "Scores24",
-     "pick": "1",
-     "url": "https://scores24.live/en/soccer/m-20-12-2026-amed-sportif-faaliyetler-goztepespor-prediction"
-    },
-    {
-     "site": "scoregpt.app",
-     "name": "ScoreGPT",
-     "pick": "1",
-     "url": "https://scoregpt.app/ai-football-predictions/super-lig/amed-vs-goztepe-2026-12-18"
-    },
-    {
-     "site": "m.dongqiudi.com",
-     "name": "Dongqiudi",
-     "pick": "1",
-     "url": "https://m.dongqiudi.com/en/prediction/54511228"
-    }
-   ]
-  },
-  "3130122": {
-   "verdict": "skip",
-   "pick": "Больше 3 голов (ровно 3: возврат)",
-   "summary": "Fenerbahce фаворит, но без Lukaku и Asensio, а прогнозы разошлись: часть за победу гостей, часть за 2-2. Победу гостей по 1.40 не советую, а тотал больше 3 подходит лучше: у гостей лучшая атака лиги, хозяева тоже забивают. Составов ещё нет.",
-   "points": [
-    "Fenerbahce забили 39 мяча, лучшая атака лиги (Sportskeeda)",
-    "У Fenerbahce не сыграют Lukaku, Asensio, Yandas, Diouf под вопросом",
-    "У Kasimpasa нет Demirbay (дисквалификация) и ещё нескольких игроков"
-   ],
-   "sources": [
-    {
-     "title": "Preview: Kasimpasa vs Fenerbahce — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/kasimpasa/preview/kasimpasa-vs-fenerbahce-prediction-team-news-lineups_611288.html"
-    },
-    {
-     "title": "Kasimpasa vs Fenerbahce prediction — Sportskeeda",
-     "url": "https://www.sportskeeda.com/football/kasimpasa-vs-fenerbahce-prediction-betting-tips-december-18th-2026"
-    },
-    {
-     "title": "Kasimpasa-Fenerbahce statistical preview — WhoScored",
-     "url": "https://www.whoscored.com/matches/1999710/preview/turkey-super-lig-2026-2027-kasimpasa-fenerbahce"
-    }
-   ],
-   "at": 1797599430391,
-   "best": "ou:O:3",
-   "confidence": 1,
-   "p": {
-    "1": 0.15,
-    "X": 0.25,
-    "2": 0.6
-   },
-   "against": [
-    "Без Lukaku и Asensio атака Fenerbahce слабее",
-    "WinDrawWin ждёт меньше 2.5 голов и «хотя бы одна не забьёт»"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Fenerbahce: Lukaku, Asensio, Yandas out, Diouf под вопросом; Kasimpasa: Demirbay дисквалифицирован, Ben Ouanes и Corekci out.",
-    "tactics": "Fenerbahce будут владеть мячом (WhoScored)."
-   },
-   "missing": [
-    "официальные составы",
-    "свежая цена Pinnacle"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "sportskeeda.com",
-     "name": "Sportskeeda",
-     "pick": "2",
-     "url": "https://www.sportskeeda.com/football/kasimpasa-vs-fenerbahce-prediction-betting-tips-december-18th-2026"
-    },
-    {
-     "site": "windrawwin.com",
-     "name": "WinDrawWin",
-     "pick": "2",
-     "url": "https://www.windrawwin.com/tips/turkey-super-lig/kasimpasa-v-fenerbahce/885670/"
-    },
-    {
-     "site": "football.com",
-     "name": "Football.com",
-     "pick": "2",
-     "url": "https://www.football.com/gh/news/178737"
-    },
-    {
-     "site": "forebet.com",
-     "name": "Forebet",
-     "pick": "X",
-     "url": "https://www.forebet.com/en/football/matches/kas%C4%B1mpasa-sk-fenerbah%C3%A7e-2495002"
-    },
-    {
-     "site": "predictz.com",
-     "name": "Predictz",
-     "pick": "X",
-     "url": "https://www.predictz.com/predictions/turkey/super-lig/1208114/"
-    },
-    {
-     "site": "scores24.live",
-     "name": "Scores24",
-     "pick": "X",
-     "url": "https://scores24.live/en/soccer/m-20-12-2026-kasimpasa-istanbul-fenerbahce-istanbul-prediction"
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-manchester-city-vs-hull-city-19-12-26-premier-league/"
     }
    ]
   }
