@@ -1,9 +1,9 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 339,
-  "used_today": 18,
-  "day": "2026-12-18",
+  "remaining": 338,
+  "used_today": 1,
+  "day": "2026-12-19",
   "far_today": 10,
   "remaining_reset": 500,
   "scores": {
@@ -706,8 +706,8 @@
   "3135787": {
    "league": "portugal",
    "kickoff": 1797878700000,
-   "home": "Riu Ave",
-   "away": "Benfika"
+   "home": "Rio Ave FC",
+   "away": "Benfica"
   }
  },
  "scores_asked": {
