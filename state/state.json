@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 254,
-  "used_today": 36,
+  "remaining": 252,
+  "used_today": 38,
   "day": "2026-12-20",
   "far_today": 10,
   "remaining_reset": 500,
@@ -797,6 +797,12 @@
    "kickoff": 1797849000000,
    "home": "İmişli",
    "away": "Sabah"
+  },
+  "3137475": {
+   "league": "epl",
+   "kickoff": 1798380000000,
+   "home": "Coventry City",
+   "away": "Chelsea"
   }
  },
  "scores_asked": {
