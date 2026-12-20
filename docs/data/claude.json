@@ -1,142 +1,292 @@
 {
- "generated_at": 1797761436150,
+ "generated_at": 1797772239575,
  "model": "Claude",
  "matches": {
-  "3133767": {
+  "3125633": {
    "verdict": "skip",
-   "pick": "Победа Samsunspor",
-   "summary": "Матч двух команд из нижней части таблицы. Хозяева в фаворитах у большинства сайтов, у гостей длинная серия поражений. Но у хозяев не хватает нескольких игроков, а свежих составов ещё нет, поэтому уверенность низкая.",
+   "pick": "Пропустить",
+   "summary": "Sunderland — скромный фаворит по прогнозам, но у них много травмированных, а Palace четыре дня назад выбил их из Кубка лиги 1:0. Линия Pinnacle сместилась против Sunderland, перевес над рынком маленький. Лучше пропустить.",
    "points": [
-    "У Samsunspor дисквалифицирован Joe Mendes (красная карточка в матче с Besiktas), Celil Yüksel под вопросом, Yunus Cift травмирован.",
-    "У Gaziantep Fuat Bavuk выбыл с травмой, Trivante Stewart под сомнением.",
-    "По версии ScoreGPT, у Gaziantep десять поражений подряд в лиге."
+    "Sunderland 17-й (13 очков), Palace 20-й (11) — матч за выживание",
+    "Palace выиграл 1:0 в Кубке лиги 16 декабря",
+    "У Sunderland травмы: Talbi, Xhaka (икра), Browne, под вопросом Isidor и Sadiki; у Palace вне игры Riad, Sarr, Mitchell под вопросом"
    ],
    "sources": [
     {
-     "title": "Preview: Samsunspor vs Gaziantep — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/samsunspor/preview/samsunspor-vs-gaziantep-prediction-team-news-lineups_611457.html"
+     "title": "Sunderland vs Crystal Palace — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/sunderland/preview/sunderland-vs-crystal-palace-prediction-team-news-lineups_611492.html"
     },
     {
-     "title": "Samsunspor vs Gaziantep FK prediction — ScoreGPT",
-     "url": "https://scoregpt.app/ai-football-predictions/super-lig/samsunspor-vs-gaziantep-fk-2026-12-20"
+     "title": "Sunderland News Today 20 December — The False 9",
+     "url": "https://thefalse9.com/2026/12/sunderland-news-today-20-december-2026.html"
     }
    ],
-   "at": 1797761436150,
-   "best": "1x2:1:",
+   "at": 1797772239575,
+   "for_pick": "1x2:1:None",
+   "best": "none",
    "confidence": 1,
    "p": {
-    "1": 0.46,
+    "1": 0.4,
     "X": 0.28,
-    "2": 0.26
+    "2": 0.32
    },
    "against": [
-    "У хозяев выбыли Mendes и Cift, Yüksel под вопросом.",
-    "Сайты расходятся: одна модель ставит на Gaziantep."
+    "У Sunderland длинный список травм, Khelnow ставит на 2:0 Palace",
+    "Palace только что выиграл у них 1:0"
    ],
    "reject": {},
    "factors": {
-    "injuries": "Samsunspor: Mendes (дисквалификация), Cift (травма), Yüksel под вопросом; Gaziantep: Bavuk выбыл, Stewart под вопросом.",
-    "motivation": "Оба борются за очки внизу таблицы."
+    "injuries": "Sunderland: Talbi, Xhaka, Browne, Le Fée в минусе; Palace: Riad, Sarr, Mitchell.",
+    "motivation": "Оба клуба в зоне вылета.",
+    "fatigue": "Обе команды играли в Кубке лиги в среду 16 декабря."
    },
    "missing": [
     "официальные составы",
-    "свежие новости за последние 12 часов"
+    "свежие травмы по часам"
    ],
    "checked": {
     "injuries": true,
     "lineups": false,
-    "news": false
+    "news": true
    },
    "experts": [
     {
-     "site": "scoregpt.app",
-     "name": "ScoreGPT",
+     "site": "whoscored.com",
+     "name": "WhoScored",
      "pick": "1",
-     "url": "https://scoregpt.app/ai-football-predictions/super-lig/samsunspor-vs-gaziantep-fk-2026-12-20"
+     "url": "https://www.whoscored.com/articles/sbFU12VZXEiPMpY2ikwtUg/show/cng111-20261220-sunderland-vs-crystal-palace-prediction-1797746800"
     },
     {
-     "site": "forebet.com",
-     "name": "Forebet",
-     "pick": "X",
-     "url": "https://www.forebet.com/en/football-match-previews/26233-stalemate-in-sight-as-samsunspor-host-gaziantep-form-trends-analysis"
-    },
-    {
-     "site": "dailystar.com.lb",
-     "name": "Daily Star",
-     "pick": "2",
-     "url": "https://dailystar.com.lb/samsunspor-vs-gaziantep-fk-prediction-20-12-2026"
-    }
-   ]
-  },
-  "3125441": {
-   "verdict": "skip",
-   "pick": "Победа Rayo Vallecano",
-   "summary": "Rayo дома играет с последней по таблице командой, которая не выиграла ни разу и пропустила больше всех. У Málaga новый тренер и длинный список травм. Цена на Rayo у букмекеров 1.57–1.64, у приложения 1.46, так что явной выгоды нет.",
-   "points": [
-    "Rayo 14-е с 18 очками, Málaga 20-е с 5 очками и без побед.",
-    "Málaga пропустила 40 голов, больше всех в лиге.",
-    "У Málaga выбыли Dani Lorenzo и Carlos Dotor; у Rayo Luiz Felipe и Batalla с долгими травмами."
-   ],
-   "sources": [
-    {
-     "title": "Preview: Rayo Vallecano vs Malaga — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-malaga-prediction-team-news-lineups_611491.html"
-    },
-    {
-     "title": "Rayo Vallecano vs Málaga prediction — The Football Faithful",
-     "url": "https://thefootballfaithful.com/rayo-vallecano-vs-malaga-prediction-odds-20-12-2026/"
-    }
-   ],
-   "at": 1797761436150,
-   "best": "1x2:1:",
-   "confidence": 1,
-   "p": {
-    "1": 0.62,
-    "X": 0.22,
-    "2": 0.16
-   },
-   "against": [
-    "Новый тренер Málaga может дать эффект первого матча.",
-    "У Rayo несколько игроков выбыли, данные о дисквалификациях расходятся."
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Rayo: Luiz Felipe, Batalla; Málaga: Dotor, Lobete, Murillo, Ochoa, Rafita (по Sports Mole).",
-    "coach": "Málaga сменила тренера, Paco López дебютирует в Ла Лиге."
-   },
-   "missing": [
-    "официальные составы",
-    "данные о дисквалификациях у Rayo расходятся"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
+     "site": "bleachernation.com",
+     "name": "Bleacher Nation",
      "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-malaga-prediction-team-news-lineups_611491.html"
+     "url": "https://www.bleachernation.com/picks/2026/12/19/sunderland-afc-vs-crystal-palace-prediction-picks-live-odds-dec-20/"
     },
     {
      "site": "thefootballfaithful.com",
      "name": "The Football Faithful",
      "pick": "1",
-     "url": "https://thefootballfaithful.com/rayo-vallecano-vs-malaga-prediction-odds-20-12-2026/"
+     "url": "https://thefootballfaithful.com/sunderland-vs-crystal-palace-prediction-odds-20-12-2026/"
+    },
+    {
+     "site": "khelnow.com",
+     "name": "Khelnow",
+     "pick": "2",
+     "url": "https://khelnow.com/football/sunderland-vs-crystal-palace-preview-premier-league-202612"
+    }
+   ]
+  },
+  "3125634": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Большинство прогнозов — ничья 1:1. У Forest нет Wood, Dominguez, McAtee и дисквалифицирован Murillo, Everton пять игр без побед. Из советов приложения разумнее всего «хотя бы одна не забьёт».",
+   "points": [
+    "Forest без Wood (бедро), Dominguez, McAtee; Murillo дисквалифицирован",
+    "Everton пять лиг-игр без победы, Hackney под вопросом",
+    "5 из 6 последних очных матчей — 2 гола и меньше (Football Whispers)"
+   ],
+   "sources": [
+    {
+     "title": "Everton team news for Forest trip — evertonfc.com",
+     "url": "https://www.evertonfc.com/news/2026/december/18/everton-team-news-for-nottingham-forest-trip/"
+    },
+    {
+     "title": "Forest vs Everton preview — The Hard Tackle",
+     "url": "https://thehardtackle.com/round-up/2026/12/19/nottingham-forest-vs-everton-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ],
+   "at": 1797772239575,
+   "best": "btts:N:",
+   "confidence": 1,
+   "p": {
+    "1": 0.42,
+    "X": 0.3,
+    "2": 0.28
+   },
+   "against": [
+    "Игорь Jesus вернулся после болезни — атака Forest усилена"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Forest: Wood, Dominguez, McAtee, Savona; Everton: Hackney под вопросом, Nørgaard долго.",
+    "motivation": "Середина таблицы, 14-е и 13-е места."
+   },
+   "missing": [
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "rotowire.com",
+     "name": "Rotowire",
+     "pick": "X",
+     "url": "https://www.rotowire.com/soccer/article/nottingham-forest-vs-everton-prediction-predicted-lineups-team-news-152169"
+    },
+    {
+     "site": "sportskeeda.com",
+     "name": "Sportskeeda",
+     "pick": "X",
+     "url": "https://www.sportskeeda.com/football/nottingham-forest-vs-everton-prediction-betting-tips-december-20th-2026"
+    },
+    {
+     "site": "footballwhispers.com",
+     "name": "Football Whispers",
+     "pick": "X",
+     "url": "https://footballwhispers.com/blog/nottingham-forest-vs-everton-prediction-20-12-2026/"
     },
     {
      "site": "squawka.com",
      "name": "Squawka",
-     "pick": "1",
-     "url": "https://www.squawka.com/en/news/previews/rayo-vallecano-vs-malaga-predictions-today-20-12-2026/"
+     "pick": "X",
+     "url": "https://www.squawka.com/en/news/nottingham-forest-vs-everton-bet-builder-tips-today-20-12-2026/"
     },
     {
-     "site": "statz.ai",
-     "name": "Statz",
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
      "pick": "X",
-     "url": "https://statz.ai/news/19732575-rayo-vs-malaga-predictions-betting-tips"
+     "url": "https://thefootballfaithful.com/nottingham-forest-vs-everton-prediction-odds-20-12-2026/"
+    },
+    {
+     "site": "whoscored.com",
+     "name": "WhoScored",
+     "pick": "1",
+     "url": "https://www.whoscored.com/articles/RxH-g_6wxk6Zu3NArrPOyw/show/cng111-20261220-nottingham-forest-vs-everton-prediction-1797746870"
+    },
+    {
+     "site": "oddschecker.com",
+     "name": "Oddschecker",
+     "pick": "1",
+     "url": "https://www.oddschecker.com/tips/football/premier-league/cng101-20261220-nottingham-forest-vs-everton-predictions-bet-builder-tips-lineups-odds"
+    }
+   ]
+  },
+  "3125707": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Atlético — фаворит в прогнозах (Eurosport и SI дают 1:2), но у команды слабая защита: 22 пропущенных за 17 матчей. По травмам данные расходятся, составы не объявлены.",
+   "points": [
+    "Oddschecker: победа Atlético 55%, ничья 23%, Celta 22%",
+    "Celta дома 10 забитых и 8 пропущенных за 8 матчей",
+    "Atlético пропустил 22 гола в 17 играх"
+   ],
+   "sources": [
+    {
+     "title": "Celta vs Atlético — Eurosport",
+     "url": "https://www.eurosport.es/apuestas/pronosticos/celta-vs-atletico-de-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga-20-12-26/"
+    },
+    {
+     "title": "Celta vs Atlético — SportsGambler",
+     "url": "https://www.sportsgambler.com/betting-tips/football/celta-vigo-vs-atletico-madrid-prediction-lineups-odds-2026-12-20/"
+    }
+   ],
+   "at": 1797772239575,
+   "best": "1x2:2:",
+   "confidence": 1,
+   "p": {
+    "1": 0.25,
+    "X": 0.27,
+    "2": 0.48
+   },
+   "against": [
+    "Слабая защита Atlético даёт Celta шанс забить"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "По Oddschecker, у Celta вне игры Aspas, у Atlético — Lookman; данные не подтверждены клубами."
+   },
+   "missing": [
+    "официальные составы",
+    "подтверждение травм"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "eurosport.es",
+     "name": "Eurosport",
+     "pick": "2",
+     "url": "https://www.eurosport.es/apuestas/pronosticos/celta-vs-atletico-de-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga-20-12-26/"
+    },
+    {
+     "site": "si.com",
+     "name": "Sports Illustrated",
+     "pick": "2",
+     "url": "https://www.si.com/es-us/celta-de-vigo-vs-atletico-de-madrid-previa-predicciones-y-alineaciones-20-12-2026"
+    },
+    {
+     "site": "oddschecker.com",
+     "name": "Oddschecker",
+     "pick": "2",
+     "url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/diciembre/cng301-pronostico-celta-vigo-vs-atletico-madrid-20-12-26"
+    }
+   ]
+  },
+  "3125739": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Union проиграл пять лиг-игр подряд, Hoffenheim после 3:1 над Bayern. Прогнозы в основном за Hoffenheim, ни один совет приложения не подтверждается: эксперты ждут 3–4 гола, а совет — «меньше 3».",
+   "points": [
+    "Union: пять поражений подряд",
+    "Hoffenheim выиграл 3:1 у Bayern",
+    "У Hoffenheim нет Kabak и Burger (дисквалификация), у Union нет Köhn (красная)"
+   ],
+   "sources": [
+    {
+     "title": "Union Berlin vs Hoffenheim — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-hoffenheim-prediction-team-news-lineups_611472.html"
+    }
+   ],
+   "at": 1797772239575,
+   "best": "none",
+   "confidence": 1,
+   "p": {
+    "1": 0.3,
+    "X": 0.27,
+    "2": 0.43
+   },
+   "against": [
+    "Union пропускает в среднем 2,6 гола, прогнозы ждут 3+ гола"
+   ],
+   "reject": {
+    "ou:U:3": "Эксперты ждут 3:1 и 0:3 — 4 и 3 гола, защита Union пропускает 2,6 за игру."
+   },
+   "factors": {
+    "injuries": "Hoffenheim: Kabak и Burger дисквалифицированы, Machida и Conté под вопросом; Union: Köhn дисквалифицирован.",
+    "motivation": "Union в кризисе, 17-е место."
+   },
+   "missing": [
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "whoscored.com",
+     "name": "WhoScored",
+     "pick": "2",
+     "url": "https://www.whoscored.com/articles/lnqi6xNo2EerNWiJHrjVGg/show/cng111-20261220-union-berlin-vs-tsg-hoffenheim-prediction-1797755896"
+    },
+    {
+     "site": "tipsterio.de",
+     "name": "Tipsterio",
+     "pick": "2",
+     "url": "https://tipsterio.de/sportwetten-tipps/union-berlin-vs-tsg-hoffenheim-wett-tipp-prognose-20-12-2026"
+    },
+    {
+     "site": "wetttippsheute.net",
+     "name": "Wetttippsheute",
+     "pick": "X",
+     "url": "https://www.wetttippsheute.net/1-fc-union-berlin-tsg-hoffenheim-tipp-quoten-prognose-bundesliga-20-12-2026/"
     }
    ]
   }
