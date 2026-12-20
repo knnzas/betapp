@@ -1,206 +1,45 @@
 {
- "generated_at": 1797772239575,
+ "generated_at": 1797783034222,
  "model": "Claude",
  "matches": {
-  "3125633": {
+  "3125788": {
    "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Sunderland — скромный фаворит по прогнозам, но у них много травмированных, а Palace четыре дня назад выбил их из Кубка лиги 1:0. Линия Pinnacle сместилась против Sunderland, перевес над рынком маленький. Лучше пропустить.",
+   "pick": "Getafe забьёт не больше 1",
+   "summary": "Оба клуба в нижней части таблицы (Getafe 18-й, 13 очков из 16). У Getafe дисквалифицирован Davinchi и ряд травмированных, составов пока нет. Явного перевеса нет, ставку приложения не подтверждаю.",
    "points": [
-    "Sunderland 17-й (13 очков), Palace 20-й (11) — матч за выживание",
-    "Palace выиграл 1:0 в Кубке лиги 16 декабря",
-    "У Sunderland травмы: Talbi, Xhaka (икра), Browne, под вопросом Isidor и Sadiki; у Palace вне игры Riad, Sarr, Mitchell под вопросом"
+    "Getafe 18-й, 13 очков из 16 игр, разница мячей -18",
+    "Davinchi удалён в прошлом матче и не сыграет; Juanmi, Uche, Oriol Rey, Toljan выбыли",
+    "Boselli вернулся после дисквалификации"
    ],
    "sources": [
     {
-     "title": "Sunderland vs Crystal Palace — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/sunderland/preview/sunderland-vs-crystal-palace-prediction-team-news-lineups_611492.html"
+     "title": "Getafe vs Levante — Sports Mole, превью 17-го тура",
+     "url": "https://www.sportsmole.co.uk/football/levante/preview/getafe-vs-levante-prediction-team-news-lineups_611448.html"
     },
     {
-     "title": "Sunderland News Today 20 December — The False 9",
-     "url": "https://thefalse9.com/2026/12/sunderland-news-today-20-december-2026.html"
+     "title": "Getafe vs Levante prediction — The Football Faithful",
+     "url": "https://thefootballfaithful.com/getafe-vs-levante-prediction-odds-20-12-2026/"
     }
    ],
-   "at": 1797772239575,
-   "for_pick": "1x2:1:None",
-   "best": "none",
+   "at": 1797783034222,
+   "best": "hou:U:1.5",
    "confidence": 1,
    "p": {
     "1": 0.4,
-    "X": 0.28,
-    "2": 0.32
-   },
-   "against": [
-    "У Sunderland длинный список травм, Khelnow ставит на 2:0 Palace",
-    "Palace только что выиграл у них 1:0"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Sunderland: Talbi, Xhaka, Browne, Le Fée в минусе; Palace: Riad, Sarr, Mitchell.",
-    "motivation": "Оба клуба в зоне вылета.",
-    "fatigue": "Обе команды играли в Кубке лиги в среду 16 декабря."
-   },
-   "missing": [
-    "официальные составы",
-    "свежие травмы по часам"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "whoscored.com",
-     "name": "WhoScored",
-     "pick": "1",
-     "url": "https://www.whoscored.com/articles/sbFU12VZXEiPMpY2ikwtUg/show/cng111-20261220-sunderland-vs-crystal-palace-prediction-1797746800"
-    },
-    {
-     "site": "bleachernation.com",
-     "name": "Bleacher Nation",
-     "pick": "1",
-     "url": "https://www.bleachernation.com/picks/2026/12/19/sunderland-afc-vs-crystal-palace-prediction-picks-live-odds-dec-20/"
-    },
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "1",
-     "url": "https://thefootballfaithful.com/sunderland-vs-crystal-palace-prediction-odds-20-12-2026/"
-    },
-    {
-     "site": "khelnow.com",
-     "name": "Khelnow",
-     "pick": "2",
-     "url": "https://khelnow.com/football/sunderland-vs-crystal-palace-preview-premier-league-202612"
-    }
-   ]
-  },
-  "3125634": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Большинство прогнозов — ничья 1:1. У Forest нет Wood, Dominguez, McAtee и дисквалифицирован Murillo, Everton пять игр без побед. Из советов приложения разумнее всего «хотя бы одна не забьёт».",
-   "points": [
-    "Forest без Wood (бедро), Dominguez, McAtee; Murillo дисквалифицирован",
-    "Everton пять лиг-игр без победы, Hackney под вопросом",
-    "5 из 6 последних очных матчей — 2 гола и меньше (Football Whispers)"
-   ],
-   "sources": [
-    {
-     "title": "Everton team news for Forest trip — evertonfc.com",
-     "url": "https://www.evertonfc.com/news/2026/december/18/everton-team-news-for-nottingham-forest-trip/"
-    },
-    {
-     "title": "Forest vs Everton preview — The Hard Tackle",
-     "url": "https://thehardtackle.com/round-up/2026/12/19/nottingham-forest-vs-everton-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
-    }
-   ],
-   "at": 1797772239575,
-   "best": "btts:N:",
-   "confidence": 1,
-   "p": {
-    "1": 0.42,
     "X": 0.3,
-    "2": 0.28
+    "2": 0.3
    },
    "against": [
-    "Игорь Jesus вернулся после болезни — атака Forest усилена"
+    "У Getafe много потерь, но и у Levante защита пропускает 1.8 за игру"
    ],
    "reject": {},
    "factors": {
-    "injuries": "Forest: Wood, Dominguez, McAtee, Savona; Everton: Hackney под вопросом, Nørgaard долго.",
-    "motivation": "Середина таблицы, 14-е и 13-е места."
+    "injuries": "У Getafe не сыграют Davinchi (дисквалификация), Juanmi, Uche, Oriol Rey, Toljan; Boselli доступен.",
+    "motivation": "Обе команды борются за выживание."
    },
    "missing": [
+    "новости и травмы Levante",
     "официальные составы"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "rotowire.com",
-     "name": "Rotowire",
-     "pick": "X",
-     "url": "https://www.rotowire.com/soccer/article/nottingham-forest-vs-everton-prediction-predicted-lineups-team-news-152169"
-    },
-    {
-     "site": "sportskeeda.com",
-     "name": "Sportskeeda",
-     "pick": "X",
-     "url": "https://www.sportskeeda.com/football/nottingham-forest-vs-everton-prediction-betting-tips-december-20th-2026"
-    },
-    {
-     "site": "footballwhispers.com",
-     "name": "Football Whispers",
-     "pick": "X",
-     "url": "https://footballwhispers.com/blog/nottingham-forest-vs-everton-prediction-20-12-2026/"
-    },
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "X",
-     "url": "https://www.squawka.com/en/news/nottingham-forest-vs-everton-bet-builder-tips-today-20-12-2026/"
-    },
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "X",
-     "url": "https://thefootballfaithful.com/nottingham-forest-vs-everton-prediction-odds-20-12-2026/"
-    },
-    {
-     "site": "whoscored.com",
-     "name": "WhoScored",
-     "pick": "1",
-     "url": "https://www.whoscored.com/articles/RxH-g_6wxk6Zu3NArrPOyw/show/cng111-20261220-nottingham-forest-vs-everton-prediction-1797746870"
-    },
-    {
-     "site": "oddschecker.com",
-     "name": "Oddschecker",
-     "pick": "1",
-     "url": "https://www.oddschecker.com/tips/football/premier-league/cng101-20261220-nottingham-forest-vs-everton-predictions-bet-builder-tips-lineups-odds"
-    }
-   ]
-  },
-  "3125707": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Atlético — фаворит в прогнозах (Eurosport и SI дают 1:2), но у команды слабая защита: 22 пропущенных за 17 матчей. По травмам данные расходятся, составы не объявлены.",
-   "points": [
-    "Oddschecker: победа Atlético 55%, ничья 23%, Celta 22%",
-    "Celta дома 10 забитых и 8 пропущенных за 8 матчей",
-    "Atlético пропустил 22 гола в 17 играх"
-   ],
-   "sources": [
-    {
-     "title": "Celta vs Atlético — Eurosport",
-     "url": "https://www.eurosport.es/apuestas/pronosticos/celta-vs-atletico-de-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga-20-12-26/"
-    },
-    {
-     "title": "Celta vs Atlético — SportsGambler",
-     "url": "https://www.sportsgambler.com/betting-tips/football/celta-vigo-vs-atletico-madrid-prediction-lineups-odds-2026-12-20/"
-    }
-   ],
-   "at": 1797772239575,
-   "best": "1x2:2:",
-   "confidence": 1,
-   "p": {
-    "1": 0.25,
-    "X": 0.27,
-    "2": 0.48
-   },
-   "against": [
-    "Слабая защита Atlético даёт Celta шанс забить"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "По Oddschecker, у Celta вне игры Aspas, у Atlético — Lookman; данные не подтверждены клубами."
-   },
-   "missing": [
-    "официальные составы",
-    "подтверждение травм"
    ],
    "checked": {
     "injuries": false,
@@ -209,22 +48,196 @@
    },
    "experts": [
     {
-     "site": "eurosport.es",
-     "name": "Eurosport",
-     "pick": "2",
-     "url": "https://www.eurosport.es/apuestas/pronosticos/celta-vs-atletico-de-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga-20-12-26/"
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "1",
+     "url": "https://thefootballfaithful.com/getafe-vs-levante-prediction-odds-20-12-2026/"
+    }
+   ]
+  },
+  "3134533": {
+   "verdict": "skip",
+   "pick": "Больше 2 голов (ровно 2: возврат)",
+   "summary": "Estrela — небольшой фаворит дома, Maritimo пропускает много (28 за 14 игр). Подробных данных по составам нет, поэтому сильного мнения нет.",
+   "points": [
+    "Estrela 14-я, 14 очков из 14 игр",
+    "Maritimo: 13 забито, 28 пропущено",
+    "Foresportia: 42% Estrela, 30% ничья, 28% Maritimo"
+   ],
+   "sources": [
+    {
+     "title": "Estrela vs Maritimo — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/estrela-amadora/preview/estrela-amadora-vs-maritimo-prediction-team-news-lineups_611480.html"
     },
     {
-     "site": "si.com",
-     "name": "Sports Illustrated",
-     "pick": "2",
-     "url": "https://www.si.com/es-us/celta-de-vigo-vs-atletico-de-madrid-previa-predicciones-y-alineaciones-20-12-2026"
+     "title": "Estrela vs Maritimo — Foresportia",
+     "url": "https://www.foresportia.com/en/prediction/primeira-liga/cf-estrela-amadora-cs-maritimo-2026-12-20/"
+    }
+   ],
+   "at": 1797783034222,
+   "best": "ou:O:2",
+   "confidence": 1,
+   "p": {
+    "1": 0.45,
+    "X": 0.28,
+    "2": 0.27
+   },
+   "against": [
+    "Sports Mole прогнозирует ничью 1-1; Goal.mu ждёт 1-0, то есть мало голов"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "У Estrela не играет Jeremy Arévalo.",
+    "home_away": "Maritimo слабо играет на выезде."
+   },
+   "missing": [
+    "составы",
+    "травмы Maritimo"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "X",
+     "url": "https://www.sportsmole.co.uk/football/estrela-amadora/preview/estrela-amadora-vs-maritimo-prediction-team-news-lineups_611480.html"
     },
     {
-     "site": "oddschecker.com",
-     "name": "Oddschecker",
+     "site": "goal.mu",
+     "name": "Goal.mu",
+     "pick": "1",
+     "url": "https://www.goal.mu/predictions/22419/estrela-amadora-vs-maritimo-prediction-20-december-2026.html"
+    },
+    {
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "1",
+     "url": "https://thefootballfaithful.com/estrela-amadora-vs-maritimo-prediction-odds-20-12-2026/"
+    }
+   ]
+  },
+  "3125873": {
+   "verdict": "skip",
+   "pick": "Победа Atalanta или меньше 2.5 голов",
+   "summary": "Свежих подробных превью мало. У Napoli по сообщениям нет Anguissa, Meret, Neres; у Atalanta — Hien и Carnesecchi. Эксперты ждут голов с обеих сторон, что слабит ставки на «меньше».",
+   "points": [
+    "Napoli без Anguissa, Meret, Neres (Khel Now)",
+    "Atalanta без Hien и Carnesecchi",
+    "Football Whispers главная ставка — обе забьют (1.40)"
+   ],
+   "sources": [
+    {
+     "title": "Atalanta vs Napoli — Khel Now",
+     "url": "https://khelnow.com/football/atalanta-vs-napoli-preview-serie-a-202612"
+    },
+    {
+     "title": "Atalanta vs Napoli — Football Whispers 20/12/2026",
+     "url": "https://footballwhispers.com/blog/atalanta-vs-napoli-prediction-20-12-2026/"
+    }
+   ],
+   "at": 1797783034222,
+   "best": "or:1U:2.5",
+   "confidence": 1,
+   "p": {
+    "1": 0.4,
+    "X": 0.3,
+    "2": 0.3
+   },
+   "against": [
+    "Football Whispers советует «обе забьют», Khel Now ждёт 2-2 — это против ставок на малый тотал"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Atalanta: Hien, Carnesecchi; Napoli: Anguissa, Meret, Neres; Buongiorno недоступен."
+   },
+   "missing": [
+    "официальные составы",
+    "свежие травмы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "khelnow.com",
+     "name": "Khel Now",
+     "pick": "X",
+     "url": "https://khelnow.com/football/atalanta-vs-napoli-preview-serie-a-202612"
+    }
+   ]
+  },
+  "3125879": {
+   "verdict": "skip",
+   "pick": "Меньше 4 голов (ровно 4: возврат)",
+   "summary": "Real Madrid явный фаворит (коэффициент около 1.22). У Deportivo травмы, у Madrid выбыли Rodrygo и Asencio. Прогнозы — 1-2 и 0-3, тотал «меньше 4» вероятен, но своей ставки нет.",
+   "points": [
+    "Deportivo без Giménez, по данным превью также без Yeremay и Ede",
+    "Real Madrid без Rodrygo, Asencio; Huijsen под вопросом",
+    "Прогнозы счёта: 1-2 и 0-3"
+   ],
+   "sources": [
+    {
+     "title": "Deportivo vs Real Madrid — Toffeeweb",
+     "url": "https://www.toffeeweb.com/deportivo-a-coruna-v-real-madrid-betting-tips-la-liga-20-12-2026/"
+    },
+    {
+     "title": "Deportivo vs Real Madrid — Football Faithful",
+     "url": "https://thefootballfaithful.com/deportivo-a-coruna-vs-real-madrid-prediction-odds-20-12-2026/"
+    }
+   ],
+   "at": 1797783034222,
+   "best": "ou:U:4",
+   "confidence": 1,
+   "p": {
+    "1": 0.08,
+    "X": 0.15,
+    "2": 0.77
+   },
+   "against": [
+    "Прогноз 0-3 даёт 3 гола — тотал 4 близко к границе"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Deportivo: Giménez, Yeremay Hernández, Bright Ede; Madrid: Rodrygo, Asencio, возможно Huijsen."
+   },
+   "missing": [
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "toffeeweb.com",
+     "name": "Toffeeweb",
      "pick": "2",
-     "url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/diciembre/cng301-pronostico-celta-vigo-vs-atletico-madrid-20-12-26"
+     "url": "https://www.toffeeweb.com/deportivo-a-coruna-v-real-madrid-betting-tips-la-liga-20-12-2026/"
+    },
+    {
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "2",
+     "url": "https://thefootballfaithful.com/deportivo-a-coruna-vs-real-madrid-prediction-odds-20-12-2026/"
+    },
+    {
+     "site": "news.bet365.com",
+     "name": "bet365 News",
+     "pick": "2",
+     "url": "https://news.bet365.com/en-gb/article/football-deportivo-la-coruna-real-madrid-prediction-and-tips/2026081115040569974"
+    },
+    {
+     "site": "footballpredictions.com",
+     "name": "footballpredictions.com",
+     "pick": "2",
+     "url": "https://footballpredictions.com/footballpredictions/primeradivisionpredictions/deportivo-vs-real-madrid-prediction-20-12-2026/"
     }
    ]
   },
