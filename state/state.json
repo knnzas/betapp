@@ -378,60 +378,6 @@
    "home": "Kasimpasa SK",
    "away": "Fenerbahce"
   },
-  "3127790": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "Bavariya (Q)",
-   "away": "Barselona (Q)"
-  },
-  "3127789": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "Oud-Heverlee Leuven (Q)",
-   "away": "Çelsi (Q)"
-  },
-  "3127788": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "FK Servette (Q)",
-   "away": "FC Paris (Q)"
-  },
-  "3127787": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "Inter (Q)",
-   "away": "Arsenal (Q)"
-  },
-  "3127786": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "Mançester Siti (Q)",
-   "away": "FK Austria Wien (Q)"
-  },
-  "3127785": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "Olimpik Lion (Q)",
-   "away": "Haken (Q)"
-  },
-  "3127784": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "HB Koege (Q)",
-   "away": "Benfika (Q)"
-  },
-  "3127783": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "PSJ (Q)",
-   "away": "Yuventus (Q)"
-  },
-  "3127782": {
-   "league": "ucl",
-   "kickoff": 1797451200000,
-   "home": "Roma (Q)",
-   "away": "Real Madrid (Q)"
-  },
   "3127072": {
    "league": "laliga",
    "kickoff": 1797883200000,
@@ -815,6 +761,12 @@
    "kickoff": 1798398000000,
    "home": "Crystal Palace",
    "away": "Arsenal"
+  },
+  "3134729": {
+   "league": "azerbaijan",
+   "kickoff": 1797951600000,
+   "home": "Sumqayıt",
+   "away": "Kəpəz"
   }
  },
  "scores_asked": {
