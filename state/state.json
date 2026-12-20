@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 284,
-  "used_today": 6,
+  "remaining": 282,
+  "used_today": 8,
   "day": "2026-12-20",
   "far_today": 10,
   "remaining_reset": 500,
@@ -30,7 +30,7 @@
   },
   "offset": 602469454,
   "menu_url": "https://knnzas.github.io/betapp/",
-  "digest_day": "2026-12-19",
+  "digest_day": "2026-12-20",
   "apif_alerted": 1797150632755,
   "menu_v": 3
  },
