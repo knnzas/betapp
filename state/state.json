@@ -772,6 +772,24 @@
    "kickoff": 1798306200000,
    "home": "Hull City",
    "away": "Liverpool"
+  },
+  "3136854": {
+   "league": "portugal",
+   "kickoff": 1797965100000,
+   "home": "Braga",
+   "away": "Académico de Viseu"
+  },
+  "3136940": {
+   "league": "portugal",
+   "kickoff": 1797972300000,
+   "home": "Sporting Lisbon",
+   "away": "Estoril"
+  },
+  "3136313": {
+   "league": "epl",
+   "kickoff": 1798315200000,
+   "home": "Newcastle United",
+   "away": "Manchester City"
   }
  },
  "scores_asked": {
