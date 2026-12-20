@@ -1,122 +1,76 @@
 {
- "generated_at": 1797783034222,
+ "generated_at": 1797793821477,
  "model": "Claude",
  "matches": {
-  "3125788": {
+  "3134529": {
    "verdict": "skip",
-   "pick": "Getafe забьёт не больше 1",
-   "summary": "Оба клуба в нижней части таблицы (Getafe 18-й, 13 очков из 16). У Getafe дисквалифицирован Davinchi и ряд травмированных, составов пока нет. Явного перевеса нет, ставку приложения не подтверждаю.",
+   "pick": "Победа Santa Clara, при ничьей возврат",
+   "summary": "Хозяева сильнее по таблице (4-е место против 13-го) и дома обычно не проигрывают, но у обоих есть дисквалификации, а составов ещё нет. Ставку не советуем: превью расходятся, ничья или 0:0 тоже в числе частых прогнозов.",
    "points": [
-    "Getafe 18-й, 13 очков из 16 игр, разница мячей -18",
-    "Davinchi удалён в прошлом матче и не сыграет; Juanmi, Uche, Oriol Rey, Toljan выбыли",
-    "Boselli вернулся после дисквалификации"
+    "Santa Clara 4-е место, 25 очков; Vitória SC 13-е, 14 очков",
+    "У Santa Clara ничья 2:2 с Порту и поражение 0:2 от Estoril; Pedro Pacheco дисквалифицирован",
+    "У Vitória SC дисквалифицирован Mitrović, при новом тренере Álvaro Pacheco уже 3 игры без поражений"
    ],
    "sources": [
     {
-     "title": "Getafe vs Levante — Sports Mole, превью 17-го тура",
-     "url": "https://www.sportsmole.co.uk/football/levante/preview/getafe-vs-levante-prediction-team-news-lineups_611448.html"
+     "title": "Santa Clara vs Guimaraes — превью, Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/santa-clara/preview/santa-clara-vs-guimaraes-prediction-team-news-lineups_611494.html"
     },
     {
-     "title": "Getafe vs Levante prediction — The Football Faithful",
-     "url": "https://thefootballfaithful.com/getafe-vs-levante-prediction-odds-20-12-2026/"
-    }
-   ],
-   "at": 1797783034222,
-   "best": "hou:U:1.5",
-   "confidence": 1,
-   "p": {
-    "1": 0.4,
-    "X": 0.3,
-    "2": 0.3
-   },
-   "against": [
-    "У Getafe много потерь, но и у Levante защита пропускает 1.8 за игру"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "У Getafe не сыграют Davinchi (дисквалификация), Juanmi, Uche, Oriol Rey, Toljan; Boselli доступен.",
-    "motivation": "Обе команды борются за выживание."
-   },
-   "missing": [
-    "новости и травмы Levante",
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "1",
-     "url": "https://thefootballfaithful.com/getafe-vs-levante-prediction-odds-20-12-2026/"
-    }
-   ]
-  },
-  "3134533": {
-   "verdict": "skip",
-   "pick": "Больше 2 голов (ровно 2: возврат)",
-   "summary": "Estrela — небольшой фаворит дома, Maritimo пропускает много (28 за 14 игр). Подробных данных по составам нет, поэтому сильного мнения нет.",
-   "points": [
-    "Estrela 14-я, 14 очков из 14 игр",
-    "Maritimo: 13 забито, 28 пропущено",
-    "Foresportia: 42% Estrela, 30% ничья, 28% Maritimo"
-   ],
-   "sources": [
-    {
-     "title": "Estrela vs Maritimo — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/estrela-amadora/preview/estrela-amadora-vs-maritimo-prediction-team-news-lineups_611480.html"
+     "title": "Статистическое превью — WhoScored",
+     "url": "https://www.whoscored.com/matches/1997736/preview/portugal-liga-portugal-2026-2027-santa-clara-vitoria-de-guimaraes"
     },
     {
-     "title": "Estrela vs Maritimo — Foresportia",
-     "url": "https://www.foresportia.com/en/prediction/primeira-liga/cf-estrela-amadora-cs-maritimo-2026-12-20/"
+     "title": "Прогноз Santa Clara vs V. Guimarães — Diadejogo",
+     "url": "https://diadejogo.pt/prognosticos/prognostico-santa-clara-v-guimaraes-2026-12-15"
     }
    ],
-   "at": 1797783034222,
-   "best": "ou:O:2",
+   "at": 1797793821477,
+   "best": "dnb:1:",
    "confidence": 1,
    "p": {
-    "1": 0.45,
-    "X": 0.28,
+    "1": 0.42,
+    "X": 0.31,
     "2": 0.27
    },
    "against": [
-    "Sports Mole прогнозирует ничью 1-1; Goal.mu ждёт 1-0, то есть мало голов"
+    "Santa Clara потеряли Pedro Pacheco из-за красной карточки",
+    "WhoScored ждёт осторожную ничью и меньше 2,5 голов",
+    "Vitória SC не проигрывает три тура подряд"
    ],
    "reject": {},
    "factors": {
-    "injuries": "У Estrela не играет Jeremy Arévalo.",
-    "home_away": "Maritimo слабо играет на выезде."
+    "injuries": "Santa Clara: Pedro Pacheco дисквалифицирован; Matheus Nunes долго не играет. Vitória SC: Mitrović дисквалифицирован.",
+    "motivation": "Хозяева идут в верхней части таблицы, гости выбираются из нижней половины.",
+    "coach": "У Vitória SC вернулся Álvaro Pacheco, первая игра при нём выиграна 2:1 у Alverca."
    },
    "missing": [
-    "составы",
-    "травмы Maritimo"
+    "официальные составы не объявлены",
+    "данные о травмах противоречат друг другу в разных источниках"
    ],
    "checked": {
-    "injuries": false,
+    "injuries": true,
     "lineups": false,
     "news": true
    },
    "experts": [
     {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
+     "site": "diadejogo.pt",
+     "name": "Diadejogo.pt",
+     "pick": "1",
+     "url": "https://diadejogo.pt/prognosticos/prognostico-santa-clara-v-guimaraes-2026-12-15"
+    },
+    {
+     "site": "whoscored.com",
+     "name": "WhoScored",
      "pick": "X",
-     "url": "https://www.sportsmole.co.uk/football/estrela-amadora/preview/estrela-amadora-vs-maritimo-prediction-team-news-lineups_611480.html"
+     "url": "https://www.whoscored.com/matches/1997736/preview/portugal-liga-portugal-2026-2027-santa-clara-vitoria-de-guimaraes"
     },
     {
-     "site": "goal.mu",
-     "name": "Goal.mu",
-     "pick": "1",
-     "url": "https://www.goal.mu/predictions/22419/estrela-amadora-vs-maritimo-prediction-20-december-2026.html"
-    },
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "1",
-     "url": "https://thefootballfaithful.com/estrela-amadora-vs-maritimo-prediction-odds-20-12-2026/"
+     "site": "scores24.live",
+     "name": "Scores24",
+     "pick": "X",
+     "url": "https://scores24.live/en/soccer/m-20-12-2026-santa-clara-azores-vitoria-sc-guimaraes-prediction"
     }
    ]
   },
@@ -238,68 +192,6 @@
      "name": "footballpredictions.com",
      "pick": "2",
      "url": "https://footballpredictions.com/footballpredictions/primeradivisionpredictions/deportivo-vs-real-madrid-prediction-20-12-2026/"
-    }
-   ]
-  },
-  "3125739": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Union проиграл пять лиг-игр подряд, Hoffenheim после 3:1 над Bayern. Прогнозы в основном за Hoffenheim, ни один совет приложения не подтверждается: эксперты ждут 3–4 гола, а совет — «меньше 3».",
-   "points": [
-    "Union: пять поражений подряд",
-    "Hoffenheim выиграл 3:1 у Bayern",
-    "У Hoffenheim нет Kabak и Burger (дисквалификация), у Union нет Köhn (красная)"
-   ],
-   "sources": [
-    {
-     "title": "Union Berlin vs Hoffenheim — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-hoffenheim-prediction-team-news-lineups_611472.html"
-    }
-   ],
-   "at": 1797772239575,
-   "best": "none",
-   "confidence": 1,
-   "p": {
-    "1": 0.3,
-    "X": 0.27,
-    "2": 0.43
-   },
-   "against": [
-    "Union пропускает в среднем 2,6 гола, прогнозы ждут 3+ гола"
-   ],
-   "reject": {
-    "ou:U:3": "Эксперты ждут 3:1 и 0:3 — 4 и 3 гола, защита Union пропускает 2,6 за игру."
-   },
-   "factors": {
-    "injuries": "Hoffenheim: Kabak и Burger дисквалифицированы, Machida и Conté под вопросом; Union: Köhn дисквалифицирован.",
-    "motivation": "Union в кризисе, 17-е место."
-   },
-   "missing": [
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "whoscored.com",
-     "name": "WhoScored",
-     "pick": "2",
-     "url": "https://www.whoscored.com/articles/lnqi6xNo2EerNWiJHrjVGg/show/cng111-20261220-union-berlin-vs-tsg-hoffenheim-prediction-1797755896"
-    },
-    {
-     "site": "tipsterio.de",
-     "name": "Tipsterio",
-     "pick": "2",
-     "url": "https://tipsterio.de/sportwetten-tipps/union-berlin-vs-tsg-hoffenheim-wett-tipp-prognose-20-12-2026"
-    },
-    {
-     "site": "wetttippsheute.net",
-     "name": "Wetttippsheute",
-     "pick": "X",
-     "url": "https://www.wetttippsheute.net/1-fc-union-berlin-tsg-hoffenheim-tipp-quoten-prognose-bundesliga-20-12-2026/"
     }
    ]
   }
