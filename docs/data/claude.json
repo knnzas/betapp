@@ -1,47 +1,142 @@
 {
- "generated_at": 1797657046002,
+ "generated_at": 1797761436150,
  "model": "Claude",
  "matches": {
-  "3124222": {
+  "3133767": {
    "verdict": "skip",
-   "pick": "Меньше 3 голов (ровно 3: возврат)",
-   "summary": "Подробных превью с травмами пока нет, есть только модельный прогноз Squawka: 1:0 в пользу Manchester City. Такой счёт согласуется с советом «меньше 3 голов», но данных мало.",
+   "pick": "Победа Samsunspor",
+   "summary": "Матч двух команд из нижней части таблицы. Хозяева в фаворитах у большинства сайтов, у гостей длинная серия поражений. Но у хозяев не хватает нескольких игроков, а свежих составов ещё нет, поэтому уверенность низкая.",
    "points": [
-    "Squawka: Manchester City 1:0, победа City 50%, ничья 25%, Hull 25%",
-    "Форма City DDWDD, Hull WWDWW (в среднем у Hull 0,6 пропущенных за 5 игр)",
-    "Рынок ждёт около 3,5 гола в сумме, расчёт приложения около 2,6"
+    "У Samsunspor дисквалифицирован Joe Mendes (красная карточка в матче с Besiktas), Celil Yüksel под вопросом, Yunus Cift травмирован.",
+    "У Gaziantep Fuat Bavuk выбыл с травмой, Trivante Stewart под сомнением.",
+    "По версии ScoreGPT, у Gaziantep десять поражений подряд в лиге."
    ],
    "sources": [
     {
-     "title": "Match preview Manchester City vs Hull City — Squawka",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-manchester-city-vs-hull-city-19-12-26-premier-league/"
+     "title": "Preview: Samsunspor vs Gaziantep — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/samsunspor/preview/samsunspor-vs-gaziantep-prediction-team-news-lineups_611457.html"
+    },
+    {
+     "title": "Samsunspor vs Gaziantep FK prediction — ScoreGPT",
+     "url": "https://scoregpt.app/ai-football-predictions/super-lig/samsunspor-vs-gaziantep-fk-2026-12-20"
     }
    ],
-   "at": 1797657046002,
-   "best": "ou:U:3",
+   "at": 1797761436150,
+   "best": "1x2:1:",
    "confidence": 1,
+   "p": {
+    "1": 0.46,
+    "X": 0.28,
+    "2": 0.26
+   },
    "against": [
-    "Рынок ждёт заметно больше голов, чем расчёт приложения"
+    "У хозяев выбыли Mendes и Cift, Yüksel под вопросом.",
+    "Сайты расходятся: одна модель ставит на Gaziantep."
    ],
    "reject": {},
    "factors": {
-    "tactics": "Hull по прогнозу играет 5-3-2 и будет обороняться."
+    "injuries": "Samsunspor: Mendes (дисквалификация), Cift (травма), Yüksel под вопросом; Gaziantep: Bavuk выбыл, Stewart под вопросом.",
+    "motivation": "Оба борются за очки внизу таблицы."
    },
    "missing": [
     "официальные составы",
-    "свежий список травм обеих команд"
+    "свежие новости за последние 12 часов"
    ],
    "checked": {
-    "injuries": false,
+    "injuries": true,
     "lineups": false,
     "news": false
    },
    "experts": [
     {
-     "site": "squawka.com",
-     "name": "Squawka (модель)",
+     "site": "scoregpt.app",
+     "name": "ScoreGPT",
      "pick": "1",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-manchester-city-vs-hull-city-19-12-26-premier-league/"
+     "url": "https://scoregpt.app/ai-football-predictions/super-lig/samsunspor-vs-gaziantep-fk-2026-12-20"
+    },
+    {
+     "site": "forebet.com",
+     "name": "Forebet",
+     "pick": "X",
+     "url": "https://www.forebet.com/en/football-match-previews/26233-stalemate-in-sight-as-samsunspor-host-gaziantep-form-trends-analysis"
+    },
+    {
+     "site": "dailystar.com.lb",
+     "name": "Daily Star",
+     "pick": "2",
+     "url": "https://dailystar.com.lb/samsunspor-vs-gaziantep-fk-prediction-20-12-2026"
+    }
+   ]
+  },
+  "3125441": {
+   "verdict": "skip",
+   "pick": "Победа Rayo Vallecano",
+   "summary": "Rayo дома играет с последней по таблице командой, которая не выиграла ни разу и пропустила больше всех. У Málaga новый тренер и длинный список травм. Цена на Rayo у букмекеров 1.57–1.64, у приложения 1.46, так что явной выгоды нет.",
+   "points": [
+    "Rayo 14-е с 18 очками, Málaga 20-е с 5 очками и без побед.",
+    "Málaga пропустила 40 голов, больше всех в лиге.",
+    "У Málaga выбыли Dani Lorenzo и Carlos Dotor; у Rayo Luiz Felipe и Batalla с долгими травмами."
+   ],
+   "sources": [
+    {
+     "title": "Preview: Rayo Vallecano vs Malaga — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-malaga-prediction-team-news-lineups_611491.html"
+    },
+    {
+     "title": "Rayo Vallecano vs Málaga prediction — The Football Faithful",
+     "url": "https://thefootballfaithful.com/rayo-vallecano-vs-malaga-prediction-odds-20-12-2026/"
+    }
+   ],
+   "at": 1797761436150,
+   "best": "1x2:1:",
+   "confidence": 1,
+   "p": {
+    "1": 0.62,
+    "X": 0.22,
+    "2": 0.16
+   },
+   "against": [
+    "Новый тренер Málaga может дать эффект первого матча.",
+    "У Rayo несколько игроков выбыли, данные о дисквалификациях расходятся."
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Rayo: Luiz Felipe, Batalla; Málaga: Dotor, Lobete, Murillo, Ochoa, Rafita (по Sports Mole).",
+    "coach": "Málaga сменила тренера, Paco López дебютирует в Ла Лиге."
+   },
+   "missing": [
+    "официальные составы",
+    "данные о дисквалификациях у Rayo расходятся"
+   ],
+   "checked": {
+    "injuries": true,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "1",
+     "url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-malaga-prediction-team-news-lineups_611491.html"
+    },
+    {
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "1",
+     "url": "https://thefootballfaithful.com/rayo-vallecano-vs-malaga-prediction-odds-20-12-2026/"
+    },
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "1",
+     "url": "https://www.squawka.com/en/news/previews/rayo-vallecano-vs-malaga-predictions-today-20-12-2026/"
+    },
+    {
+     "site": "statz.ai",
+     "name": "Statz",
+     "pick": "X",
+     "url": "https://statz.ai/news/19732575-rayo-vs-malaga-predictions-betting-tips"
     }
    ]
   }
