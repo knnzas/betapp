@@ -1,197 +1,69 @@
 {
- "generated_at": 1797793821477,
+ "generated_at": 1797829836568,
  "model": "Claude",
  "matches": {
-  "3134529": {
+  "3127052": {
    "verdict": "skip",
-   "pick": "Победа Santa Clara, при ничьей возврат",
-   "summary": "Хозяева сильнее по таблице (4-е место против 13-го) и дома обычно не проигрывают, но у обоих есть дисквалификации, а составов ещё нет. Ставку не советуем: превью расходятся, ничья или 0:0 тоже в числе частых прогнозов.",
+   "pick": "Пропустить",
+   "summary": "Свежих данных о травмах и составах найти не удалось, поэтому твёрдого мнения нет. Прогнозы сходятся на Chelsea и голах, но это не подтверждает ни один из советов приложения.",
    "points": [
-    "Santa Clara 4-е место, 25 очков; Vitória SC 13-е, 14 очков",
-    "У Santa Clara ничья 2:2 с Порту и поражение 0:2 от Estoril; Pedro Pacheco дисквалифицирован",
-    "У Vitória SC дисквалифицирован Mitrović, при новом тренере Álvaro Pacheco уже 3 игры без поражений"
+    "Squawka: прогноз 2:1 в пользу Chelsea, шансы 46/21/33%",
+    "BetClan: Chelsea 49%, ничья 24%, Villa 27%; обе забьют 67%",
+    "Недавно: Chelsea 3:3 с Man City и 3:0 с Liverpool, Villa 6:0 в Coventry"
    ],
    "sources": [
     {
-     "title": "Santa Clara vs Guimaraes — превью, Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/santa-clara/preview/santa-clara-vs-guimaraes-prediction-team-news-lineups_611494.html"
+     "title": "Chelsea vs Aston Villa: прогнозы и ставки — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/chelsea-vs-aston-villa-predictions-betting-tips-21-12-26/"
     },
     {
-     "title": "Статистическое превью — WhoScored",
-     "url": "https://www.whoscored.com/matches/1997736/preview/portugal-liga-portugal-2026-2027-santa-clara-vitoria-de-guimaraes"
-    },
-    {
-     "title": "Прогноз Santa Clara vs V. Guimarães — Diadejogo",
-     "url": "https://diadejogo.pt/prognosticos/prognostico-santa-clara-v-guimaraes-2026-12-15"
+     "title": "Chelsea vs Aston Villa Prediction — BetClan",
+     "url": "https://www.betclan.com/predictionsdetails/football/1557521/chelsea-v-aston-villa-prediction-h2h-tip-and-match-preview/"
     }
    ],
-   "at": 1797793821477,
-   "best": "dnb:1:",
+   "at": 1797829836568,
+   "best": "none",
    "confidence": 1,
    "p": {
-    "1": 0.42,
-    "X": 0.31,
-    "2": 0.27
+    "1": 0.45,
+    "X": 0.24,
+    "2": 0.31
    },
    "against": [
-    "Santa Clara потеряли Pedro Pacheco из-за красной карточки",
-    "WhoScored ждёт осторожную ничью и меньше 2,5 голов",
-    "Vitória SC не проигрывает три тура подряд"
+    "Villa набрала 6 голов в последнем матче и редко проигрывает: против ставки на Villa",
+    "Рынок уже ждёт много голов, выгоды в обеих забьют мало"
    ],
    "reject": {},
    "factors": {
-    "injuries": "Santa Clara: Pedro Pacheco дисквалифицирован; Matheus Nunes долго не играет. Vitória SC: Mitrović дисквалифицирован.",
-    "motivation": "Хозяева идут в верхней части таблицы, гости выбираются из нижней половины.",
-    "coach": "У Vitória SC вернулся Álvaro Pacheco, первая игра при нём выиграна 2:1 у Alverca."
+    "motivation": "Chelsea 9-е место, Villa 11-е, разрыв в очках минимальный."
    },
    "missing": [
-    "официальные составы не объявлены",
-    "данные о травмах противоречат друг другу в разных источниках"
+    "травмы и дисквалификации обеих команд",
+    "ожидаемые составы"
    ],
    "checked": {
-    "injuries": true,
+    "injuries": false,
     "lineups": false,
     "news": true
    },
    "experts": [
     {
-     "site": "diadejogo.pt",
-     "name": "Diadejogo.pt",
+     "site": "squawka.com",
+     "name": "Squawka",
      "pick": "1",
-     "url": "https://diadejogo.pt/prognosticos/prognostico-santa-clara-v-guimaraes-2026-12-15"
+     "url": "https://www.squawka.com/en/news/previews/chelsea-vs-aston-villa-predictions-betting-tips-21-12-26/"
     },
     {
-     "site": "whoscored.com",
-     "name": "WhoScored",
+     "site": "betclan.com",
+     "name": "BetClan",
+     "pick": "1",
+     "url": "https://www.betclan.com/predictionsdetails/football/1557521/chelsea-v-aston-villa-prediction-h2h-tip-and-match-preview/"
+    },
+    {
+     "site": "readastonvilla.com",
+     "name": "Read Aston Villa",
      "pick": "X",
-     "url": "https://www.whoscored.com/matches/1997736/preview/portugal-liga-portugal-2026-2027-santa-clara-vitoria-de-guimaraes"
-    },
-    {
-     "site": "scores24.live",
-     "name": "Scores24",
-     "pick": "X",
-     "url": "https://scores24.live/en/soccer/m-20-12-2026-santa-clara-azores-vitoria-sc-guimaraes-prediction"
-    }
-   ]
-  },
-  "3125873": {
-   "verdict": "skip",
-   "pick": "Победа Atalanta или меньше 2.5 голов",
-   "summary": "Свежих подробных превью мало. У Napoli по сообщениям нет Anguissa, Meret, Neres; у Atalanta — Hien и Carnesecchi. Эксперты ждут голов с обеих сторон, что слабит ставки на «меньше».",
-   "points": [
-    "Napoli без Anguissa, Meret, Neres (Khel Now)",
-    "Atalanta без Hien и Carnesecchi",
-    "Football Whispers главная ставка — обе забьют (1.40)"
-   ],
-   "sources": [
-    {
-     "title": "Atalanta vs Napoli — Khel Now",
-     "url": "https://khelnow.com/football/atalanta-vs-napoli-preview-serie-a-202612"
-    },
-    {
-     "title": "Atalanta vs Napoli — Football Whispers 20/12/2026",
-     "url": "https://footballwhispers.com/blog/atalanta-vs-napoli-prediction-20-12-2026/"
-    }
-   ],
-   "at": 1797783034222,
-   "best": "or:1U:2.5",
-   "confidence": 1,
-   "p": {
-    "1": 0.4,
-    "X": 0.3,
-    "2": 0.3
-   },
-   "against": [
-    "Football Whispers советует «обе забьют», Khel Now ждёт 2-2 — это против ставок на малый тотал"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Atalanta: Hien, Carnesecchi; Napoli: Anguissa, Meret, Neres; Buongiorno недоступен."
-   },
-   "missing": [
-    "официальные составы",
-    "свежие травмы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "khelnow.com",
-     "name": "Khel Now",
-     "pick": "X",
-     "url": "https://khelnow.com/football/atalanta-vs-napoli-preview-serie-a-202612"
-    }
-   ]
-  },
-  "3125879": {
-   "verdict": "skip",
-   "pick": "Меньше 4 голов (ровно 4: возврат)",
-   "summary": "Real Madrid явный фаворит (коэффициент около 1.22). У Deportivo травмы, у Madrid выбыли Rodrygo и Asencio. Прогнозы — 1-2 и 0-3, тотал «меньше 4» вероятен, но своей ставки нет.",
-   "points": [
-    "Deportivo без Giménez, по данным превью также без Yeremay и Ede",
-    "Real Madrid без Rodrygo, Asencio; Huijsen под вопросом",
-    "Прогнозы счёта: 1-2 и 0-3"
-   ],
-   "sources": [
-    {
-     "title": "Deportivo vs Real Madrid — Toffeeweb",
-     "url": "https://www.toffeeweb.com/deportivo-a-coruna-v-real-madrid-betting-tips-la-liga-20-12-2026/"
-    },
-    {
-     "title": "Deportivo vs Real Madrid — Football Faithful",
-     "url": "https://thefootballfaithful.com/deportivo-a-coruna-vs-real-madrid-prediction-odds-20-12-2026/"
-    }
-   ],
-   "at": 1797783034222,
-   "best": "ou:U:4",
-   "confidence": 1,
-   "p": {
-    "1": 0.08,
-    "X": 0.15,
-    "2": 0.77
-   },
-   "against": [
-    "Прогноз 0-3 даёт 3 гола — тотал 4 близко к границе"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Deportivo: Giménez, Yeremay Hernández, Bright Ede; Madrid: Rodrygo, Asencio, возможно Huijsen."
-   },
-   "missing": [
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "toffeeweb.com",
-     "name": "Toffeeweb",
-     "pick": "2",
-     "url": "https://www.toffeeweb.com/deportivo-a-coruna-v-real-madrid-betting-tips-la-liga-20-12-2026/"
-    },
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "2",
-     "url": "https://thefootballfaithful.com/deportivo-a-coruna-vs-real-madrid-prediction-odds-20-12-2026/"
-    },
-    {
-     "site": "news.bet365.com",
-     "name": "bet365 News",
-     "pick": "2",
-     "url": "https://news.bet365.com/en-gb/article/football-deportivo-la-coruna-real-madrid-prediction-and-tips/2026081115040569974"
-    },
-    {
-     "site": "footballpredictions.com",
-     "name": "footballpredictions.com",
-     "pick": "2",
-     "url": "https://footballpredictions.com/footballpredictions/primeradivisionpredictions/deportivo-vs-real-madrid-prediction-20-12-2026/"
+     "url": "https://readastonvilla.com/2026/12/18/aston-villa-chelsea-preview-december-2026/"
     }
    ]
   }
