@@ -284,12 +284,6 @@
    "home": "Galatasaray",
    "away": "Alanyaspor"
   },
-  "3129804": {
-   "league": "eredivisie",
-   "kickoff": 1797620400000,
-   "home": "SC Telstar",
-   "away": "Willem II"
-  },
   "3129601": {
    "league": "championship",
    "kickoff": 1797624000000,
@@ -421,12 +415,6 @@
    "kickoff": 1797765300000,
    "home": "NEC Nijmegen",
    "away": "ADO Den Haag"
-  },
-  "3129840": {
-   "league": "ucl",
-   "kickoff": 1797620400000,
-   "home": "Esperanse Psorive de Tuni",
-   "away": "Atletiko Petroleos de Luanda"
   },
   "3134542": {
    "league": "eredivisie",
