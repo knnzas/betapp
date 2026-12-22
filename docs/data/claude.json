@@ -1,71 +1,100 @@
 {
- "generated_at": 1797829836568,
+ "generated_at": 1797916222814,
  "model": "Claude",
  "matches": {
-  "3127052": {
+  "3136854": {
    "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Свежих данных о травмах и составах найти не удалось, поэтому твёрдого мнения нет. Прогнозы сходятся на Chelsea и голах, но это не подтверждает ни один из советов приложения.",
+   "pick": "",
+   "summary": "Свежих превью с травмами и составами не нашёл. Модели видят Braga фаворитом, но разброс оценок большой (50% у одной, 70% у другой). Данных для уверенного совета мало.",
    "points": [
-    "Squawka: прогноз 2:1 в пользу Chelsea, шансы 46/21/33%",
-    "BetClan: Chelsea 49%, ничья 24%, Villa 27%; обе забьют 67%",
-    "Недавно: Chelsea 3:3 с Man City и 3:0 с Liverpool, Villa 6:0 в Coventry"
+    "Foresportia: победа Braga 50%, ничья 27.8%, Viseu 22.2%, ожидаемые голы 1.62 и 1.01",
+    "RatingBet: победа хозяев около 70%",
+    "Viseu забивали в 64% матчей, в среднем 2.65 гола за игру"
    ],
    "sources": [
     {
-     "title": "Chelsea vs Aston Villa: прогнозы и ставки — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/chelsea-vs-aston-villa-predictions-betting-tips-21-12-26/"
+     "title": "Braga vs Académico de Viseu — RatingBet",
+     "url": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
     },
     {
-     "title": "Chelsea vs Aston Villa Prediction — BetClan",
-     "url": "https://www.betclan.com/predictionsdetails/football/1557521/chelsea-v-aston-villa-prediction-h2h-tip-and-match-preview/"
+     "title": "SC Braga — Académico Viseu — Foresportia",
+     "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
     }
    ],
-   "at": 1797829836568,
+   "at": 1797916222814,
    "best": "none",
    "confidence": 1,
    "p": {
-    "1": 0.45,
-    "X": 0.24,
-    "2": 0.31
+    "1": 0.5,
+    "X": 0.28,
+    "2": 0.22
    },
    "against": [
-    "Villa набрала 6 голов в последнем матче и редко проигрывает: против ставки на Villa",
-    "Рынок уже ждёт много голов, выгоды в обеих забьют мало"
+    "Оценки моделей сильно расходятся: 50% против 70% на победу Braga"
    ],
    "reject": {},
-   "factors": {
-    "motivation": "Chelsea 9-е место, Villa 11-е, разрыв в очках минимальный."
-   },
+   "factors": {},
    "missing": [
-    "травмы и дисквалификации обеих команд",
-    "ожидаемые составы"
+    "травмы и дисквалификации",
+    "ожидаемые составы",
+    "свежие превью"
    ],
    "checked": {
     "injuries": false,
     "lineups": false,
-    "news": true
+    "news": false
    },
    "experts": [
     {
-     "site": "squawka.com",
-     "name": "Squawka",
+     "site": "foresportia.com",
+     "name": "Foresportia",
      "pick": "1",
-     "url": "https://www.squawka.com/en/news/previews/chelsea-vs-aston-villa-predictions-betting-tips-21-12-26/"
+     "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
     },
     {
-     "site": "betclan.com",
-     "name": "BetClan",
+     "site": "ratingbet.com",
+     "name": "RatingBet",
      "pick": "1",
-     "url": "https://www.betclan.com/predictionsdetails/football/1557521/chelsea-v-aston-villa-prediction-h2h-tip-and-match-preview/"
-    },
-    {
-     "site": "readastonvilla.com",
-     "name": "Read Aston Villa",
-     "pick": "X",
-     "url": "https://readastonvilla.com/2026/12/18/aston-villa-chelsea-preview-december-2026/"
+     "url": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
     }
    ]
+  },
+  "3136940": {
+   "verdict": "skip",
+   "pick": "",
+   "summary": "Sporting большой фаворит, Estoril в зоне вылета. Подробных превью с травмами нет. Из советов приложения «хотя бы одна не забьёт» совпадает со ставкой, которую называет Record.",
+   "points": [
+    "Record: победа Sporting около 83%, ничья 14%, Estoril 8%",
+    "Sporting недавно выиграл 7:1 у Atlético CP, Estoril обыграл Santa Clara 2:0",
+    "Record среди ставок называет «Обе забьют: нет» с коэффициентом 1.75"
+   ],
+   "sources": [
+    {
+     "title": "Прогнозы Sporting CP — Estoril 22.12.2026 — Record",
+     "url": "https://www.record.pt/casas-de-apostas/prognosticos/prognosticos-sporting-cp-vs-estoril-praia-22-12-2026/"
+    }
+   ],
+   "at": 1797916222814,
+   "best": "btts:N:",
+   "confidence": 1,
+   "p": {
+    "1": 0.8,
+    "X": 0.13,
+    "2": 0.07
+   },
+   "against": [
+    "Estoril выиграл прошлый матч 2:0 и может забить; больше 3 голов нужно минимум 4"
+   ],
+   "reject": {},
+   "factors": {},
+   "missing": [
+    "травмы и составы обеих команд"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
   }
  },
  "reviews": {
