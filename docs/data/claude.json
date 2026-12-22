@@ -1,43 +1,49 @@
 {
- "generated_at": 1797916222814,
+ "generated_at": 1797955812063,
  "model": "Claude",
  "matches": {
   "3136854": {
    "verdict": "skip",
    "pick": "",
-   "summary": "Свежих превью с травмами и составами не нашёл. Модели видят Braga фаворитом, но разброс оценок большой (50% у одной, 70% у другой). Данных для уверенного совета мало.",
+   "summary": "Braga — фаворит (линия около 1.44), но свежих данных о травмах и составах найти не удалось. Модели ждут около 2.5–2.6 гола, поэтому «меньше 3» не выглядит надёжно. Ни один совет приложения не подтверждён фактами.",
    "points": [
-    "Foresportia: победа Braga 50%, ничья 27.8%, Viseu 22.2%, ожидаемые голы 1.62 и 1.01",
-    "RatingBet: победа хозяев около 70%",
-    "Viseu забивали в 64% матчей, в среднем 2.65 гола за игру"
+    "Sportsmole прогнозирует победу Braga 2-1",
+    "Модель Foresportia: Braga 50%, ничья 27.8%, Viseu 22.2%, ожидаемо около 2.63 гола",
+    "Kickoff.co.uk даёт over 2.5 голов 53%, BetMines 57%"
    ],
    "sources": [
+    {
+     "title": "Braga vs Viseu prediction — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
+    },
     {
      "title": "Braga vs Académico de Viseu — RatingBet",
      "url": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
     },
     {
-     "title": "SC Braga — Académico Viseu — Foresportia",
+     "title": "Braga vs Viseu — Foresportia",
      "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
     }
    ],
-   "at": 1797916222814,
+   "at": 1797955812063,
    "best": "none",
    "confidence": 1,
    "p": {
-    "1": 0.5,
-    "X": 0.28,
-    "2": 0.22
+    "1": 0.55,
+    "X": 0.25,
+    "2": 0.2
    },
    "against": [
-    "Оценки моделей сильно расходятся: 50% против 70% на победу Braga"
+    "Ожидаемых голов около 2.6 — «меньше 3» держится на тонкой грани",
+    "Источники расходятся по дате и положению в таблице"
    ],
    "reject": {},
-   "factors": {},
+   "factors": {
+    "motivation": "Обе команды рядом в таблице (7–8 места, по 21 очку по одному из источников)"
+   },
    "missing": [
     "травмы и дисквалификации",
-    "ожидаемые составы",
-    "свежие превью"
+    "ожидаемые составы"
    ],
    "checked": {
     "injuries": false,
@@ -46,16 +52,22 @@
    },
    "experts": [
     {
-     "site": "foresportia.com",
-     "name": "Foresportia",
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
      "pick": "1",
-     "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
+     "url": "https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
     },
     {
      "site": "ratingbet.com",
      "name": "RatingBet",
      "pick": "1",
      "url": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
+    },
+    {
+     "site": "foresportia.com",
+     "name": "Foresportia",
+     "pick": "1",
+     "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
     }
    ]
   },
