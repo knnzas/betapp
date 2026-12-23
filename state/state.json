@@ -33,7 +33,7 @@
   },
   "offset": 602469458,
   "menu_url": "https://knnzas.github.io/betapp/",
-  "digest_day": "2026-12-22",
+  "digest_day": "2026-12-23",
   "apif_alerted": 1797150632755,
   "menu_v": 3
  },
@@ -595,6 +595,24 @@
    "kickoff": 1797951600000,
    "home": "Sumqayıt",
    "away": "Kəpəz"
+  },
+  "3138843": {
+   "league": "epl",
+   "kickoff": 1798572600000,
+   "home": "Hull City",
+   "away": "Leeds United"
+  },
+  "3138783": {
+   "league": "epl",
+   "kickoff": 1798572600000,
+   "home": "Tottenham Hotspur",
+   "away": "Brighton and Hove Albion"
+  },
+  "3138851": {
+   "league": "epl",
+   "kickoff": 1798575300000,
+   "home": "Everton",
+   "away": "Manchester City"
   }
  },
  "scores_asked": {
