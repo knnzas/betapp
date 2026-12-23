@@ -13,8 +13,6 @@
  },
  "tg": {
   "notified": {
-   "cpr:2026-12-12": 1797150632755,
-   "cp:2026-12-13": 1797163237998,
    "cpr:2026-12-13": 1797224433837,
    "cp:2026-12-14": 1797260438734,
    "cpr:2026-12-14": 1797314436385,
@@ -254,12 +252,6 @@
    "home": "Chelsea",
    "away": "Aston Villa"
   },
-  "3130125": {
-   "league": "turkey",
-   "kickoff": 1797676200000,
-   "home": "Torku Konyaspor",
-   "away": "Eyüpspor"
-  },
   "3130123": {
    "league": "turkey",
    "kickoff": 1797685200000,
@@ -385,12 +377,6 @@
    "kickoff": 1797712200000,
    "home": "Arouca",
    "away": "Casa Pia"
-  },
-  "3129537": {
-   "league": "azerbaijan",
-   "kickoff": 1797674400000,
-   "home": "Araz-Naxçıvan",
-   "away": "Şamaxı"
   },
   "3134558": {
    "league": "eredivisie",
