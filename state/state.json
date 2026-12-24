@@ -3,7 +3,7 @@
   "month": "2026-12",
   "remaining": 218,
   "used_today": 0,
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "far_today": 10,
   "remaining_reset": 500,
   "scores": {
@@ -36,18 +36,6 @@
   "menu_v": 3
  },
  "known": {
-  "3124491": {
-   "league": "seriea",
-   "kickoff": 1797709500000,
-   "home": "AS Roma",
-   "away": "Juventus"
-  },
-  "3124498": {
-   "league": "laliga",
-   "kickoff": 1797710400000,
-   "home": "Barcelona",
-   "away": "Real Sociedad"
-  },
   "3125308": {
    "league": "seriea",
    "kickoff": 1797766200000,
@@ -180,18 +168,6 @@
    "home": "Besiktas JK",
    "away": "Çaykur Rizespor"
   },
-  "3133885": {
-   "league": "eredivisie",
-   "kickoff": 1797710400000,
-   "home": "FC Utrecht",
-   "away": "Heerenveen"
-  },
-  "3133888": {
-   "league": "portugal",
-   "kickoff": 1797712200000,
-   "home": "Arouca",
-   "away": "Casa Pia"
-  },
   "3134558": {
    "league": "eredivisie",
    "kickoff": 1797765300000,
@@ -228,12 +204,6 @@
    "home": "Trabzonspor",
    "away": "Kocaelispor"
   },
-  "3134998": {
-   "league": "ucl",
-   "kickoff": 1797706800000,
-   "home": "Rsb Berkane",
-   "away": "SC Simba"
-  },
   "3134533": {
    "league": "portugal",
    "kickoff": 1797789600000,
@@ -251,12 +221,6 @@
    "kickoff": 1797798600000,
    "home": "Santa Clara",
    "away": "Vitória SC"
-  },
-  "3129836": {
-   "league": "ucl",
-   "kickoff": 1797706800000,
-   "home": "Mağreb AS De Fes",
-   "away": "Horoya AC"
   },
   "3134516": {
    "league": "azerbaijan",
