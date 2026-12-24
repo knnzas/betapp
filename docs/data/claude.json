@@ -1,115 +1,12 @@
 {
- "generated_at": 1797955812063,
+ "generated_at": 1798089005818,
  "model": "Claude",
- "matches": {
-  "3136854": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Braga — фаворит (линия около 1.44), но свежих данных о травмах и составах найти не удалось. Модели ждут около 2.5–2.6 гола, поэтому «меньше 3» не выглядит надёжно. Ни один совет приложения не подтверждён фактами.",
-   "points": [
-    "Sportsmole прогнозирует победу Braga 2-1",
-    "Модель Foresportia: Braga 50%, ничья 27.8%, Viseu 22.2%, ожидаемо около 2.63 гола",
-    "Kickoff.co.uk даёт over 2.5 голов 53%, BetMines 57%"
-   ],
-   "sources": [
-    {
-     "title": "Braga vs Viseu prediction — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
-    },
-    {
-     "title": "Braga vs Académico de Viseu — RatingBet",
-     "url": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
-    },
-    {
-     "title": "Braga vs Viseu — Foresportia",
-     "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
-    }
-   ],
-   "at": 1797955812063,
-   "best": "none",
-   "confidence": 1,
-   "p": {
-    "1": 0.55,
-    "X": 0.25,
-    "2": 0.2
-   },
-   "against": [
-    "Ожидаемых голов около 2.6 — «меньше 3» держится на тонкой грани",
-    "Источники расходятся по дате и положению в таблице"
-   ],
-   "reject": {},
-   "factors": {
-    "motivation": "Обе команды рядом в таблице (7–8 места, по 21 очку по одному из источников)"
-   },
-   "missing": [
-    "травмы и дисквалификации",
-    "ожидаемые составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
-    },
-    {
-     "site": "ratingbet.com",
-     "name": "RatingBet",
-     "pick": "1",
-     "url": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
-    },
-    {
-     "site": "foresportia.com",
-     "name": "Foresportia",
-     "pick": "1",
-     "url": "https://www.foresportia.com/en/prediction/primeira-liga/sc-braga-academico-viseu-fc-2026-12-20/"
-    }
-   ]
-  },
-  "3136940": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Sporting большой фаворит, Estoril в зоне вылета. Подробных превью с травмами нет. Из советов приложения «хотя бы одна не забьёт» совпадает со ставкой, которую называет Record.",
-   "points": [
-    "Record: победа Sporting около 83%, ничья 14%, Estoril 8%",
-    "Sporting недавно выиграл 7:1 у Atlético CP, Estoril обыграл Santa Clara 2:0",
-    "Record среди ставок называет «Обе забьют: нет» с коэффициентом 1.75"
-   ],
-   "sources": [
-    {
-     "title": "Прогнозы Sporting CP — Estoril 22.12.2026 — Record",
-     "url": "https://www.record.pt/casas-de-apostas/prognosticos/prognosticos-sporting-cp-vs-estoril-praia-22-12-2026/"
-    }
-   ],
-   "at": 1797916222814,
-   "best": "btts:N:",
-   "confidence": 1,
-   "p": {
-    "1": 0.8,
-    "X": 0.13,
-    "2": 0.07
-   },
-   "against": [
-    "Estoril выиграл прошлый матч 2:0 и может забить; больше 3 голов нужно минимум 4"
-   ],
-   "reject": {},
-   "factors": {},
-   "missing": [
-    "травмы и составы обеих команд"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   }
-  }
- },
+ "matches": {},
  "reviews": {
+  "3136854": {
+   "why": "Braga выиграл 3:2, победный пенальти забит в добавленное время (по RTP); 5 голов в игре вместо ожидаемых ~3. Заранее это знать было нельзя — скорее не повезло: открытая игра и поздний пенальти.",
+   "at": 1798089005818
+  },
   "3116097": {
    "why": "Juventus вели 1:0 (Woltemade, 35'), но пропустили дважды в концовке (77' и автогол Гатти на 87'). Ставка требовала победы в 2 гола — хватило и одного пропущенного. Скорее не повезло, заранее это не видно.",
    "at": 1797311310192
