@@ -35,12 +35,6 @@
   "menu_v": 3
  },
  "known": {
-  "3125308": {
-   "league": "seriea",
-   "kickoff": 1797766200000,
-   "home": "Fiorentina",
-   "away": "Bologna"
-  },
   "3125441": {
    "league": "laliga",
    "kickoff": 1797771600000,
@@ -149,12 +143,6 @@
    "home": "Chelsea",
    "away": "Aston Villa"
   },
-  "3133660": {
-   "league": "turkey",
-   "kickoff": 1797762600000,
-   "home": "Genclerbirligi SK",
-   "away": "Çorum FK"
-  },
   "3133767": {
    "league": "turkey",
    "kickoff": 1797771600000,
@@ -166,12 +154,6 @@
    "kickoff": 1797782400000,
    "home": "Besiktas JK",
    "away": "Çaykur Rizespor"
-  },
-  "3134558": {
-   "league": "eredivisie",
-   "kickoff": 1797765300000,
-   "home": "NEC Nijmegen",
-   "away": "ADO Den Haag"
   },
   "3134542": {
    "league": "eredivisie",
@@ -220,12 +202,6 @@
    "kickoff": 1797798600000,
    "home": "Santa Clara",
    "away": "Vitória SC"
-  },
-  "3134516": {
-   "league": "azerbaijan",
-   "kickoff": 1797764400000,
-   "home": "Zirə",
-   "away": "Turan Tovuz"
   },
   "3134515": {
    "league": "azerbaijan",
