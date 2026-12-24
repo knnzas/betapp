@@ -13,7 +13,6 @@
  },
  "tg": {
   "notified": {
-   "cpr:2026-12-13": 1797224433837,
    "cp:2026-12-14": 1797260438734,
    "cpr:2026-12-14": 1797314436385,
    "cp:2026-12-17": 1797508842154,
@@ -31,7 +30,7 @@
   },
   "offset": 602469458,
   "menu_url": "https://knnzas.github.io/betapp/",
-  "digest_day": "2026-12-23",
+  "digest_day": "2026-12-24",
   "apif_alerted": 1797150632755,
   "menu_v": 3
  },
@@ -437,6 +436,36 @@
    "kickoff": 1798297200000,
    "home": "Linkoln Siti",
    "away": "Vest Bromviç Albion"
+  },
+  "3141954": {
+   "league": "epl",
+   "kickoff": 1798659000000,
+   "home": "Coventry City",
+   "away": "Brentford"
+  },
+  "3141953": {
+   "league": "epl",
+   "kickoff": 1798659000000,
+   "home": "Manchester United",
+   "away": "Sunderland"
+  },
+  "3141952": {
+   "league": "epl",
+   "kickoff": 1798659000000,
+   "home": "Crystal Palace",
+   "away": "Bournemouth"
+  },
+  "3141951": {
+   "league": "epl",
+   "kickoff": 1798659000000,
+   "home": "Fulham",
+   "away": "Arsenal"
+  },
+  "3141950": {
+   "league": "epl",
+   "kickoff": 1798659000000,
+   "home": "Newcastle United",
+   "away": "Nottingham Forest"
   }
  },
  "scores_asked": {
