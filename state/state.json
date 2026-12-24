@@ -13,7 +13,6 @@
  },
  "tg": {
   "notified": {
-   "cp:2026-12-14": 1797260438734,
    "cpr:2026-12-14": 1797314436385,
    "cp:2026-12-17": 1797508842154,
    "mv:3122992:1": 1797534037635,
@@ -35,84 +34,6 @@
   "menu_v": 3
  },
  "known": {
-  "3125441": {
-   "league": "laliga",
-   "kickoff": 1797771600000,
-   "home": "Rayo Vallecano",
-   "away": "Málaga"
-  },
-  "3125637": {
-   "league": "seriea",
-   "kickoff": 1797775200000,
-   "home": "Torino",
-   "away": "Cagliari"
-  },
-  "3125636": {
-   "league": "seriea",
-   "kickoff": 1797775200000,
-   "home": "Venezia",
-   "away": "Monza"
-  },
-  "3125634": {
-   "league": "epl",
-   "kickoff": 1797775200000,
-   "home": "Nottingham Forest",
-   "away": "Everton"
-  },
-  "3125633": {
-   "league": "epl",
-   "kickoff": 1797775200000,
-   "home": "Sunderland",
-   "away": "Crystal Palace"
-  },
-  "3125632": {
-   "league": "epl",
-   "kickoff": 1797775200000,
-   "home": "Brighton and Hove Albion",
-   "away": "Ipswich Town"
-  },
-  "3125651": {
-   "league": "bundesliga",
-   "kickoff": 1797777000000,
-   "home": "SC Freiburg",
-   "away": "VfB Stuttgart"
-  },
-  "3125707": {
-   "league": "laliga",
-   "kickoff": 1797779700000,
-   "home": "Celta Vigo",
-   "away": "Atlético Madrid"
-  },
-  "3125739": {
-   "league": "bundesliga",
-   "kickoff": 1797784200000,
-   "home": "Union Berlin",
-   "away": "TSG Hoffenheim"
-  },
-  "3125738": {
-   "league": "epl",
-   "kickoff": 1797784200000,
-   "home": "Arsenal",
-   "away": "Manchester United"
-  },
-  "3125769": {
-   "league": "seriea",
-   "kickoff": 1797786000000,
-   "home": "Genoa",
-   "away": "Udinese"
-  },
-  "3125789": {
-   "league": "laliga",
-   "kickoff": 1797787800000,
-   "home": "Alavés",
-   "away": "Elche CF"
-  },
-  "3125788": {
-   "league": "laliga",
-   "kickoff": 1797787800000,
-   "home": "Getafe",
-   "away": "Levante"
-  },
   "3125824": {
    "league": "bundesliga",
    "kickoff": 1797791400000,
@@ -143,53 +64,11 @@
    "home": "Chelsea",
    "away": "Aston Villa"
   },
-  "3133767": {
-   "league": "turkey",
-   "kickoff": 1797771600000,
-   "home": "Samsunspor",
-   "away": "Gazişehir Gaziantep"
-  },
-  "3133851": {
-   "league": "turkey",
-   "kickoff": 1797782400000,
-   "home": "Besiktas JK",
-   "away": "Çaykur Rizespor"
-  },
-  "3134542": {
-   "league": "eredivisie",
-   "kickoff": 1797773400000,
-   "home": "Feyenoord",
-   "away": "FC Twente Enschede"
-  },
-  "3134528": {
-   "league": "eredivisie",
-   "kickoff": 1797773400000,
-   "home": "SC Cambuur",
-   "away": "Groningen"
-  },
-  "3134543": {
-   "league": "portugal",
-   "kickoff": 1797780600000,
-   "home": "Nacional",
-   "away": "Moreirense FC"
-  },
-  "3134552": {
-   "league": "eredivisie",
-   "kickoff": 1797781500000,
-   "home": "Go Ahead Eagles",
-   "away": "Ajax"
-  },
   "3134970": {
    "league": "turkey",
    "kickoff": 1797872400000,
    "home": "Trabzonspor",
    "away": "Kocaelispor"
-  },
-  "3134533": {
-   "league": "portugal",
-   "kickoff": 1797789600000,
-   "home": "CF Estrela",
-   "away": "CS Maritimo"
   },
   "3134534": {
    "league": "eredivisie",
@@ -203,29 +82,11 @@
    "home": "Santa Clara",
    "away": "Vitória SC"
   },
-  "3134515": {
-   "league": "azerbaijan",
-   "kickoff": 1797772500000,
-   "home": "Neftçi",
-   "away": "Qəbələ"
-  },
   "3135787": {
    "league": "portugal",
    "kickoff": 1797878700000,
    "home": "Rio Ave FC",
    "away": "Benfica"
-  },
-  "3136748": {
-   "league": "ucl",
-   "kickoff": 1797782400000,
-   "home": "Wiliete Sc",
-   "away": "FC Nouadhibou"
-  },
-  "3136747": {
-   "league": "ucl",
-   "kickoff": 1797782400000,
-   "home": "Colombe FC",
-   "away": "Orlando Pireyts"
   },
   "3136353": {
    "league": "portugal",
@@ -442,6 +303,12 @@
    "kickoff": 1798659000000,
    "home": "Newcastle United",
    "away": "Nottingham Forest"
+  },
+  "3142490": {
+   "league": "portugal",
+   "kickoff": 1798385400000,
+   "home": "Santa Clara",
+   "away": "CF Estrela"
   }
  },
  "scores_asked": {
