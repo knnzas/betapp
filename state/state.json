@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 218,
-  "used_today": 0,
+  "remaining": 216,
+  "used_today": 2,
   "day": "2026-12-25",
   "far_today": 10,
   "remaining_reset": 500,
@@ -45,12 +45,6 @@
    "home": "Chelsea",
    "away": "Aston Villa"
   },
-  "3134970": {
-   "league": "turkey",
-   "kickoff": 1797872400000,
-   "home": "Trabzonspor",
-   "away": "Kocaelispor"
-  },
   "3135787": {
    "league": "portugal",
    "kickoff": 1797878700000,
@@ -62,12 +56,6 @@
    "kickoff": 1797885900000,
    "home": "Famalicão",
    "away": "FC Porto"
-  },
-  "3134730": {
-   "league": "azerbaijan",
-   "kickoff": 1797861600000,
-   "home": "Şəfa",
-   "away": "Qarabağ"
   },
   "3135966": {
    "league": "epl",
@@ -168,74 +156,74 @@
   "3141663": {
    "league": "championship",
    "kickoff": 1798288200000,
-   "home": "Şeffild Yunayted",
-   "away": "Midlsbro"
+   "home": "Sheffield United",
+   "away": "Middlesbrough"
   },
   "3141638": {
    "league": "championship",
    "kickoff": 1798288200000,
-   "home": "Bolton Uanderers",
-   "away": "Börnli"
+   "home": "Bolton Wanderers",
+   "away": "Burnley"
   },
   "3141667": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Stok Siti",
-   "away": "Rekshem "
+   "home": "Stoke City",
+   "away": "Wrexham AFC"
   },
   "3141646": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Kuinz Park Reyncers",
-   "away": "Bristol Siti"
+   "home": "Queens Park Rangers",
+   "away": "Bristol City"
   },
   "3141639": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Vest Hem",
-   "away": "Norviç Siti"
+   "home": "West Ham United",
+   "away": "Norwich City"
   },
   "3141624": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Vulverhempton",
-   "away": "Suonsi Siti"
+   "home": "Wolverhampton Wanderers",
+   "away": "Swansea City"
   },
   "3141622": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Portsmut",
-   "away": "Votford"
+   "home": "Portsmouth",
+   "away": "Watford"
   },
   "3141604": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Blekbörn Rovers",
-   "away": "Birminqem Siti"
+   "home": "Blackburn Rovers",
+   "away": "Birmingham City"
   },
   "3141590": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Preston Nort End",
-   "away": "Derbi Kaunti"
+   "home": "Preston North End",
+   "away": "Derby County"
   },
   "3141587": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Çarlton Atletik",
-   "away": "Sauthempton"
+   "home": "Charlton Athletic",
+   "away": "Southampton"
   },
   "3141586": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Kardiff Siti",
-   "away": "Milluoll"
+   "home": "Cardiff City",
+   "away": "Millwall"
   },
   "3141583": {
    "league": "championship",
    "kickoff": 1798297200000,
-   "home": "Linkoln Siti",
-   "away": "Vest Bromviç Albion"
+   "home": "Lincoln City",
+   "away": "West Bromwich Albion"
   },
   "3141954": {
    "league": "epl",
@@ -284,6 +272,12 @@
    "kickoff": 1798661700000,
    "home": "Ipswich Town",
    "away": "Chelsea"
+  },
+  "3142535": {
+   "league": "ucl",
+   "kickoff": 1798387200000,
+   "home": "Əl-Nəsr",
+   "away": "FK Əl-Vəsl"
   }
  },
  "scores_asked": {
