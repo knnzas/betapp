@@ -3,7 +3,7 @@
   "month": "2026-12",
   "remaining": 218,
   "used_today": 0,
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "far_today": 10,
   "remaining_reset": 500,
   "scores": {
@@ -34,24 +34,6 @@
   "menu_v": 3
  },
  "known": {
-  "3125824": {
-   "league": "bundesliga",
-   "kickoff": 1797791400000,
-   "home": "FC Schalke 04",
-   "away": "Borussia Monchengladbach"
-  },
-  "3125873": {
-   "league": "seriea",
-   "kickoff": 1797795900000,
-   "home": "Atalanta BC",
-   "away": "Napoli"
-  },
-  "3125879": {
-   "league": "laliga",
-   "kickoff": 1797796800000,
-   "home": "Deportivo La Coruña",
-   "away": "Real Madrid"
-  },
   "3127072": {
    "league": "laliga",
    "kickoff": 1797883200000,
@@ -69,18 +51,6 @@
    "kickoff": 1797872400000,
    "home": "Trabzonspor",
    "away": "Kocaelispor"
-  },
-  "3134534": {
-   "league": "eredivisie",
-   "kickoff": 1797793200000,
-   "home": "PSV Eindhoven",
-   "away": "FC Zwolle"
-  },
-  "3134529": {
-   "league": "portugal",
-   "kickoff": 1797798600000,
-   "home": "Santa Clara",
-   "away": "Vitória SC"
   },
   "3135787": {
    "league": "portugal",
