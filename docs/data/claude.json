@@ -1,7 +1,197 @@
 {
- "generated_at": 1798089005818,
+ "generated_at": 1798261831989,
  "model": "Claude",
- "matches": {},
+ "matches": {
+  "3135966": {
+   "verdict": "skip",
+   "pick": "Меньше 3 голов",
+   "summary": "Превью ждут ничью или невысокий счёт, так что «меньше 3 голов» выглядит логично. Свежих данных по составам нет, поэтому уверенность низкая.",
+   "points": [
+    "Squawka и RotoWire прогнозируют 1:1",
+    "Opta даёт Villa победу в 48,7% симуляций",
+    "Football Ground Guide советует меньше 2.5 голов"
+   ],
+   "sources": [
+    {
+     "title": "Aston Villa vs Leeds: предсказание — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/aston-villa-vs-leeds-predictions-betting-tips-26-12-26/"
+    },
+    {
+     "title": "Aston Villa vs Leeds — The Analyst",
+     "url": "https://theanalyst.com/articles/aston-villa-vs-leeds-united-prediction-premier-league-preview-12-2026"
+    }
+   ],
+   "at": 1798261831989,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "p": {
+    "1": 0.45,
+    "X": 0.28,
+    "2": 0.27
+   },
+   "against": [
+    "Goal советует «обе забьют» (коэф. 1.66)"
+   ],
+   "reject": {},
+   "factors": {
+    "tactics": "Превью ждут осторожный матч с малым числом голов"
+   },
+   "missing": [
+    "официальные составы и свежий список травм"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "X",
+     "url": "https://www.squawka.com/en/news/previews/aston-villa-vs-leeds-predictions-betting-tips-26-12-26/"
+    },
+    {
+     "site": "goal.com",
+     "name": "Goal",
+     "pick": "X",
+     "url": "https://www.goal.com/en-za/betting/tips/aston-villa-vs-leeds-united-predictions-26-12-2026/A%3Ablt233ee485a228efc7"
+    },
+    {
+     "site": "theanalyst.com",
+     "name": "Opta (The Analyst)",
+     "pick": "1",
+     "url": "https://theanalyst.com/articles/aston-villa-vs-leeds-united-prediction-premier-league-preview-12-2026"
+    }
+   ]
+  },
+  "3141587": {
+   "verdict": "skip",
+   "pick": "Победа Southampton",
+   "summary": "Превью чуть склоняются к Southampton, но подтверждённых составов и травм не нашли. Подробных данных мало, ставку не подтверждаю.",
+   "points": [
+    "ToffeeWeb прогнозирует 1:2",
+    "Southampton забил 37 голов, Charlton 22",
+    "Southampton на 11 мест выше в таблице"
+   ],
+   "sources": [
+    {
+     "title": "Charlton v Southampton: превью — ToffeeWeb",
+     "url": "https://www.toffeeweb.com/charlton-athletic-v-southampton-betting-tips-championship-26-12-2026/"
+    },
+    {
+     "title": "Charlton vs Southampton — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/charlton-vs-southampton-predictions-saturday-26-12-2026/"
+    }
+   ],
+   "at": 1798261831989,
+   "best": "1x2:2:",
+   "confidence": 1,
+   "against": [
+    "Kickoff Prediction считает наиболее вероятным счёт 2:0 в пользу Charlton"
+   ],
+   "reject": {},
+   "factors": {},
+   "missing": [
+    "составы и травмы обеих команд"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "toffeeweb.com",
+     "name": "ToffeeWeb",
+     "pick": "2",
+     "url": "https://www.toffeeweb.com/charlton-athletic-v-southampton-betting-tips-championship-26-12-2026/"
+    }
+   ]
+  },
+  "3136169": {
+   "verdict": "skip",
+   "pick": "Меньше 3 голов",
+   "summary": "Модель Squawka тоже ждёт мало голов, но у Tottenham много травмированных. Данных о Bournemouth нет.",
+   "points": [
+    "Squawka: меньше 2.5 голов с вероятностью 58%, рынок даёт 45%",
+    "Squawka: Tottenham 38%, ничья 28%, Bournemouth 34%",
+    "У Tottenham out Simons и Odobert (колени)"
+   ],
+   "sources": [
+    {
+     "title": "Tottenham vs Bournemouth — Squawka",
+     "url": "https://www.squawka.com/us/news/match-preview-tottenham-vs-bournemouth-26-12-26-premier-league/"
+    }
+   ],
+   "at": 1798261831989,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "against": [
+    "Без Simons и Odobert у Tottenham меньше креатива, но и защита потеряла игроков"
+   ],
+   "reject": {},
+   "factors": {},
+   "missing": [
+    "травмы Bournemouth, составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   }
+  },
+  "3136237": {
+   "verdict": "skip",
+   "pick": "",
+   "summary": "Liverpool фаворит у экспертов, Hull в защите без возможного Coyle. Данные противоречивы, ставку не советую.",
+   "points": [
+    "Opta: победа Liverpool 43%",
+    "Squawka: Hull 1:2 Liverpool",
+    "Coyle в протоколе сотрясения, но в предполагаемом составе указан"
+   ],
+   "sources": [
+    {
+     "title": "Hull vs Liverpool — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/hull-vs-liverpool-predictions-betting-tips-26-12-26/"
+    },
+    {
+     "title": "Hull City Liverpool — The Analyst",
+     "url": "https://theanalyst.com/articles/hull-city-liverpool-prediction-premier-league-preview-12-2026"
+    }
+   ],
+   "at": 1798261831989,
+   "best": "none",
+   "confidence": 1,
+   "against": [
+    "Hull выиграл три последних домашних матча в АПЛ против Liverpool"
+   ],
+   "reject": {},
+   "factors": {},
+   "missing": [
+    "подтверждённые составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "2",
+     "url": "https://www.squawka.com/en/news/previews/hull-vs-liverpool-predictions-betting-tips-26-12-26/"
+    },
+    {
+     "site": "theanalyst.com",
+     "name": "Opta (The Analyst)",
+     "pick": "2",
+     "url": "https://theanalyst.com/articles/hull-city-liverpool-prediction-premier-league-preview-12-2026"
+    }
+   ]
+  }
+ },
  "reviews": {
   "3136854": {
    "why": "Braga выиграл 3:2, победный пенальти забит в добавленное время (по RTP); 5 голов в игре вместо ожидаемых ~3. Заранее это знать было нельзя — скорее не повезло: открытая игра и поздний пенальти.",
