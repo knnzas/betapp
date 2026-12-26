@@ -2,8 +2,8 @@
  "oddsapi": {
   "month": "2026-12",
   "remaining": 216,
-  "used_today": 2,
-  "day": "2026-12-25",
+  "used_today": 0,
+  "day": "2026-12-26",
   "far_today": 10,
   "remaining_reset": 500,
   "scores": {
@@ -33,30 +33,6 @@
   "menu_v": 3
  },
  "known": {
-  "3127072": {
-   "league": "laliga",
-   "kickoff": 1797883200000,
-   "home": "Athletic Bilbao",
-   "away": "Real Betis"
-  },
-  "3127052": {
-   "league": "epl",
-   "kickoff": 1797883200000,
-   "home": "Chelsea",
-   "away": "Aston Villa"
-  },
-  "3135787": {
-   "league": "portugal",
-   "kickoff": 1797878700000,
-   "home": "Rio Ave FC",
-   "away": "Benfica"
-  },
-  "3136353": {
-   "league": "portugal",
-   "kickoff": 1797885900000,
-   "home": "Famalicão",
-   "away": "FC Porto"
-  },
   "3135966": {
    "league": "epl",
    "kickoff": 1798288200000,
@@ -278,6 +254,18 @@
    "kickoff": 1798387200000,
    "home": "Əl-Nəsr",
    "away": "FK Əl-Vəsl"
+  },
+  "3142469": {
+   "league": "portugal",
+   "kickoff": 1798480800000,
+   "home": "CS Maritimo",
+   "away": "Braga"
+  },
+  "3142503": {
+   "league": "portugal",
+   "kickoff": 1798483500000,
+   "home": "Gil Vicente",
+   "away": "Arouca"
   }
  },
  "scores_asked": {
