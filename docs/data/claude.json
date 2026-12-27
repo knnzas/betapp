@@ -1,104 +1,81 @@
 {
- "generated_at": 1798377032779,
+ "generated_at": 1798387819729,
  "model": "Claude",
  "matches": {
-  "3137475": {
+  "3137676": {
    "verdict": "skip",
-   "pick": "Победа Chelsea",
-   "summary": "Эксперты и модели почти единогласно за Chelsea (счёт 1:2, 1:3, 2:0). Но у Chelsea дисквалифицирован Colwill, составы не объявлены. Ставку не отклоняю, но и не усиливаю.",
+   "pick": "Меньше 3 голов (ровно 3: возврат)",
+   "summary": "Подробных свежих превью по составам мало. Эксперты ждут победу Arsenal 2:1 с голами в обоих воротах, это не в пользу совета «меньше 3 голов». Palace пропускает больше всех в лиге, а Mateta, по Sports Mole, выбыл с травмой бедра.",
    "points": [
-    "Colwill (Chelsea) пропускает матч из-за дисквалификации; у Neto четыре жёлтые",
-    "У Coventry вне игры Awoniyi и Eccles (травмы лодыжки)",
-    "Chelsea 5-е в таблице, Coventry 17-е; Chelsea недавно проиграла 2:3 Forest и 0:2 Villa"
+    "Goal.com и Squawka, Soccernews прогнозируют Palace 1:2 Arsenal",
+    "Palace пропустил 38 голов — больше всех в АПЛ (Goal.com)",
+    "Mateta не сыграет из-за травмы подколенного сухожилия (Sports Mole)",
+    "Arsenal потерял один матч из 16 (Squawka)"
    ],
    "sources": [
     {
-     "title": "Coventry vs Chelsea predictions — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/coventry-vs-chelsea-predictions-sunday-27-12-2026/"
+     "title": "Crystal Palace vs Arsenal predictions — Goal.com",
+     "url": "https://www.goal.com/en-za/betting/tips/crystal-palace-vs-arsenal-predictions-27-12-2026/A%3Ablt3eddf733424a977f"
     },
     {
-     "title": "Coventry vs Chelsea prediction — Football365",
-     "url": "https://www.football365.com/match-preview/coventry-vs-chelsea-prediction-returning-stars-to-give-visitors-all-three-points"
+     "title": "Crystal Palace vs Arsenal predictions — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/crystal-palace-vs-arsenal-predictions-betting-tips-27-12-26/"
+    },
+    {
+     "title": "Prediction: Crystal Palace vs Arsenal — Soccernews",
+     "url": "https://soccernews.com/prediction-crystal-palace-vs-arsenal/410652"
+    },
+    {
+     "title": "Crystal Palace vs Arsenal prediction, team news — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/arsenal/preview/crystal-palace-vs-arsenal-prediction-team-news-lineups_611801.html"
     }
    ],
-   "at": 1798377032779,
-   "best": "1x2:2:",
+   "at": 1798387819729,
+   "best": "ou:U:3",
    "confidence": 1,
+   "p": {
+    "1": 0.17,
+    "X": 0.2,
+    "2": 0.63
+   },
    "against": [
-    "Chelsea проиграла два последних матча (2:3 Forest, 0:2 Villa)",
-    "Colwill дисквалифицирован — слабее оборона"
+    "Прогнозы на 1:2 дают ровно 3 гола — возврат ставки",
+    "Palace пропускает больше всех в лиге (38 голов)"
    ],
    "reject": {},
    "factors": {
-    "injuries": "Colwill дисквалифицирован; у Coventry травмы Awoniyi и Eccles.",
-    "motivation": "Chelsea 5-е, Coventry 17-е."
+    "injuries": "Mateta у Palace выбыл с травмой подколенного сухожилия.",
+    "motivation": "Arsenal борется за титул, Palace — за выживание."
    },
    "missing": [
     "официальные составы",
-    "свежие новости за последние 12 часов"
-   ],
-   "checked": {
-    "injuries": true,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "2",
-     "url": "https://www.squawka.com/en/news/previews/coventry-vs-chelsea-predictions-sunday-27-12-2026/"
-    },
-    {
-     "site": "goal.com",
-     "name": "Goal",
-     "pick": "2",
-     "url": "https://www.goal.com/en-za/betting/tips/coventry-city-vs-chelsea-predictions-27-12-2026/A%3Ablt706c4843e1bfd049"
-    },
-    {
-     "site": "roundtable.io",
-     "name": "Roundtable",
-     "pick": "2",
-     "url": "https://roundtable.io/sports/soccer/premier-league/chelsea/match-day/coventry-vs-chelsea-premier-league-preview-team-news-prediction-how-to-watch"
-    },
-    {
-     "site": "onsidearena.com",
-     "name": "Onside",
-     "pick": "2",
-     "url": "https://onsidearena.com/predictions/chelsea-vs-coventry"
-    }
-   ]
-  },
-  "3142490": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Свежих превью по матчу почти нет, только один прогнозный сайт. Опираюсь на форму и таблицу: Santa Clara 4-е, Estrela 14-е. Подтвердить или опровергнуть советы нечем.",
-   "points": [
-    "Santa Clara в прошлом матче сыграла 1:1 с Vitória Guimarães",
-    "Таблица: Santa Clara 4-е место, Estrela 14-е"
-   ],
-   "sources": [
-    {
-     "title": "Santa Clara vs Estrela prediction 27.12.2026 — footballpredictions.com",
-     "url": "https://footballpredictions.com/footballpredictions/portugal-primeira-liga-predictions/santa-clara-vs-estrela-prediction-27-12-2026/"
-    }
-   ],
-   "at": 1798377032779,
-   "best": "none",
-   "confidence": 1,
-   "against": [],
-   "reject": {},
-   "factors": {},
-   "missing": [
-    "травмы",
-    "составы",
-    "прогнозы экспертов"
+    "свежая травма-лист Arsenal"
    ],
    "checked": {
     "injuries": false,
     "lineups": false,
-    "news": false
-   }
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "goal.com",
+     "name": "Goal.com",
+     "pick": "2",
+     "url": "https://www.goal.com/en-za/betting/tips/crystal-palace-vs-arsenal-predictions-27-12-2026/A%3Ablt3eddf733424a977f"
+    },
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "2",
+     "url": "https://www.squawka.com/en/news/previews/crystal-palace-vs-arsenal-predictions-betting-tips-27-12-26/"
+    },
+    {
+     "site": "soccernews.com",
+     "name": "Soccernews",
+     "pick": "2",
+     "url": "https://soccernews.com/prediction-crystal-palace-vs-arsenal/410652"
+    }
+   ]
   },
   "3137585": {
    "verdict": "skip",
