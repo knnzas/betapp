@@ -1,46 +1,44 @@
 {
- "generated_at": 1798261831989,
+ "generated_at": 1798377032779,
  "model": "Claude",
  "matches": {
-  "3135966": {
+  "3137475": {
    "verdict": "skip",
-   "pick": "Меньше 3 голов",
-   "summary": "Превью ждут ничью или невысокий счёт, так что «меньше 3 голов» выглядит логично. Свежих данных по составам нет, поэтому уверенность низкая.",
+   "pick": "Победа Chelsea",
+   "summary": "Эксперты и модели почти единогласно за Chelsea (счёт 1:2, 1:3, 2:0). Но у Chelsea дисквалифицирован Colwill, составы не объявлены. Ставку не отклоняю, но и не усиливаю.",
    "points": [
-    "Squawka и RotoWire прогнозируют 1:1",
-    "Opta даёт Villa победу в 48,7% симуляций",
-    "Football Ground Guide советует меньше 2.5 голов"
+    "Colwill (Chelsea) пропускает матч из-за дисквалификации; у Neto четыре жёлтые",
+    "У Coventry вне игры Awoniyi и Eccles (травмы лодыжки)",
+    "Chelsea 5-е в таблице, Coventry 17-е; Chelsea недавно проиграла 2:3 Forest и 0:2 Villa"
    ],
    "sources": [
     {
-     "title": "Aston Villa vs Leeds: предсказание — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/aston-villa-vs-leeds-predictions-betting-tips-26-12-26/"
+     "title": "Coventry vs Chelsea predictions — Squawka",
+     "url": "https://www.squawka.com/en/news/previews/coventry-vs-chelsea-predictions-sunday-27-12-2026/"
     },
     {
-     "title": "Aston Villa vs Leeds — The Analyst",
-     "url": "https://theanalyst.com/articles/aston-villa-vs-leeds-united-prediction-premier-league-preview-12-2026"
+     "title": "Coventry vs Chelsea prediction — Football365",
+     "url": "https://www.football365.com/match-preview/coventry-vs-chelsea-prediction-returning-stars-to-give-visitors-all-three-points"
     }
    ],
-   "at": 1798261831989,
-   "best": "ou:U:3",
+   "at": 1798377032779,
+   "best": "1x2:2:",
    "confidence": 1,
-   "p": {
-    "1": 0.45,
-    "X": 0.28,
-    "2": 0.27
-   },
    "against": [
-    "Goal советует «обе забьют» (коэф. 1.66)"
+    "Chelsea проиграла два последних матча (2:3 Forest, 0:2 Villa)",
+    "Colwill дисквалифицирован — слабее оборона"
    ],
    "reject": {},
    "factors": {
-    "tactics": "Превью ждут осторожный матч с малым числом голов"
+    "injuries": "Colwill дисквалифицирован; у Coventry травмы Awoniyi и Eccles.",
+    "motivation": "Chelsea 5-е, Coventry 17-е."
    },
    "missing": [
-    "официальные составы и свежий список травм"
+    "официальные составы",
+    "свежие новости за последние 12 часов"
    ],
    "checked": {
-    "injuries": false,
+    "injuries": true,
     "lineups": false,
     "news": false
    },
@@ -48,92 +46,53 @@
     {
      "site": "squawka.com",
      "name": "Squawka",
-     "pick": "X",
-     "url": "https://www.squawka.com/en/news/previews/aston-villa-vs-leeds-predictions-betting-tips-26-12-26/"
+     "pick": "2",
+     "url": "https://www.squawka.com/en/news/previews/coventry-vs-chelsea-predictions-sunday-27-12-2026/"
     },
     {
      "site": "goal.com",
      "name": "Goal",
-     "pick": "X",
-     "url": "https://www.goal.com/en-za/betting/tips/aston-villa-vs-leeds-united-predictions-26-12-2026/A%3Ablt233ee485a228efc7"
-    },
-    {
-     "site": "theanalyst.com",
-     "name": "Opta (The Analyst)",
-     "pick": "1",
-     "url": "https://theanalyst.com/articles/aston-villa-vs-leeds-united-prediction-premier-league-preview-12-2026"
-    }
-   ]
-  },
-  "3141587": {
-   "verdict": "skip",
-   "pick": "Победа Southampton",
-   "summary": "Превью чуть склоняются к Southampton, но подтверждённых составов и травм не нашли. Подробных данных мало, ставку не подтверждаю.",
-   "points": [
-    "ToffeeWeb прогнозирует 1:2",
-    "Southampton забил 37 голов, Charlton 22",
-    "Southampton на 11 мест выше в таблице"
-   ],
-   "sources": [
-    {
-     "title": "Charlton v Southampton: превью — ToffeeWeb",
-     "url": "https://www.toffeeweb.com/charlton-athletic-v-southampton-betting-tips-championship-26-12-2026/"
-    },
-    {
-     "title": "Charlton vs Southampton — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/charlton-vs-southampton-predictions-saturday-26-12-2026/"
-    }
-   ],
-   "at": 1798261831989,
-   "best": "1x2:2:",
-   "confidence": 1,
-   "against": [
-    "Kickoff Prediction считает наиболее вероятным счёт 2:0 в пользу Charlton"
-   ],
-   "reject": {},
-   "factors": {},
-   "missing": [
-    "составы и травмы обеих команд"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "toffeeweb.com",
-     "name": "ToffeeWeb",
      "pick": "2",
-     "url": "https://www.toffeeweb.com/charlton-athletic-v-southampton-betting-tips-championship-26-12-2026/"
+     "url": "https://www.goal.com/en-za/betting/tips/coventry-city-vs-chelsea-predictions-27-12-2026/A%3Ablt706c4843e1bfd049"
+    },
+    {
+     "site": "roundtable.io",
+     "name": "Roundtable",
+     "pick": "2",
+     "url": "https://roundtable.io/sports/soccer/premier-league/chelsea/match-day/coventry-vs-chelsea-premier-league-preview-team-news-prediction-how-to-watch"
+    },
+    {
+     "site": "onsidearena.com",
+     "name": "Onside",
+     "pick": "2",
+     "url": "https://onsidearena.com/predictions/chelsea-vs-coventry"
     }
    ]
   },
-  "3136169": {
+  "3142490": {
    "verdict": "skip",
-   "pick": "Меньше 3 голов",
-   "summary": "Модель Squawka тоже ждёт мало голов, но у Tottenham много травмированных. Данных о Bournemouth нет.",
+   "pick": "",
+   "summary": "Свежих превью по матчу почти нет, только один прогнозный сайт. Опираюсь на форму и таблицу: Santa Clara 4-е, Estrela 14-е. Подтвердить или опровергнуть советы нечем.",
    "points": [
-    "Squawka: меньше 2.5 голов с вероятностью 58%, рынок даёт 45%",
-    "Squawka: Tottenham 38%, ничья 28%, Bournemouth 34%",
-    "У Tottenham out Simons и Odobert (колени)"
+    "Santa Clara в прошлом матче сыграла 1:1 с Vitória Guimarães",
+    "Таблица: Santa Clara 4-е место, Estrela 14-е"
    ],
    "sources": [
     {
-     "title": "Tottenham vs Bournemouth — Squawka",
-     "url": "https://www.squawka.com/us/news/match-preview-tottenham-vs-bournemouth-26-12-26-premier-league/"
+     "title": "Santa Clara vs Estrela prediction 27.12.2026 — footballpredictions.com",
+     "url": "https://footballpredictions.com/footballpredictions/portugal-primeira-liga-predictions/santa-clara-vs-estrela-prediction-27-12-2026/"
     }
    ],
-   "at": 1798261831989,
-   "best": "ou:U:3",
+   "at": 1798377032779,
+   "best": "none",
    "confidence": 1,
-   "against": [
-    "Без Simons и Odobert у Tottenham меньше креатива, но и защита потеряла игроков"
-   ],
+   "against": [],
    "reject": {},
    "factors": {},
    "missing": [
-    "травмы Bournemouth, составы"
+    "травмы",
+    "составы",
+    "прогнозы экспертов"
    ],
    "checked": {
     "injuries": false,
@@ -141,35 +100,38 @@
     "news": false
    }
   },
-  "3136237": {
+  "3137585": {
    "verdict": "skip",
    "pick": "",
-   "summary": "Liverpool фаворит у экспертов, Hull в защите без возможного Coyle. Данные противоречивы, ставку не советую.",
+   "summary": "Подробных свежих превью мало. Прогнозы расходятся (1:1 и 1:0). Man Utd слабее по очкам (11 против 18 за 16 туров), но это уже учтено в линии. Подтвердить советы нечем.",
    "points": [
-    "Opta: победа Liverpool 43%",
-    "Squawka: Hull 1:2 Liverpool",
-    "Coyle в протоколе сотрясения, но в предполагаемом составе указан"
+    "Man Utd 11 очков из 16 матчей, Forest 18",
+    "У Man Utd недоступны Baleba и Ugarte по данным RotoWire; полузащита Mainoo и Tielemans",
+    "Onside: Man Utd 38%, ничья 29%, Forest 33%"
    ],
    "sources": [
     {
-     "title": "Hull vs Liverpool — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/hull-vs-liverpool-predictions-betting-tips-26-12-26/"
+     "title": "Man Utd vs Nottingham Forest prediction — RotoWire",
+     "url": "https://www.rotowire.com/soccer/article/manchester-united-vs-nottingham-forest-prediction-predicted-lineups-team-news-153022"
     },
     {
-     "title": "Hull City Liverpool — The Analyst",
-     "url": "https://theanalyst.com/articles/hull-city-liverpool-prediction-premier-league-preview-12-2026"
+     "title": "Match preview Man Utd vs Forest — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-manchester-united-vs-nottingham-forest-27-12-26-premier-league/"
     }
    ],
-   "at": 1798261831989,
+   "at": 1798377032779,
    "best": "none",
    "confidence": 1,
-   "against": [
-    "Hull выиграл три последних домашних матча в АПЛ против Liverpool"
-   ],
+   "against": [],
    "reject": {},
-   "factors": {},
+   "factors": {
+    "injuries": "Baleba и Ugarte недоступны (RotoWire).",
+    "motivation": "Man Utd 20-е, Forest 13-е по данным приложения."
+   },
    "missing": [
-    "подтверждённые составы"
+    "официальные составы",
+    "подробные травмы Forest",
+    "свежие новости"
    ],
    "checked": {
     "injuries": false,
@@ -178,16 +140,16 @@
    },
    "experts": [
     {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "2",
-     "url": "https://www.squawka.com/en/news/previews/hull-vs-liverpool-predictions-betting-tips-26-12-26/"
+     "site": "rotowire.com",
+     "name": "RotoWire",
+     "pick": "X",
+     "url": "https://www.rotowire.com/soccer/article/manchester-united-vs-nottingham-forest-prediction-predicted-lineups-team-news-153022"
     },
     {
-     "site": "theanalyst.com",
-     "name": "Opta (The Analyst)",
-     "pick": "2",
-     "url": "https://theanalyst.com/articles/hull-city-liverpool-prediction-premier-league-preview-12-2026"
+     "site": "onsidearena.com",
+     "name": "Onside",
+     "pick": "1",
+     "url": "https://onsidearena.com/match/man-utd-vs-nottm-forest-gw17-168"
     }
    ]
   }
