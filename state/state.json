@@ -337,6 +337,12 @@
    "kickoff": 1798577100000,
    "home": "Benfica",
    "away": "Sporting Lisbon"
+  },
+  "3142460": {
+   "league": "portugal",
+   "kickoff": 1798661700000,
+   "home": "Estoril",
+   "away": "Alverca"
   }
  },
  "scores_asked": {
