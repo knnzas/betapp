@@ -1,38 +1,32 @@
 {
- "generated_at": 1798521033472,
+ "generated_at": 1798560636379,
  "model": "Claude",
  "matches": {
   "3138843": {
    "verdict": "skip",
-   "pick": "Меньше 2.5 голов",
-   "summary": "Свежих данных о составах нет, нашёл только превью с прогнозами. Оба прогноза говорят о низких голах, это совпадает с советом про меньше 2.5.",
+   "pick": "Пропустить",
+   "summary": "Свежих подтверждённых новостей по составам нет, только превью Sports Mole с прогнозом 1-1. Хозяева 9 домашних матчей АПЛ подряд не проигрывают, но данных мало.",
    "points": [
-    "Hull 9-й, Leeds 6-й в таблице",
-    "Leeds пропустил 14 голов за 17 игр, Hull на 3 больше",
-    "Footballgroundguide советует тотал меньше 2.5 (кэф 4/5 на 27 декабря)"
+    "Hull дома не проигрывает в АПЛ уже 9 матчей",
+    "Sports Mole прогнозирует 1-1",
+    "Hull на 2 очка ниже Leeds в таблице"
    ],
    "sources": [
     {
-     "title": "Hull City vs Leeds United prediction — The Football Faithful",
-     "url": "https://thefootballfaithful.com/hull-city-vs-leeds-united-prediction-odds-29-12-2026/"
-    },
-    {
-     "title": "Hull vs Leeds prediction — Footballgroundguide",
-     "url": "https://footballgroundguide.com/mrfixitstips/football/previews/hull-vs-leeds-prediction-betting-tips.html"
+     "title": "Hull City vs Leeds: прогноз, новости — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-leeds-prediction-team-news-lineups_611875.html"
     }
    ],
-   "at": 1798521033472,
-   "best": "ou:U:2.5",
+   "at": 1798560636379,
+   "best": "none",
    "confidence": 1,
-   "against": [
-    "Football Faithful видит победу Leeds 1-0, то есть Hull может проиграть"
-   ],
+   "against": [],
    "reject": {},
    "factors": {
-    "motivation": "Hull хочет сохранить непобедимую домашнюю серию в АПЛ"
+    "home_away": "Hull не проигрывает дома 9 матчей АПЛ подряд."
    },
    "missing": [
-    "травмы и составы обеих команд"
+    "травмы и составы обеих команд не найдены"
    ],
    "checked": {
     "injuries": false,
@@ -41,10 +35,182 @@
    },
    "experts": [
     {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "X",
+     "url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-leeds-prediction-team-news-lineups_611875.html"
+    }
+   ]
+  },
+  "3138783": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Squawka ждёт осторожный матч с малым числом голов и минимальной победой Brighton. Подтверждённых составов и травм нет, сдвиг линии на Brighton причиной не объяснён.",
+   "points": [
+    "Tottenham 23 очка после 17 матчей, Brighton 33",
+    "Squawka: ожидается невысокий счёт, узкая победа гостей",
+    "Новостей, объясняющих сдвиг Pinnacle, не найдено"
+   ],
+   "sources": [
+    {
+     "title": "Tottenham vs Brighton — превью Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+    },
+    {
+     "title": "Spurs vs Brighton — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-brighton-prediction-team-news-lineups_611902.html"
+    }
+   ],
+   "at": 1798560636379,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "against": [],
+   "reject": {},
+   "factors": {
+    "tactics": "Squawka отмечает надёжную оборону Brighton."
+   },
+   "missing": [
+    "травмы и составы обеих команд не найдены"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
      "pick": "2",
-     "url": "https://thefootballfaithful.com/hull-city-vs-leeds-united-prediction-odds-29-12-2026/"
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+    }
+   ]
+  },
+  "3141647": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Burnley 23-й с двумя победами за сезон, но дома фаворит рынка. Sports Mole ставит на 2-1 в пользу Burnley, другие превью расходятся. Данных мало.",
+   "points": [
+    "Burnley 23-й, 17 очков за 23 игры, 2 победы и 11 ничьих",
+    "Lincoln 19-й, 22 очка",
+    "Рынок: Burnley около 2.25, Lincoln около 3.10-3.50"
+   ],
+   "sources": [
+    {
+     "title": "Burnley vs Lincoln — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
+    },
+    {
+     "title": "Burnley vs Lincoln City prediction 29-12-2026 — Football Faithful",
+     "url": "https://thefootballfaithful.com/burnley-vs-lincoln-city-prediction-odds-29-12-2026/"
+    }
+   ],
+   "at": 1798560636379,
+   "best": "dnb:1:",
+   "confidence": 1,
+   "against": [
+    "Burnley за сезон выиграл только 2 матча"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "У Lincoln не сыграет Darikwa по одному из превью."
+   },
+   "missing": [
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "1",
+     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
+    }
+   ]
+  },
+  "3141629": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "У West Brom дисквалифицирован Nzingoula, у Preston новостей нет. Sports Mole прогнозирует 1-0 хозяевам, дома West Brom не проигрывает Preston 8 встреч подряд.",
+   "points": [
+    "Nzingoula (West Brom) пропускает матч из-за двух жёлтых карточек",
+    "Sports Mole: 1-0 в пользу West Brom",
+    "West Brom 8 матчей подряд не проигрывает Preston"
+   ],
+   "sources": [
+    {
+     "title": "West Brom vs Preston — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
+    }
+   ],
+   "at": 1798560636379,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "against": [],
+   "reject": {},
+   "factors": {
+    "injuries": "West Brom без Nzingoula (дисквалификация)."
+   },
+   "missing": [
+    "новости Preston"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "1",
+     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
+    }
+   ]
+  },
+  "3142510": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Sports Mole прогнозирует 2-1 в пользу Birmingham, отмечая слабую игру дома и сильную атаку Cardiff. Это играет против тоталов «меньше». Новостей по Cardiff нет.",
+   "points": [
+    "Birmingham уязвим дома",
+    "У Cardiff одна из лучших атак Чемпионшипа",
+    "Neumann (Birmingham) вероятно вернётся в состав после болезни"
+   ],
+   "sources": [
+    {
+     "title": "Birmingham vs Cardiff — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
+    }
+   ],
+   "at": 1798560636379,
+   "best": "none",
+   "confidence": 1,
+   "against": [
+    "У Cardiff одна из лучших атак лиги"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Neumann после болезни, вероятно вернётся."
+   },
+   "missing": [
+    "новости Cardiff"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "1",
+     "url": "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
     }
    ]
   },
@@ -88,140 +254,6 @@
      "name": "Squawka",
      "pick": "2",
      "url": "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/"
-    }
-   ]
-  },
-  "3138783": {
-   "verdict": "skip",
-   "pick": "Меньше 3 голов (ровно 3: возврат)",
-   "summary": "Squawka ждёт скромный по голам матч и узкую победу Brighton. Новостей о составах нет, поэтому уверенность низкая.",
-   "points": [
-    "Squawka: плотная игра, узкая победа Brighton",
-    "Brighton 2-й, Tottenham 11-й в таблице Squawka (дата таблицы не подтверждена)"
-   ],
-   "sources": [
-    {
-     "title": "Match preview Tottenham vs Brighton — Squawka",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
-    }
-   ],
-   "at": 1798521033472,
-   "best": "ou:U:3",
-   "confidence": 1,
-   "against": [],
-   "reject": {},
-   "factors": {},
-   "missing": [
-    "травмы и составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "2",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
-    }
-   ]
-  },
-  "3141647": {
-   "verdict": "skip",
-   "pick": "Победа Burnley",
-   "summary": "Прогнозы разошлись: Sports Mole за Burnley 2:1, Football Faithful за Lincoln 2:1. У Lincoln не играет Darikwa, у Burnley трое выбыли, подробностей нет.",
-   "points": [
-    "Sports Mole: Burnley 2-1",
-    "Football Faithful: Lincoln 2-1, Burnley около 44%",
-    "Foresportia: Burnley 54.7%"
-   ],
-   "sources": [
-    {
-     "title": "Burnley vs Lincoln prediction — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
-    },
-    {
-     "title": "Burnley vs Lincoln City prediction — The Football Faithful",
-     "url": "https://thefootballfaithful.com/burnley-vs-lincoln-city-prediction-odds-29-12-2026/"
-    }
-   ],
-   "at": 1798521033472,
-   "best": "1x2:1:",
-   "confidence": 1,
-   "against": [
-    "Burnley 23-й, форма DDLDL",
-    "Football Faithful прогнозит победу Lincoln"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "Lincoln без Darikwa, у Burnley трое отсутствуют (Football Faithful)"
-   },
-   "missing": [
-    "кто именно выбыл у Burnley",
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
-    },
-    {
-     "site": "thefootballfaithful.com",
-     "name": "The Football Faithful",
-     "pick": "2",
-     "url": "https://thefootballfaithful.com/burnley-vs-lincoln-city-prediction-odds-29-12-2026/"
-    }
-   ]
-  },
-  "3141629": {
-   "verdict": "skip",
-   "pick": "Меньше 3 голов (ровно 3: возврат)",
-   "summary": "Sports Mole ждёт победу West Brom 1:0. У West Brom дисквалифицирован Nzingoula, другой информации нет.",
-   "points": [
-    "Sports Mole: West Brom 1-0",
-    "Nzingoula дисквалифицирован за две жёлтые в матче с Lincoln",
-    "Preston у дна таблицы"
-   ],
-   "sources": [
-    {
-     "title": "West Brom vs Preston prediction — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
-    }
-   ],
-   "at": 1798521033472,
-   "best": "ou:U:3",
-   "confidence": 1,
-   "against": [
-    "Preston не проигрывает с форой в 2 гола, а Sports Mole ждёт минимальный счёт"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "West Brom без Nzingoula (дисквалификация)"
-   },
-   "missing": [
-    "травмы Preston",
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
     }
    ]
   }
