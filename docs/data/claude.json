@@ -1,114 +1,38 @@
 {
- "generated_at": 1798387819729,
+ "generated_at": 1798521033472,
  "model": "Claude",
  "matches": {
-  "3137676": {
+  "3138843": {
    "verdict": "skip",
-   "pick": "Меньше 3 голов (ровно 3: возврат)",
-   "summary": "Подробных свежих превью по составам мало. Эксперты ждут победу Arsenal 2:1 с голами в обоих воротах, это не в пользу совета «меньше 3 голов». Palace пропускает больше всех в лиге, а Mateta, по Sports Mole, выбыл с травмой бедра.",
+   "pick": "Меньше 2.5 голов",
+   "summary": "Свежих данных о составах нет, нашёл только превью с прогнозами. Оба прогноза говорят о низких голах, это совпадает с советом про меньше 2.5.",
    "points": [
-    "Goal.com и Squawka, Soccernews прогнозируют Palace 1:2 Arsenal",
-    "Palace пропустил 38 голов — больше всех в АПЛ (Goal.com)",
-    "Mateta не сыграет из-за травмы подколенного сухожилия (Sports Mole)",
-    "Arsenal потерял один матч из 16 (Squawka)"
+    "Hull 9-й, Leeds 6-й в таблице",
+    "Leeds пропустил 14 голов за 17 игр, Hull на 3 больше",
+    "Footballgroundguide советует тотал меньше 2.5 (кэф 4/5 на 27 декабря)"
    ],
    "sources": [
     {
-     "title": "Crystal Palace vs Arsenal predictions — Goal.com",
-     "url": "https://www.goal.com/en-za/betting/tips/crystal-palace-vs-arsenal-predictions-27-12-2026/A%3Ablt3eddf733424a977f"
+     "title": "Hull City vs Leeds United prediction — The Football Faithful",
+     "url": "https://thefootballfaithful.com/hull-city-vs-leeds-united-prediction-odds-29-12-2026/"
     },
     {
-     "title": "Crystal Palace vs Arsenal predictions — Squawka",
-     "url": "https://www.squawka.com/en/news/previews/crystal-palace-vs-arsenal-predictions-betting-tips-27-12-26/"
-    },
-    {
-     "title": "Prediction: Crystal Palace vs Arsenal — Soccernews",
-     "url": "https://soccernews.com/prediction-crystal-palace-vs-arsenal/410652"
-    },
-    {
-     "title": "Crystal Palace vs Arsenal prediction, team news — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/arsenal/preview/crystal-palace-vs-arsenal-prediction-team-news-lineups_611801.html"
+     "title": "Hull vs Leeds prediction — Footballgroundguide",
+     "url": "https://footballgroundguide.com/mrfixitstips/football/previews/hull-vs-leeds-prediction-betting-tips.html"
     }
    ],
-   "at": 1798387819729,
-   "best": "ou:U:3",
+   "at": 1798521033472,
+   "best": "ou:U:2.5",
    "confidence": 1,
-   "p": {
-    "1": 0.17,
-    "X": 0.2,
-    "2": 0.63
-   },
    "against": [
-    "Прогнозы на 1:2 дают ровно 3 гола — возврат ставки",
-    "Palace пропускает больше всех в лиге (38 голов)"
+    "Football Faithful видит победу Leeds 1-0, то есть Hull может проиграть"
    ],
    "reject": {},
    "factors": {
-    "injuries": "Mateta у Palace выбыл с травмой подколенного сухожилия.",
-    "motivation": "Arsenal борется за титул, Palace — за выживание."
+    "motivation": "Hull хочет сохранить непобедимую домашнюю серию в АПЛ"
    },
    "missing": [
-    "официальные составы",
-    "свежая травма-лист Arsenal"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "goal.com",
-     "name": "Goal.com",
-     "pick": "2",
-     "url": "https://www.goal.com/en-za/betting/tips/crystal-palace-vs-arsenal-predictions-27-12-2026/A%3Ablt3eddf733424a977f"
-    },
-    {
-     "site": "squawka.com",
-     "name": "Squawka",
-     "pick": "2",
-     "url": "https://www.squawka.com/en/news/previews/crystal-palace-vs-arsenal-predictions-betting-tips-27-12-26/"
-    },
-    {
-     "site": "soccernews.com",
-     "name": "Soccernews",
-     "pick": "2",
-     "url": "https://soccernews.com/prediction-crystal-palace-vs-arsenal/410652"
-    }
-   ]
-  },
-  "3137585": {
-   "verdict": "skip",
-   "pick": "",
-   "summary": "Подробных свежих превью мало. Прогнозы расходятся (1:1 и 1:0). Man Utd слабее по очкам (11 против 18 за 16 туров), но это уже учтено в линии. Подтвердить советы нечем.",
-   "points": [
-    "Man Utd 11 очков из 16 матчей, Forest 18",
-    "У Man Utd недоступны Baleba и Ugarte по данным RotoWire; полузащита Mainoo и Tielemans",
-    "Onside: Man Utd 38%, ничья 29%, Forest 33%"
-   ],
-   "sources": [
-    {
-     "title": "Man Utd vs Nottingham Forest prediction — RotoWire",
-     "url": "https://www.rotowire.com/soccer/article/manchester-united-vs-nottingham-forest-prediction-predicted-lineups-team-news-153022"
-    },
-    {
-     "title": "Match preview Man Utd vs Forest — Squawka",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-manchester-united-vs-nottingham-forest-27-12-26-premier-league/"
-    }
-   ],
-   "at": 1798377032779,
-   "best": "none",
-   "confidence": 1,
-   "against": [],
-   "reject": {},
-   "factors": {
-    "injuries": "Baleba и Ugarte недоступны (RotoWire).",
-    "motivation": "Man Utd 20-е, Forest 13-е по данным приложения."
-   },
-   "missing": [
-    "официальные составы",
-    "подробные травмы Forest",
-    "свежие новости"
+    "травмы и составы обеих команд"
    ],
    "checked": {
     "injuries": false,
@@ -117,16 +41,187 @@
    },
    "experts": [
     {
-     "site": "rotowire.com",
-     "name": "RotoWire",
-     "pick": "X",
-     "url": "https://www.rotowire.com/soccer/article/manchester-united-vs-nottingham-forest-prediction-predicted-lineups-team-news-153022"
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "2",
+     "url": "https://thefootballfaithful.com/hull-city-vs-leeds-united-prediction-odds-29-12-2026/"
+    }
+   ]
+  },
+  "3138851": {
+   "verdict": "skip",
+   "pick": "Меньше 3 голов (ровно 3: возврат)",
+   "summary": "Squawka ждёт малоголевый матч с победой City примерно 1:0. Подтверждённых травм и составов найти не удалось.",
+   "points": [
+    "Squawka: City 49%, ничья 24%, Everton 27%",
+    "Squawka ждёт, что City забьёт около одного гола",
+    "У City форма DWDDW, 37 очков за 18 игр"
+   ],
+   "sources": [
+    {
+     "title": "Match preview Everton vs Manchester City — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/"
+    }
+   ],
+   "at": 1798521033472,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "against": [
+    "Squawka считает City фаворитом, а ставка совета — на Everton не проиграет с форой"
+   ],
+   "reject": {},
+   "factors": {
+    "lineups": "только предполагаемые составы Squawka, не официальные"
+   },
+   "missing": [
+    "травмы и дисквалификации",
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "2",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/"
+    }
+   ]
+  },
+  "3138783": {
+   "verdict": "skip",
+   "pick": "Меньше 3 голов (ровно 3: возврат)",
+   "summary": "Squawka ждёт скромный по голам матч и узкую победу Brighton. Новостей о составах нет, поэтому уверенность низкая.",
+   "points": [
+    "Squawka: плотная игра, узкая победа Brighton",
+    "Brighton 2-й, Tottenham 11-й в таблице Squawka (дата таблицы не подтверждена)"
+   ],
+   "sources": [
+    {
+     "title": "Match preview Tottenham vs Brighton — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+    }
+   ],
+   "at": 1798521033472,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "against": [],
+   "reject": {},
+   "factors": {},
+   "missing": [
+    "травмы и составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "squawka.com",
+     "name": "Squawka",
+     "pick": "2",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+    }
+   ]
+  },
+  "3141647": {
+   "verdict": "skip",
+   "pick": "Победа Burnley",
+   "summary": "Прогнозы разошлись: Sports Mole за Burnley 2:1, Football Faithful за Lincoln 2:1. У Lincoln не играет Darikwa, у Burnley трое выбыли, подробностей нет.",
+   "points": [
+    "Sports Mole: Burnley 2-1",
+    "Football Faithful: Lincoln 2-1, Burnley около 44%",
+    "Foresportia: Burnley 54.7%"
+   ],
+   "sources": [
+    {
+     "title": "Burnley vs Lincoln prediction — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
     },
     {
-     "site": "onsidearena.com",
-     "name": "Onside",
+     "title": "Burnley vs Lincoln City prediction — The Football Faithful",
+     "url": "https://thefootballfaithful.com/burnley-vs-lincoln-city-prediction-odds-29-12-2026/"
+    }
+   ],
+   "at": 1798521033472,
+   "best": "1x2:1:",
+   "confidence": 1,
+   "against": [
+    "Burnley 23-й, форма DDLDL",
+    "Football Faithful прогнозит победу Lincoln"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "Lincoln без Darikwa, у Burnley трое отсутствуют (Football Faithful)"
+   },
+   "missing": [
+    "кто именно выбыл у Burnley",
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
      "pick": "1",
-     "url": "https://onsidearena.com/match/man-utd-vs-nottm-forest-gw17-168"
+     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
+    },
+    {
+     "site": "thefootballfaithful.com",
+     "name": "The Football Faithful",
+     "pick": "2",
+     "url": "https://thefootballfaithful.com/burnley-vs-lincoln-city-prediction-odds-29-12-2026/"
+    }
+   ]
+  },
+  "3141629": {
+   "verdict": "skip",
+   "pick": "Меньше 3 голов (ровно 3: возврат)",
+   "summary": "Sports Mole ждёт победу West Brom 1:0. У West Brom дисквалифицирован Nzingoula, другой информации нет.",
+   "points": [
+    "Sports Mole: West Brom 1-0",
+    "Nzingoula дисквалифицирован за две жёлтые в матче с Lincoln",
+    "Preston у дна таблицы"
+   ],
+   "sources": [
+    {
+     "title": "West Brom vs Preston prediction — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
+    }
+   ],
+   "at": 1798521033472,
+   "best": "ou:U:3",
+   "confidence": 1,
+   "against": [
+    "Preston не проигрывает с форой в 2 гола, а Sports Mole ждёт минимальный счёт"
+   ],
+   "reject": {},
+   "factors": {
+    "injuries": "West Brom без Nzingoula (дисквалификация)"
+   },
+   "missing": [
+    "травмы Preston",
+    "официальные составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": false
+   },
+   "experts": [
+    {
+     "site": "sportsmole.co.uk",
+     "name": "Sports Mole",
+     "pick": "1",
+     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
     }
    ]
   }
