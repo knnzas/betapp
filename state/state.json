@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 142,
-  "used_today": 2,
+  "remaining": 140,
+  "used_today": 4,
   "day": "2026-12-30",
   "far_today": 10,
   "remaining_reset": 500,
@@ -31,12 +31,6 @@
   "menu_v": 3
  },
  "known": {
-  "3136237": {
-   "league": "epl",
-   "kickoff": 1798306200000,
-   "home": "Hull City",
-   "away": "Liverpool"
-  },
   "3136313": {
    "league": "epl",
    "kickoff": 1798315200000,
