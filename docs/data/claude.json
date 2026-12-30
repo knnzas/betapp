@@ -1,162 +1,78 @@
 {
- "generated_at": 1798560636379,
+ "generated_at": 1798607441244,
  "model": "Claude",
  "matches": {
-  "3138843": {
+  "3141951": {
    "verdict": "skip",
    "pick": "Пропустить",
-   "summary": "Свежих подтверждённых новостей по составам нет, только превью Sports Mole с прогнозом 1-1. Хозяева 9 домашних матчей АПЛ подряд не проигрывают, но данных мало.",
+   "summary": "Подробных свежих новостей по составам нет. Squawka ждёт уверенной победы Arsenal, Opta даёт Fulham 20.5% на победу. Явной причины брать готовые советы не нашёл.",
    "points": [
-    "Hull дома не проигрывает в АПЛ уже 9 матчей",
-    "Sports Mole прогнозирует 1-1",
-    "Hull на 2 очка ниже Leeds в таблице"
+    "Arsenal: 38 очков после 17 туров, Fulham — 13 (Squawka)",
+    "Opta: победа Fulham 20.5%, ничья 21.3%",
+    "Saka у Arsenal близок к возвращению, остальных травм не нашёл"
    ],
    "sources": [
     {
-     "title": "Hull City vs Leeds: прогноз, новости — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-leeds-prediction-team-news-lineups_611875.html"
+     "title": "Fulham vs Arsenal — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-fulham-vs-arsenal-30-12-26-premier-league/"
+    },
+    {
+     "title": "Fulham vs Arsenal — The Analyst",
+     "url": "https://theanalyst.com/articles/fulham-vs-arsenal-prediction-premier-league-preview-12-2026"
     }
    ],
-   "at": 1798560636379,
+   "at": 1798607441244,
    "best": "none",
    "confidence": 1,
    "against": [],
    "reject": {},
    "factors": {
-    "home_away": "Hull не проигрывает дома 9 матчей АПЛ подряд."
+    "injuries": "У Arsenal единственная проблема — Saka, возвращается после травмы бедра."
    },
    "missing": [
-    "травмы и составы обеих команд не найдены"
+    "официальные составы",
+    "травмы Fulham"
    ],
    "checked": {
     "injuries": false,
     "lineups": false,
-    "news": false
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "X",
-     "url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-leeds-prediction-team-news-lineups_611875.html"
-    }
-   ]
-  },
-  "3138783": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "Squawka ждёт осторожный матч с малым числом голов и минимальной победой Brighton. Подтверждённых составов и травм нет, сдвиг линии на Brighton причиной не объяснён.",
-   "points": [
-    "Tottenham 23 очка после 17 матчей, Brighton 33",
-    "Squawka: ожидается невысокий счёт, узкая победа гостей",
-    "Новостей, объясняющих сдвиг Pinnacle, не найдено"
-   ],
-   "sources": [
-    {
-     "title": "Tottenham vs Brighton — превью Squawka",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
-    },
-    {
-     "title": "Spurs vs Brighton — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-brighton-prediction-team-news-lineups_611902.html"
-    }
-   ],
-   "at": 1798560636379,
-   "best": "ou:U:3",
-   "confidence": 1,
-   "against": [],
-   "reject": {},
-   "factors": {
-    "tactics": "Squawka отмечает надёжную оборону Brighton."
-   },
-   "missing": [
-    "травмы и составы обеих команд не найдены"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": false
+    "news": true
    },
    "experts": [
     {
      "site": "squawka.com",
      "name": "Squawka",
      "pick": "2",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-fulham-vs-arsenal-30-12-26-premier-league/"
     }
    ]
   },
-  "3141647": {
+  "3141950": {
    "verdict": "skip",
    "pick": "Пропустить",
-   "summary": "Burnley 23-й с двумя победами за сезон, но дома фаворит рынка. Sports Mole ставит на 2-1 в пользу Burnley, другие превью расходятся. Данных мало.",
+   "summary": "Sports Mole ждёт 2-1 в пользу Newcastle, но подтверждённых травм и составов в найденных текстах нет.",
    "points": [
-    "Burnley 23-й, 17 очков за 23 игры, 2 победы и 11 ничьих",
-    "Lincoln 19-й, 22 очка",
-    "Рынок: Burnley около 2.25, Lincoln около 3.10-3.50"
+    "Newcastle 9-е место, Forest 13-е (Squawka)",
+    "Harvey Barnes: 8 голов в сезоне"
    ],
    "sources": [
     {
-     "title": "Burnley vs Lincoln — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
+     "title": "Newcastle vs Forest — Sports Mole",
+     "url": "https://sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-nottm-forest-prediction-team-news-lineups_611954.html"
     },
     {
-     "title": "Burnley vs Lincoln City prediction 29-12-2026 — Football Faithful",
-     "url": "https://thefootballfaithful.com/burnley-vs-lincoln-city-prediction-odds-29-12-2026/"
+     "title": "Newcastle vs Forest — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-newcastle-vs-nottingham-forest-30-12-26-premier-league/"
     }
    ],
-   "at": 1798560636379,
-   "best": "dnb:1:",
-   "confidence": 1,
-   "against": [
-    "Burnley за сезон выиграл только 2 матча"
-   ],
-   "reject": {},
-   "factors": {
-    "injuries": "У Lincoln не сыграет Darikwa по одному из превью."
-   },
-   "missing": [
-    "официальные составы"
-   ],
-   "checked": {
-    "injuries": false,
-    "lineups": false,
-    "news": true
-   },
-   "experts": [
-    {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
-     "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-lincoln-prediction-team-news-lineups_611868.html"
-    }
-   ]
-  },
-  "3141629": {
-   "verdict": "skip",
-   "pick": "Пропустить",
-   "summary": "У West Brom дисквалифицирован Nzingoula, у Preston новостей нет. Sports Mole прогнозирует 1-0 хозяевам, дома West Brom не проигрывает Preston 8 встреч подряд.",
-   "points": [
-    "Nzingoula (West Brom) пропускает матч из-за двух жёлтых карточек",
-    "Sports Mole: 1-0 в пользу West Brom",
-    "West Brom 8 матчей подряд не проигрывает Preston"
-   ],
-   "sources": [
-    {
-     "title": "West Brom vs Preston — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
-    }
-   ],
-   "at": 1798560636379,
-   "best": "ou:U:3",
+   "at": 1798607441244,
+   "best": "none",
    "confidence": 1,
    "against": [],
    "reject": {},
-   "factors": {
-    "injuries": "West Brom без Nzingoula (дисквалификация)."
-   },
+   "factors": {},
    "missing": [
-    "новости Preston"
+    "травмы и составы обеих команд"
    ],
    "checked": {
     "injuries": false,
@@ -168,37 +84,39 @@
      "site": "sportsmole.co.uk",
      "name": "Sports Mole",
      "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html"
+     "url": "https://sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-nottm-forest-prediction-team-news-lineups_611954.html"
     }
    ]
   },
-  "3142510": {
+  "3141962": {
    "verdict": "skip",
    "pick": "Пропустить",
-   "summary": "Sports Mole прогнозирует 2-1 в пользу Birmingham, отмечая слабую игру дома и сильную атаку Cardiff. Это играет против тоталов «меньше». Новостей по Cardiff нет.",
+   "summary": "Opta чуть выше оценивает Villa (43.5% против 29.8%). Прошлые 9 домашних матчей Villa с Liverpool были очень результативными, это бьёт по ставкам на меньше голов.",
    "points": [
-    "Birmingham уязвим дома",
-    "У Cardiff одна из лучших атак Чемпионшипа",
-    "Neumann (Birmingham) вероятно вернётся в состав после болезни"
+    "Opta: Villa 43.5%, Liverpool 29.8%",
+    "Последние 9 игр на Villa Park: 43 гола, Liverpool забивал минимум 2 раза в каждой",
+    "Таблица: Liverpool 4-й (30 очков), Villa 5-я (28)"
    ],
    "sources": [
     {
-     "title": "Birmingham vs Cardiff — Sports Mole",
-     "url": "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
+     "title": "Villa vs Liverpool — The Analyst",
+     "url": "https://theanalyst.com/articles/aston-villa-vs-liverpool-prediction-premier-league-preview-12-2026"
+    },
+    {
+     "title": "Villa vs Liverpool — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-aston-villa-vs-liverpool-30-12-26-premier-league/"
     }
    ],
-   "at": 1798560636379,
+   "at": 1798607441244,
    "best": "none",
    "confidence": 1,
    "against": [
-    "У Cardiff одна из лучших атак лиги"
+    "В 9 последних матчах на Villa Park в среднем 4.8 гола — против ставки «меньше 3»"
    ],
    "reject": {},
-   "factors": {
-    "injuries": "Neumann после болезни, вероятно вернётся."
-   },
+   "factors": {},
    "missing": [
-    "новости Cardiff"
+    "травмы и составы"
    ],
    "checked": {
     "injuries": false,
@@ -207,53 +125,76 @@
    },
    "experts": [
     {
-     "site": "sportsmole.co.uk",
-     "name": "Sports Mole",
+     "site": "theanalyst.com",
+     "name": "Opta, The Analyst",
      "pick": "1",
-     "url": "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
+     "url": "https://theanalyst.com/articles/aston-villa-vs-liverpool-prediction-premier-league-preview-12-2026"
     }
    ]
   },
-  "3138851": {
+  "3141953": {
    "verdict": "skip",
-   "pick": "Меньше 3 голов (ровно 3: возврат)",
-   "summary": "Squawka ждёт малоголевый матч с победой City примерно 1:0. Подтверждённых травм и составов найти не удалось.",
+   "pick": "Пропустить",
+   "summary": "Найдены только заглушки превью, без составов и прогнозов. Подробных данных пока нет.",
    "points": [
-    "Squawka: City 49%, ничья 24%, Everton 27%",
-    "Squawka ждёт, что City забьёт около одного гола",
-    "У City форма DWDDW, 37 очков за 18 игр"
+    "Превью есть у Sports Mole, Squawka, The Analyst, но текст недоступен"
    ],
    "sources": [
     {
-     "title": "Match preview Everton vs Manchester City — Squawka",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/"
+     "title": "Man Utd vs Sunderland — Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/preview/man-utd-vs-sunderland-prediction-team-news-lineups_611977.html"
     }
    ],
-   "at": 1798521033472,
-   "best": "ou:U:3",
+   "at": 1798607441244,
+   "best": "none",
    "confidence": 1,
-   "against": [
-    "Squawka считает City фаворитом, а ставка совета — на Everton не проиграет с форой"
-   ],
+   "against": [],
    "reject": {},
-   "factors": {
-    "lineups": "только предполагаемые составы Squawka, не официальные"
-   },
+   "factors": {},
    "missing": [
-    "травмы и дисквалификации",
-    "официальные составы"
+    "травмы",
+    "составы",
+    "прогнозы"
    ],
    "checked": {
     "injuries": false,
     "lineups": false,
     "news": false
+   }
+  },
+  "3141961": {
+   "verdict": "skip",
+   "pick": "Пропустить",
+   "summary": "Squawka выбирает Chelsea: 26 очков против 13 у Ipswich. Свежих составов нет, поэтому ставку не подтверждаю.",
+   "points": [
+    "Chelsea 26 очков, разница +3; Ipswich 13 очков, разница -17 (Squawka)"
+   ],
+   "sources": [
+    {
+     "title": "Ipswich vs Chelsea — Squawka",
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-ipswich-town-vs-chelsea-30-12-26-premier-league/"
+    }
+   ],
+   "at": 1798607441244,
+   "best": "none",
+   "confidence": 1,
+   "against": [],
+   "reject": {},
+   "factors": {},
+   "missing": [
+    "травмы и составы"
+   ],
+   "checked": {
+    "injuries": false,
+    "lineups": false,
+    "news": true
    },
    "experts": [
     {
      "site": "squawka.com",
      "name": "Squawka",
      "pick": "2",
-     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/"
+     "url": "https://www.squawka.com/ca/news/premier-league/match-preview-ipswich-town-vs-chelsea-30-12-26-premier-league/"
     }
    ]
   }
