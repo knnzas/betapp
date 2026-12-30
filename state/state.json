@@ -1,8 +1,8 @@
 {
  "oddsapi": {
   "month": "2026-12",
-  "remaining": 136,
-  "used_today": 8,
+  "remaining": 134,
+  "used_today": 10,
   "day": "2026-12-30",
   "far_today": 10,
   "remaining_reset": 500,
@@ -31,12 +31,6 @@
   "menu_v": 3
  },
  "known": {
-  "3136313": {
-   "league": "epl",
-   "kickoff": 1798315200000,
-   "home": "Newcastle United",
-   "away": "Manchester City"
-  },
   "3137475": {
    "league": "epl",
    "kickoff": 1798380000000,
