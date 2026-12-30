@@ -31,12 +31,6 @@
   "menu_v": 3
  },
  "known": {
-  "3135966": {
-   "league": "epl",
-   "kickoff": 1798288200000,
-   "home": "Aston Villa",
-   "away": "Leeds United"
-  },
   "3136169": {
    "league": "epl",
    "kickoff": 1798297200000,
@@ -108,18 +102,6 @@
    "kickoff": 1798575300000,
    "home": "Everton",
    "away": "Manchester City"
-  },
-  "3141663": {
-   "league": "championship",
-   "kickoff": 1798288200000,
-   "home": "Sheffield United",
-   "away": "Middlesbrough"
-  },
-  "3141638": {
-   "league": "championship",
-   "kickoff": 1798288200000,
-   "home": "Bolton Wanderers",
-   "away": "Burnley"
   },
   "3141667": {
    "league": "championship",
