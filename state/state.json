@@ -31,30 +31,6 @@
   "menu_v": 3
  },
  "known": {
-  "3136169": {
-   "league": "epl",
-   "kickoff": 1798297200000,
-   "home": "Tottenham Hotspur",
-   "away": "Bournemouth"
-  },
-  "3136168": {
-   "league": "epl",
-   "kickoff": 1798297200000,
-   "home": "Fulham",
-   "away": "Brighton and Hove Albion"
-  },
-  "3136167": {
-   "league": "epl",
-   "kickoff": 1798297200000,
-   "home": "Everton",
-   "away": "Sunderland"
-  },
-  "3136166": {
-   "league": "epl",
-   "kickoff": 1798297200000,
-   "home": "Ipswich Town",
-   "away": "Brentford"
-  },
   "3136237": {
    "league": "epl",
    "kickoff": 1798306200000,
@@ -102,66 +78,6 @@
    "kickoff": 1798575300000,
    "home": "Everton",
    "away": "Manchester City"
-  },
-  "3141667": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Stoke City",
-   "away": "Wrexham AFC"
-  },
-  "3141646": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Queens Park Rangers",
-   "away": "Bristol City"
-  },
-  "3141639": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "West Ham United",
-   "away": "Norwich City"
-  },
-  "3141624": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Wolverhampton Wanderers",
-   "away": "Swansea City"
-  },
-  "3141622": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Portsmouth",
-   "away": "Watford"
-  },
-  "3141604": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Blackburn Rovers",
-   "away": "Birmingham City"
-  },
-  "3141590": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Preston North End",
-   "away": "Derby County"
-  },
-  "3141587": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Charlton Athletic",
-   "away": "Southampton"
-  },
-  "3141586": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Cardiff City",
-   "away": "Millwall"
-  },
-  "3141583": {
-   "league": "championship",
-   "kickoff": 1798297200000,
-   "home": "Lincoln City",
-   "away": "West Bromwich Albion"
   },
   "3141954": {
    "league": "epl",
