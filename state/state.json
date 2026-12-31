@@ -13,7 +13,6 @@
  },
  "tg": {
   "notified": {
-   "cp:2026-12-21": 1797865241533,
    "cpr:2026-12-21": 1797915635496,
    "cp:2026-12-26": 1798286439717,
    "cpr:2026-12-26": 1798313436371,
@@ -31,18 +30,6 @@
   "menu_v": 3
  },
  "known": {
-  "3137475": {
-   "league": "epl",
-   "kickoff": 1798380000000,
-   "home": "Coventry City",
-   "away": "Chelsea"
-  },
-  "3137585": {
-   "league": "epl",
-   "kickoff": 1798389000000,
-   "home": "Manchester United",
-   "away": "Nottingham Forest"
-  },
   "3137676": {
    "league": "epl",
    "kickoff": 1798398000000,
@@ -97,12 +84,6 @@
    "home": "Newcastle United",
    "away": "Nottingham Forest"
   },
-  "3142490": {
-   "league": "portugal",
-   "kickoff": 1798385400000,
-   "home": "Santa Clara",
-   "away": "CF Estrela"
-  },
   "3141962": {
    "league": "epl",
    "kickoff": 1798661700000,
@@ -114,12 +95,6 @@
    "kickoff": 1798661700000,
    "home": "Ipswich Town",
    "away": "Chelsea"
-  },
-  "3142535": {
-   "league": "ucl",
-   "kickoff": 1798387200000,
-   "home": "Əl-Nəsr",
-   "away": "FK Əl-Vəsl"
   },
   "3142469": {
    "league": "portugal",
